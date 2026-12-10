@@ -1,0 +1,1274 @@
+{
+ "n": 2,
+ "title": "The Only Door",
+ "scenes": [
+  {
+   "title": "Flourish and Blotts",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "02-8ea2a5f585004f09",
+       "runs": [
+        {
+         "t": "The room is at the top of four flights of stairs, over a shop where Muggles bring their washing, with a bed, a kitchen table, one chair, a loose floorboard and a window that looks at a wall. The man who lets it has never heard her name. He wants his rent on Fridays, in his own money, which the goblins change for her without looking up. She pays it out of what she can sell."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-d88409b37df28089",
+       "runs": [
+        {
+         "t": "That first spring, she takes her schoolbooks to be sold. On the way down Diagon Alley a shopkeeper sees her coming and turns the sign to Closed."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-1a31e7e4a64e9680",
+       "runs": [
+        {
+         "t": "The assistant at the second-hand counter goes through the pile without a word and names a price that is about a third of what they are worth. She could tell him the worth of each one to the Sickle."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-912bf37d3474ac08",
+       "runs": [
+        {
+         "t": "\"These were—\" she says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-004d41dbdff282f3",
+       "runs": [
+        {
+         "t": "He waits, with the coins in his hand. The rest of it is in her father's voice."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-1755a7f7e68af66d",
+       "runs": [
+        {
+         "t": "She takes the coins."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-931c5eda0b5b878f",
+       "runs": [
+        {
+         "t": "She is counting them when a woman she doesn't know walks up, looks her in the face, and spits on her robes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-8f25a7cb546eec33",
+       "runs": [
+        {
+         "t": "\"My brother was at Hogwarts that night,\" the woman says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-8a9f0e110ca047ec",
+       "runs": [
+        {
+         "t": "Nobody in the shop says anything. The assistant goes on stacking her books."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-e74f39cd640372a0",
+       "runs": [
+        {
+         "t": "Lucretia doesn't wipe it off until she's outside. She has no idea whose brother, or whether he lived. She has never once asked."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The box",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "02-aa5cb4b592105870",
+       "runs": [
+        {
+         "t": "The box comes up the stairs that autumn, carried by a Ministry clerk who won't meet her eyes. There's a stamp on the lid and a form to sign: "
+        },
+        {
+         "t": "Belongings of Severus Snape, deceased. Named recipient: L. Malfoy.",
+         "em": true
+        },
+        {
+         "t": " Nobody else was named."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-2e46fb5f066e0296",
+       "runs": [
+        {
+         "t": "Once, with a classroom door shut, he had told her he was sworn to her mother."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-653f412cae58dbf8",
+       "runs": [
+        {
+         "t": "She sits on the floor of her bedsit and opens it. Robes, folded small. A pewter cauldron. A few books on Potions, annotated in a cramped, spiky hand. And at the bottom, wrapped in oilcloth, something the size of a notebook, with a blank slip of parchment tucked under the string. When she draws the slip out, a line comes up on it in the same hand."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "quote": true,
+     "paras": [
+      {
+       "id": "02-5e7e0e720cc6e5b1",
+       "runs": [
+        {
+         "t": "Trust no one with this.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-bbb433cbe147828a",
+       "runs": [
+        {
+         "t": "She reads it again. Then she unties the string."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-0fe3196db7ac1d5b",
+       "runs": [
+        {
+         "t": "The notebook's pages are blank. They stay blank until she touches them. Then the handwriting rises through the paper like ink through water: curses, dozens of them, each one taken apart line by line, and beside each one the way to undo it. On the first page is the counter-curse he said over her on a bathroom floor in sixth year."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-7d0ca8d1b5df77d2",
+       "runs": [
+        {
+         "t": "The curse is on the facing page, and under it he has listed the cuts it makes, in the order it makes them."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-8002159e3a0e4451",
+       "runs": [
+        {
+         "t": "That night she undoes her blouse at the mirror and follows the silver lines across her ribs with one finger, in the order on the page, the way he said it, three times through. Each part of the counter stops where a line stops."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-cc0dacad4586fbfa",
+       "runs": [
+        {
+         "t": "She buttons it again, to the collar, and goes back to the page. Before she sleeps she takes Selwyn's letter out of the trunk lining and puts it under the loose floorboard, with the notebook in its oilcloth on top."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b6e196686c321be7",
+       "runs": [
+        {
+         "t": "The first cold night, in her winter robes at the table, she turns further in, to a curse she knows by name and has never seen undone. The Entrail-Expelling Curse. The writing comes up under her hand: what the curse does, line by line down the left, in the order it does it, and his counter beside them."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-bf96aaaa2d7fea3d",
+       "runs": [
+        {
+         "t": "She lights the candle with a match and pulls it closer. The wand is in the trunk, with the lid down. She lays Friday's rent receipt over his half of the page."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-2aea2459e4c698db",
+       "runs": [
+        {
+         "t": "The worst of it is at the seventh line, the one the curse is named for. She starts there, as the schoolbooks would, with a finger under it, and works down, mouthing the words. At the eleventh her lips stop. The six cuts above it are still bleeding, and the seventh opens again from them."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-4f6ae7f2295711f0",
+       "runs": [
+        {
+         "t": "She slides the receipt down the width of a finger. In the margin, above his first word:"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-492353304796a988",
+       "runs": [
+        {
+         "t": "find where it went in.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-7d69714adc457c7d",
+       "runs": [
+        {
+         "t": "She turns on through the book. Each page fills under her thumb, and the five words are there in the margin, page after page, more often than anything else he wrote."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-a94d054e79e4d642",
+       "runs": [
+        {
+         "t": "She turns back to the curse and covers his half again. This time she starts at the first line, where it went in: a cold spot at the navel, no bigger than a Knut. She puts her finger under it and goes down in the order on the page, a line at a time, her lips moving, and at the eleventh there is nothing left open above her."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-45782e9f46460636",
+       "runs": [
+        {
+         "t": "She keeps the finger there and draws the receipt off. His counter begins where hers began and needs two lines fewer."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-fa3956cd8543290f",
+       "runs": [
+        {
+         "t": "By the end of the winter she lays the receipt over his half of every page before she reads her own."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-cc01ae5024751699",
+       "runs": [
+        {
+         "t": "One page near the back stays blank under her hand. She tries it again in the spring. It stays blank."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-c1c3b31538cf659c",
+       "runs": [
+        {
+         "t": "She tells no one."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The first of the month",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "02-7bef3eadf4681560",
+       "runs": [
+        {
+         "t": "On the first of every month a Ministry man climbs the four flights, holds out his hand for her wand, and makes it give up everything it has done since he was last there."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-7c27905faca191d4",
+       "runs": [
+        {
+         "t": "She hears him on the stairs. She puts the wand in his hand and goes back until the loose board is under both feet."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-6f4667cf56800fdf",
+       "runs": [
+        {
+         "t": "He stands by the door, breathing hard from the climb. He takes out his book and his quill, lays the tip of his own wand against hers, and waits."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-6f3f237adcacf3b0",
+       "runs": [
+        {
+         "t": "She keeps her shoes together and her weight even, and looks at the table."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-22057b4a557ef647",
+       "runs": [
+        {
+         "t": "The candle is in a saucer with a chip out of the rim. It has burnt down to a stub no higher than her thumbnail, and it leans. The wax has run over on that side and set in a white skin, with the black end of the wick lying in it. It is the fourth since his last visit."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-127b237a15c72ab9",
+       "runs": [
+        {
+         "t": "His breathing settles. He reads them off as he writes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-deacde80cb767858",
+       "runs": [
+        {
+         "t": "\"Scouring charm. Scouring charm. A light. Another scouring charm.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-395a3685f599a857",
+       "runs": [
+        {
+         "t": "He looks up. \"You live very quietly, Miss Malfoy.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-a9ccfcf4b609231a",
+       "runs": [
+        {
+         "t": "\"It seemed sensible.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-55fee47dda298fa4",
+       "runs": [
+        {
+         "t": "He writes that down. He writes everything down."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-117a661e701cfab6",
+       "runs": [
+        {
+         "t": "He crosses to give the wand back, and his boots stop a pace short of hers. She takes it without moving her feet."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-88dcd3f599c63567",
+       "runs": [
+        {
+         "t": "When he has gone she wipes the handle of the wand on her sleeve. She stays on the board until his feet are at the bottom of the stairs. Then she lets her weight go back onto her heels, and it moves under her, and she stands on it until it sits flat."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Work",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "02-89064692a487735b",
+       "runs": [
+        {
+         "t": "When the restrictions lift, she needs money more than she needs anything else. Nothing left in the trunk is worth selling. Her father's old friends write. Several offer her a position in their households."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-36080d16ee891606",
+       "runs": [
+        {
+         "t": "She goes to one of them, because the letter is from a woman who sat at her mother's table every Christmas she can remember. An elf takes her cloak at the door. The drawing room has a fire lit in summer, and a tea service she knows, because her mother had the same one."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-ba038f6f65b8f150",
+       "runs": [
+        {
+         "t": "Mrs Parkinson pours. She has her daughter's nose. The daughter sat behind Lucretia in Potions all through school."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-f17ab7a9e68942cd",
+       "runs": [
+        {
+         "t": "\"Pansy's in Rome,\" she says. \"I'd want someone with me. Letters, the household books. You'd live in, of course.\" She names a month's wage. It is more than her room costs in a year. \"You'd hardly need to go out at all.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-8ddc0871949c2b8e",
+       "runs": [
+        {
+         "t": "The cup is warm in Lucretia's hands. The china is so thin the fire shows through it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-951121bf7af011d5",
+       "runs": [
+        {
+         "t": "\"And when your father comes home,\" Mrs Parkinson says, \"he'll know who stood by his girl.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-f779efcb3c500d2f",
+       "runs": [
+        {
+         "t": "Lucretia puts the cup down on its saucer without a sound, as she was taught to in rooms like this one."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-0de55627ab3a8d1d",
+       "runs": [
+        {
+         "t": "\"That's very kind,\" she says. \"No.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-aed84456239a111c",
+       "runs": [
+        {
+         "t": "The elf brings her cloak. On the step she does the sum again, and it still says yes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-d3877642762283a6",
+       "runs": [
+        {
+         "t": "She says no to the others by owl."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-3e103c4a28f7c669",
+       "runs": [
+        {
+         "t": "She applies everywhere else. Gringotts doesn't reply. The Ministry thanks her for her interest. The Prophet, which spent a year printing her photograph, has no openings. A pub in Hogsmeade would love to, really, but she understands how it is."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-00d9f983a53a5351",
+       "runs": [
+        {
+         "t": "An apothecary in Diagon Alley takes her on, in the back, where the customers can't see her. On the first day he stands at her elbow and weighs everything again after her."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-01a32afd40e8f0d9",
+       "runs": [
+        {
+         "t": "On the second day he weighs the first three things and goes out to the front."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b562b3e598e99f59",
+       "runs": [
+        {
+         "t": "The back room has one window, high up, and a bench under it with three sets of brass scales. She grinds beetle shells until they go to a powder as fine as flour, and sifts it twice, and the scale settles level on the first try. She bottles the Pepperup in the afternoon by the dozen, and corks them, and the corks go in with a small sound she starts waiting for. The curtain stays shut. Through it she can hear the bell over the door, and him in the shop talking about the weather."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b2a306e189f6c869",
+       "runs": [
+        {
+         "t": "At six he looks at the rows of bottles and says, \"Same again tomorrow.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-c42c7845cedc38f8",
+       "runs": [
+        {
+         "t": "On the fourth day a woman comes round the end of the counter looking for him, with a basket on her arm and a bottle of Pepperup in her hand, to ask if he has it in a larger size. She sees Lucretia at the bench. She stops."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-931f10b777da763e",
+       "runs": [
+        {
+         "t": "She looks at the label on the bottle, and at the rows behind Lucretia, the same labels. Then she goes back round the counter, and Lucretia hears her set the bottle down by the till."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-4181990d657c5a93",
+       "runs": [
+        {
+         "t": "\"I'll leave it, thank you,\" the woman says, and the bell goes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-06169c5439f6e556",
+       "runs": [
+        {
+         "t": "At closing the apothecary comes through the curtain with the week's pay in his hand, though it is only Thursday. \"It isn't me, you understand,\" he says, counting the coins into her hand. \"It's the customers.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-05e7af568ca9eb09",
+       "runs": [
+        {
+         "t": "She keeps a list of every place that has said no, under the board with Selwyn's letter. By the autumn it runs to two pages."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The door",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "02-fd401cee8ea0cb40",
+       "runs": [
+        {
+         "t": "St Mungo's is one of the last places she tries. She goes there to ask for work scrubbing floors, and a porter tells her the fourth floor is short of cleaners and she can go up and wait."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-33d8b54610f7a591",
+       "runs": [
+        {
+         "t": "She has never been inside the place. She stands in the Spell Damage corridor for most of an hour, and nobody looks at her. Nobody looks at the Healers either. They look at the wounds. A woman in lime-green robes could be quiet in that corridor for the rest of her life, in front of everyone."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-6ecac87680ad1f64",
+       "runs": [
+        {
+         "t": "Through an open door an older witch in spectacles is working on a man whose hand has turned to something like wet bark. It has reached his wrist, and that is where she is working."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-1e86a197cf12af11",
+       "runs": [
+        {
+         "t": "Lucretia has never seen that curse. "
+        },
+        {
+         "t": "Find where it went in.",
+         "em": true
+        },
+        {
+         "t": " It went in at the fingers. They are all looking at the wrist."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-fb4820dfff67d889",
+       "runs": [
+        {
+         "t": "The witch tries again, a hand's width higher, and the bark comes on past it. A trainee brings a basin. The man has stopped watching his arm and is watching the witch's face."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-7dff9aec18ec262c",
+       "runs": [
+        {
+         "t": "Lucretia could put her head round the door. She looks at the bark, and at the lime green, and at her own shoes on the clean floor."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b978732e23cea1ea",
+       "runs": [
+        {
+         "t": "She is here about the floors."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-1436cf79c8c47288",
+       "runs": [
+        {
+         "t": "There is a notice on the wall beside her. "
+        },
+        {
+         "t": "Trainee Healers. Five N.E.W.T.s at Exceeds Expectations or better. Entry paper marked unnamed. Interview to follow.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-31fb4ed2da30c785",
+       "runs": [
+        {
+         "t": "She reads it several times. She has no N.E.W.T.s. There was a battle instead. Some of her year went back that autumn to sit them. Her probation didn't allow it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-2d1bd20850a85022",
+       "runs": [
+        {
+         "t": "A clerk comes out at last, asks her name, and tells her they have all the cleaners they need."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The papers",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "02-343baaa0a94a8a0f",
+       "runs": [
+        {
+         "t": "The Wizarding Examinations Authority lets outside candidates sit their N.E.W.T.s one at a time, in a room with no windows and a Ministry man who never takes his eyes off her. She sits five of them that winter. She takes the wand out of the trunk for the practicals, and puts it back after. Since the apothecary she has folded sheets at night in the laundry downstairs, for his money, and read whatever the lending library will give her. She gets what she needs in four subjects and better than that in Potions."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-81ea0c6dd2e2198e",
+       "runs": [
+        {
+         "t": "St Mungo's sets its own paper in the spring, in a hall with fifty-nine others, under a number instead of a name. Her marks are good."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-ea17461a767bdfff",
+       "runs": [
+        {
+         "t": "The panel comes afterwards: three Healers behind a table, with a list in front of them that has the names on it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-8f33a35de790b053",
+       "runs": [
+        {
+         "t": "\"Malfoy,\" says the one in the middle. He looks up. \"Lucius Malfoy's daughter?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-cf87b23d0f70cff8",
+       "runs": [
+        {
+         "t": "\"Yes.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-29bc4c78267ec457",
+       "runs": [
+        {
+         "t": "He writes something beside her name. The witch on his left reads it, and looks at Lucretia's left sleeve."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-f77976f33c92da75",
+       "runs": [
+        {
+         "t": "\"And where is your father now, Miss Malfoy?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-89a71eaf5cfcf890",
+       "runs": [
+        {
+         "t": "\"In Azkaban.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-37caa3bd029eabc0",
+       "runs": [
+        {
+         "t": "They ask her nothing about healing. The letter comes by the end of the week."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-d0ca96ae00acd6b1",
+       "runs": [
+        {
+         "t": "She goes before the panel again in the summer. That time it takes less than five minutes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-cf138af4f12e242c",
+       "runs": [
+        {
+         "t": "By the end of the summer St Mungo's is on her list three times, once for the floors."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The third interview",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "02-9c1d301dbfa43a7a",
+       "runs": [
+        {
+         "t": "In the autumn the panel isn't the usual three. There is one witch behind the table, sixty or so, in spectacles, with Lucretia's whole file in front of her: two rejections, and one paper she has plainly read more than once."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-5d846673ccc8c5c6",
+       "runs": [
+        {
+         "t": "\"Margery Thistlewood. I run the Spell Damage ward. I set question nine this year. A transfiguring curse, spreading up the arm. Sixty candidates answered it. Fifty-nine told me to begin the counter at the leading edge and stop it climbing, which is what every textbook in Britain says.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-bb2c7ca6cf2a8820",
+       "runs": [
+        {
+         "t": "She turns the paper round."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-ee47f7aeefb2794e",
+       "runs": [
+        {
+         "t": "\"You wrote that it should begin at the fingers, where it went in. Why?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-a497b4fb57c3fd07",
+       "runs": [
+        {
+         "t": "\"Because that is where it is knotted. Everything past that is only growth.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-c50feba1944858d0",
+       "runs": [
+        {
+         "t": "\"And how would you know where a curse like that is knotted?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-abb35067719d3e95",
+       "runs": [
+        {
+         "t": "\"I saw one treated. A year ago, on your ward. I was waiting to be turned down for a job scrubbing your floors. The Healer began at the wrist.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-7f554997026cb073",
+       "runs": [
+        {
+         "t": "Thistlewood takes off her spectacles."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-0e1c754ba856abf0",
+       "runs": [
+        {
+         "t": "\"I did,\" she says. \"We took the hand off in the end. That is why the question is on the paper.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-794202caedcc0230",
+       "runs": [
+        {
+         "t": "Lucretia looks down at her own hands."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-36068f1f2696f277",
+       "runs": [
+        {
+         "t": "\"And you didn't—\" Thistlewood stops, and looks at the paper. \"Where did you learn to see that?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-9b076cf803ad584b",
+       "runs": [
+        {
+         "t": "\"I read a great deal,\" Lucretia says. \"I've had time.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-d6c3e5d61fbf60aa",
+       "runs": [
+        {
+         "t": "Thistlewood puts the spectacles back on and turns the page."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-17fb70cb469dd9f4",
+       "runs": [
+        {
+         "t": "\"Most people give up after one rejection. You've had two. Why do you keep applying?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-f6c4a4d7b6578397",
+       "runs": [
+        {
+         "t": "\"Because nobody else will have me,\" she says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-cfeeda2fdb585198",
+       "runs": [
+        {
+         "t": "Thistlewood looks at her. \"That's either the most honest answer I've had in twenty years or the most calculated.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-01978145dfedc122",
+       "runs": [
+        {
+         "t": "\"Does it matter?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b5260f88b444bbda",
+       "runs": [
+        {
+         "t": "\"Not on my ward.\" She closes the file. \"Monday. Seven sharp. Don't be late.\""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

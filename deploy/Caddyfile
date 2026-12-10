@@ -1,0 +1,104 @@
+# Appended to /etc/caddy/Caddyfile on go-via-web, which also serves go-via.dev.
+# That Caddy is a custom build with brotli and caddy-ratelimit (README
+# "Caddy"); ACME uses TLS-ALPN only. install.sh replaces this block up to the
+# end marker on each deploy.
+
+# lmalfoid.go-via.dev: temporary name (go-via.dev wildcard) while lmalfoid.com DNS is parked.
+lmalfoid.com, lmalfoid.go-via.dev {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	request_body {
+		max_size 1MB
+	}
+
+	encode {
+		br
+		zstd
+		gzip
+	}
+
+	# route: rate_limit has no default order, and a global "order" would
+	# touch go-via.dev's config too. Over a limit → 429 with Retry-After.
+	route {
+		rate_limit {
+			# Every request per IP; a chapter scroll fires many actions.
+			zone ip {
+				key {remote_host}
+				events 300
+				window 10s
+			}
+			# Page loads: one without a valid cookie makes a session row that
+			# lives 180 days. Counted whatever the cookie, since a fake one
+			# would pass a cookie check.
+			zone pages {
+				match {
+					method GET
+					not path /static/* /_via/* */_via/* /healthz
+				}
+				key {remote_host}
+				events 120
+				window 30m
+			}
+			# /me's only actions are making and redeeming reader codes.
+			zone code_ip {
+				match {
+					path /me/_via/a/*
+				}
+				key {remote_host}
+				events 10
+				window 15m
+			}
+			zone code_session {
+				match {
+					path /me/_via/a/*
+				}
+				key {http.request.cookie.via_session}
+				events 10
+				window 15m
+			}
+			zone code_all {
+				match {
+					path /me/_via/a/*
+				}
+				key all
+				events 60
+				window 1m
+			}
+		}
+		reverse_proxy 127.0.0.1:8083 {
+			# SSE: never buffer the upstream stream
+			flush_interval -1
+		}
+	}
+
+	log {
+		output file /var/log/caddy/lmalfoid.log
+	}
+}
+
+www.lmalfoid.com {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	redir https://lmalfoid.com{uri} permanent
+}
+
+http://lmalfoid.com, http://www.lmalfoid.com {
+	header -Server
+	redir https://lmalfoid.com{uri} 308
+}
+# end lmalfoid

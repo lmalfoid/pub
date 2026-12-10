@@ -1,0 +1,240 @@
+/* "Night ledger", from the design board: ink-dark ground, warm paper text,
+   Literata for reading, IBM Plex Mono for live numbers and names, silver-green
+   for presence, candle amber for hearts.
+   Fonts are self-hosted: Google Fonts would send each reader's IP to Google
+   before consent. Both are OFL (static/fonts/OFL*.txt). */
+@font-face{font-family:Literata;src:url(/static/fonts/literata-normal.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:Literata;src:url(/static/fonts/literata-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/static/fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/static/fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --bg:#111614; --surface:#161D1A; --raised:#19201D;
+  --ink:#E7E3D8; --ink-2:#C6CCC6; --ink-3:#B9BFB9; --mute:#9AA59F; --mute-2:#8C9690; --faint:#6F7A75;
+  --line:#222B28; --line-2:#2C3632;
+  --live:#9CC5B2; --live-hi:#C6E3D5; --live-dot:#7FD1A8; --live-line:#2E4A3F; --live-bg:#16211D;
+  --heart:#E2A65A; --heart-line:#3A3226;
+  --silver:#C3CACC;
+  --serif:Literata,Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+.md{display:none} /* schema.org microdata holders: for search engines, not layout */
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 var(--serif);overflow-x:clip}
+a{color:var(--live)}a:hover{color:var(--live-hi)}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--live);outline-offset:2px}
+html{-webkit-tap-highlight-color:transparent}
+.page{min-height:100vh;display:flex;flex-direction:column}
+
+/* Reading progress: 3px, fixed to the bottom edge while reading */
+.progress{position:fixed;left:0;bottom:0;z-index:4;display:block;width:100%;height:3px;border:0;margin:0;appearance:none;background:#1E2724;color:var(--live)}
+.progress::-webkit-progress-bar{background:#1E2724}
+.progress::-webkit-progress-value{background:var(--live)}
+.progress::-moz-progress-bar{background:var(--live)}
+
+/* Header */
+.top{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 40px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:40px;flex:none}
+.brand.lockup{line-height:normal;gap:10px;font-size:15px;letter-spacing:.08em;font-variant:small-caps}
+.brand.lockup img{width:28px;height:28px}
+.brand .where{display:none}
+.brand .words{display:flex;flex-direction:column;gap:4px;line-height:normal}
+.brand .name{font-size:20px;letter-spacing:.06em;line-height:1.1;white-space:nowrap}
+.brand .series{font-size:11.61px;font-style:italic;color:var(--mute);white-space:nowrap}
+.chnav{display:flex;align-items:center;gap:8px;font:13px var(--mono)}
+.chnav a{text-decoration:none;padding:6px 4px}
+.chnav .off{color:var(--faint)}
+.chnav .at{color:var(--ink-3);padding:6px 10px;border:1px solid var(--line-2);border-radius:6px}
+.live{display:flex;align-items:center;gap:12px;font:13px var(--mono)}
+.herenow{position:absolute;top:calc(100% + 8px);right:40px;z-index:3;width:min(320px,calc(100vw - 32px));background:var(--raised);border:1px solid var(--line-2);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.hn-title{color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hn-row{display:flex;justify-content:space-between;gap:12px}
+.hn-name{color:var(--live-hi)}
+.hn-name.you{color:var(--heart)}
+.hn-where,.hn-more{color:var(--faint)}
+.hn-more{font-size:12px}
+.pill{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--live-line);background:var(--live-bg);color:var(--live-hi)}
+.dot{width:8px;height:8px;border-radius:4px;background:var(--live-dot);box-shadow:0 0 0 4px rgba(127,209,168,.15)}
+.me{display:none;color:var(--mute-2);text-decoration:none}
+.me b{font-weight:400;color:var(--heart)}
+
+main{width:100%;max-width:860px;margin:0 auto;padding:72px 24px 96px}
+
+/* Chapter */
+.chapter .head{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:56px;text-align:center}
+.kicker{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{margin:0;font-size:48px;font-weight:600;letter-spacing:.01em;line-height:normal}
+.chapter h3{text-align:center;color:var(--mute);font-size:15px;font-weight:600;font-variant:small-caps;letter-spacing:.04em;margin:2.4em 0 1em}
+.paras{display:flex;flex-direction:column;gap:4px}
+.para{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:20px;align-items:start;padding:10px 0;border-radius:6px}
+.para>p{margin:0;padding-left:12px}
+.para:hover,.para:focus-within{background:var(--surface)}
+.rail{display:flex;flex-direction:column;gap:4px;opacity:.35;font:12px var(--mono);transition:opacity .15s}
+.para:hover .rail,.para:focus-within .rail,.rail:has(.on){opacity:1}
+.rail button{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:16px;background:transparent}
+.rail .heart{border:1px solid var(--heart-line);color:var(--heart)}
+.rail .lost .n{color:var(--mute-2)}
+.rail .heart svg{width:14px;height:14px;fill:none;stroke:var(--heart);stroke-width:2;stroke-linejoin:round}
+.rail .heart.on{border-color:var(--heart)}
+.rail .heart.on svg{fill:var(--heart)}
+.rail .lost{border:1px solid var(--line-2);color:var(--ink-3)}
+.rail .lost.on{border-color:var(--ink-3)}
+blockquote{margin:1.2em 0;padding:0 0 0 1em;border-left:2px solid var(--line-2);font-style:italic}
+blockquote em{font-style:normal}
+/* A letter or note in the text: a sheet of paper, upright, salutation and
+   signature in italic, the signature set right. */
+blockquote.letter{margin:1.6em 0;padding:1.1em 1.4em;border:1px solid var(--line-2);border-radius:3px;background:var(--raised);font-style:normal;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+blockquote.letter em{font-style:italic}
+.letter .salutation p,.letter .signoff p{font-style:italic}
+.letter .signoff p{text-align:right}
+.chapter .para p{text-wrap:pretty} /* no one-word last lines */
+.fleuron{font-size:16px;line-height:normal;display:flex;justify-content:center;margin:48px 0;color:#5C6762;letter-spacing:.6em}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:32px}
+.meta{font:13px var(--mono);color:var(--mute-2)}
+.btn{line-height:normal;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--live);color:#0F1513;text-decoration:none;font-size:16px}
+.btn:hover{background:var(--live-hi);color:#0F1513}
+.btn.ghost{background:none;border:1px solid var(--line-2);color:var(--ink-2)}
+.btn.ghost:hover{border-color:var(--ink-3)}
+
+/* Library */
+.library{max-width:1120px;display:flex;flex-direction:column;gap:40px}
+.library h1{font-size:40px;letter-spacing:normal}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:32px}
+.book:only-child{grid-column:1/-1;max-width:760px} /* one book: as wide as the chapter list, so the blurb isn't a column of 3-word lines */
+.book{display:flex;flex-wrap:wrap;gap:28px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.cover{flex:none;width:200px;height:300px;padding:14px;background:#1B2B25;border-radius:4px 8px 8px 4px;box-shadow:inset 6px 0 0 #142019,0 12px 28px rgba(0,0,0,.45);text-decoration:none}
+.cover>span{height:100%;border:1px solid #5F8A78;padding:28px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.cover .vol{font:10px var(--mono);letter-spacing:.24em;color:var(--live)}
+.cover .t{line-height:normal;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cover .t1{font-size:24px;line-height:1.15;letter-spacing:.04em;font-variant:small-caps;color:var(--ink)}
+.cover .and{display:flex;align-items:center;gap:8px;font-size:10px;font-style:italic;color:var(--mute)}
+.cover .and::before,.cover .and::after{content:"";width:28px;height:1px;background:#5F8A78}
+.cover .t2{font-size:18px;font-style:italic;color:var(--ink-2)}
+.cover .gem{width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--live)}
+.about{flex:1 1 220px;display:flex;flex-direction:column;gap:14px}
+.about h2{margin:0;display:flex;flex-direction:column;gap:2px;font-weight:600}
+.about h2 .a{line-height:normal;font-size:15px;font-weight:400;letter-spacing:.04em;color:var(--mute-2)}
+.about h2 .a small{font-size:12px}
+.about h2 .b{font-size:28px;line-height:1.2}
+.about .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;margin:0;line-height:normal}
+.about .by{font-size:15px;color:var(--mute)}
+.about .tags{list-style:none;margin:-6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font:12px/1.5 var(--mono);color:var(--mute-2)}
+.about .tags li:not(:last-child)::after{content:"·";padding:0 8px;color:var(--faint)} /* after, not before: a wrapped line never opens on a dot */
+.about .blurb{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.about .meta>div{display:contents} /* via.Child's container around .now */
+.about .meta .now{display:inline-flex;align-items:center;gap:6px;color:var(--live-hi)}
+.about .meta .now::before{content:"";width:6px;height:6px;border-radius:3px;background:var(--live-dot)}
+.about .btn{font-size:15px}
+.about .btn.ghost{padding:0 18px}
+.about .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.toc{list-style:none;padding:0;margin:0;font-size:16px;max-width:760px}
+.toc a{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--live-hi)}
+.toc .n{font:13px/1.9 var(--mono);color:var(--mute-2);width:2em}
+
+/* Plain pages */
+.prose{max-width:36em}
+.prose h1{font-size:40px;margin-bottom:.6em}
+.prose p{color:var(--ink-2)}
+.prose h2{font-size:22px;font-weight:600;margin:1.8em 0 .4em}
+.me-page .you{font-weight:400;color:var(--heart)}
+.code-shown{margin:0 0 16px}
+.code{display:inline-block;font:500 24px var(--mono);letter-spacing:.08em;color:var(--live-hi);padding:10px 16px;border:1px solid var(--live-line);border-radius:8px;background:var(--live-bg);user-select:all}
+.code-shown .hint,.note{font:13px var(--mono);color:var(--mute)}
+.redeem{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.redeem label{flex-basis:100%;font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.redeem input{flex:1 1 12em;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--raised);color:var(--ink);font:16px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.redeem input:focus-visible{outline:2px solid var(--live);outline-offset:2px}
+
+/* Footer */
+footer{margin-top:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:24px 40px 32px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--mute-2)}
+footer p{margin:0}
+footer a{color:var(--mute)}
+
+/* Consent: a bar at the bottom, never in the way of the text. */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;max-width:44em;margin:0 auto;padding:14px 16px;background:var(--raised);border:1px solid var(--line-2);border-radius:10px;font-size:14px;line-height:1.5;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.consent p{margin:0;flex:1 1 20em;color:var(--ink-2)}
+.consent .choices{display:flex;gap:8px}
+.consent button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line-2);background:none;color:var(--ink-2);font-size:15px}
+.consent button:first-child{background:var(--live);border-color:var(--live);color:#0F1513}
+
+/* Heatmap: one hue per metric, ten shade buckets (the CSP allows no inline styles). */
+.metrics{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.5em;font:13px var(--mono)}
+.metrics a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line-2);border-radius:18px;text-decoration:none;color:var(--mute)}
+.metrics a.on{color:var(--ink);border-color:var(--ink-3)}
+.heatlink{text-align:center;margin:0 0 32px;font:13px var(--mono)}
+.heat .note{font:13px var(--mono);color:var(--mute-2)}
+.heat{--hue:var(--heart)}
+.heat.lost{--hue:var(--silver)}
+.heat.dropoff{--hue:#C86F5E}
+.heat.dwell{--hue:var(--live)}
+.heat p[id]{margin:0 -12px 4px;padding:10px 12px;border-radius:6px}
+.heat .h1{background:color-mix(in srgb,var(--hue) 5%,transparent)}
+.heat .h2{background:color-mix(in srgb,var(--hue) 9%,transparent)}
+.heat .h3{background:color-mix(in srgb,var(--hue) 13%,transparent)}
+.heat .h4{background:color-mix(in srgb,var(--hue) 17%,transparent)}
+.heat .h5{background:color-mix(in srgb,var(--hue) 21%,transparent)}
+.heat .h6{background:color-mix(in srgb,var(--hue) 25%,transparent)}
+.heat .h7{background:color-mix(in srgb,var(--hue) 30%,transparent)}
+.heat .h8{background:color-mix(in srgb,var(--hue) 35%,transparent)}
+.heat .h9{background:color-mix(in srgb,var(--hue) 42%,transparent)}
+.heat .stat{display:block;font:12px var(--mono);color:var(--mute-2);margin-top:4px}
+.heat .h7 .stat,.heat .h8 .stat,.heat .h9 .stat{color:var(--ink)}
+
+/* Contents menu: phone only (board: 44px hamburger, #B9BFB9, no border). */
+.contents{display:none}
+.contents summary{list-style:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink-3);cursor:pointer}
+.contents summary::-webkit-details-marker{display:none}
+.contents svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.contents .menu{position:absolute;top:100%;left:16px;right:16px;z-index:3;margin-top:8px;background:var(--raised);border:1px solid var(--line-2);border-radius:10px;padding:8px 16px;display:flex;flex-direction:column;font-size:16px}
+.contents .menu a{display:flex;gap:12px;min-height:44px;align-items:center;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.contents .menu a:last-child{border-bottom:0}
+.contents .menu a.at{color:var(--heart)}
+.contents .menu .n{font:13px var(--mono);color:var(--mute-2);width:2em}
+
+/* Phone (board: Phone.dc.html): logo + "Ch. n · Title" in the header, the
+   count alone in the pill, a paragraph's buttons only once it is tapped
+   (tabindex=-1 makes a tap focus it: no script), "you are" in a bottom bar. */
+@media (max-width:760px){
+  .chapter .para p{hyphens:auto;hyphenate-limit-chars:7 3 3} /* narrow columns: even the ragged edge; long words only */
+  .letter .para+.para{margin-top:.6em}
+  blockquote.letter{padding:.9em 1em}
+  body{font-size:17px;line-height:1.65}
+  .top{gap:8px;padding:8px 16px;flex-wrap:nowrap}
+  .herenow{right:16px}
+  .brand .words{display:none}
+  .brand img,.brand.lockup img{width:22px;height:22px}
+  .brand.lockup{line-height:normal;font:13px var(--mono);letter-spacing:normal;font-variant:normal;color:var(--ink-3);gap:8px}
+  .brand.lockup .title{display:none}
+  .brand .where{display:inline}
+  .chnav{display:none}
+  .contents{display:block}
+  .pill{gap:6px;padding:0 12px}
+  .pill .lbl{display:none}
+  .dot{box-shadow:none}
+  main{padding:20px 20px 72px}
+  h1{font-size:36px}
+  .paras{gap:14px}
+  .para{grid-template-columns:minmax(0,1fr);gap:12px;margin:0 -10px;padding:0 10px;border-radius:8px}
+  .para:hover{background:none}
+  .para:focus-within{background:var(--raised);padding:10px}
+  .para:focus{outline:none}
+  .para>p{padding-left:0}
+  .rail{display:none;flex-direction:row;gap:8px;font-size:13px;opacity:1}
+  .para:focus-within .rail,.rail:has(.on){display:flex}
+  .rail button{gap:8px;min-height:44px;padding:0 16px;border-radius:22px}
+  .rail .heart{border-color:var(--heart)}
+  .rail .heart svg{width:16px;height:16px;fill:currentColor;stroke:currentColor}
+  .rail .heart.on{background:var(--heart);color:#1A140C}
+  .rail .heart.on svg{fill:currentColor}
+  .me{display:flex;justify-content:flex-end;gap:.5ch;position:fixed;left:0;right:0;bottom:0;z-index:1;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg);font-size:12px}
+  footer{padding-bottom:72px}
+  .consent{bottom:56px;z-index:2}
+  .cover{width:160px;height:240px;padding:11px} /* 0.8 of the desktop cover, insides too */
+  .cover>span{padding:22px 10px}
+  .cover .t1{font-size:19px}
+  .cover .t2{font-size:14.5px}
+  .cover .and::before,.cover .and::after{width:22px}
+}

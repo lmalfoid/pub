@@ -1,0 +1,172 @@
+// Command pub serves the L. Malfoy reader site.
+//
+// Env:
+//
+//	ADDR             listen address (default 127.0.0.1:8080; Caddy sits in front)
+//	SITE_ORIGIN      public origins, comma-separated, main one first, e.g.
+//	                 https://example.org; sets the trusted origins, Secure
+//	                 cookies and the origin of canonical and preview URLs.
+//	                 Required in production.
+//	VIA_SESSION_KEY  session signing key; without it sessions die on restart
+//	                 (sessions themselves are kept in DB_PATH)
+//	DB_PATH          SQLite file (default data/pub.db)
+package main
+
+import (
+	"context"
+	"embed"
+	"errors"
+	"io/fs"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"runtime/debug"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/go-via/via"
+
+	"github.com/lmalfoid/pub/internal/book"
+	"github.com/lmalfoid/pub/internal/store"
+)
+
+// Content and assets are embedded so a deploy is one file.
+//
+//go:embed static content
+var files embed.FS
+
+var (
+	chapters []book.Chapter
+	db       *store.Store
+)
+
+func chapterByN(n int) (book.Chapter, bool) {
+	if n >= 1 && n <= len(chapters) && chapters[n-1].N == n {
+		return chapters[n-1], true
+	}
+	return book.Chapter{}, false
+}
+
+func env(k, def string) string {
+	if v := os.Getenv(k); v != "" {
+		return v
+	}
+	return def
+}
+
+func version() string {
+	if bi, ok := debug.ReadBuildInfo(); ok {
+		for _, s := range bi.Settings {
+			if s.Key == "vcs.revision" && len(s.Value) >= 7 {
+				return s.Value[:7]
+			}
+		}
+	}
+	return "dev"
+}
+
+// sessionTTL bounds how long a reader may stay away and still be the same
+// reader. via renews only once half is left, so a session can end ~90 days
+// after the last visit. The privacy page states the 180.
+const sessionTTL = 180 * 24 * time.Hour
+
+func sweepSessions(s store.Sessions) {
+	for range time.Tick(time.Hour) {
+		if err := s.Sweep(); err != nil {
+			log.Printf("sessions: sweep: %v", err)
+		}
+	}
+}
+
+func main() {
+	var err error
+	if chapters, err = book.Load(files, "content"); err != nil {
+		log.Fatal(err)
+	}
+	smarten(chapters)
+	for i, c := range chapters {
+		if c.N != i+1 { // chapterByN indexes by position
+			log.Fatalf("content: chapter %d missing", i+1)
+		}
+	}
+
+	dbPath := env("DB_PATH", "data/pub.db")
+	if err := os.MkdirAll(filepath.Dir(dbPath), 0o750); err != nil {
+		log.Fatal(err)
+	}
+	db, err = store.Open(dbPath)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer db.Close()
+
+	if err := stampChapters(db, time.Now()); err != nil {
+		log.Fatal(err)
+	}
+
+	sessions := store.Sessions{DB: db.DB}
+	go sweepSessions(sessions)
+	opts := []via.Option{
+		via.WithSessionStore(sessions),
+		// Readers come back weeks apart; each visit pushes expiry out again.
+		via.WithSessionTTL(sessionTTL),
+		via.WithHead(via.Head{
+			Lang: "en",
+			// Without the viewport meta, phones lay the page out 980px wide.
+			Raw: `<meta name="viewport" content="width=device-width, initial-scale=1">` +
+				`<meta name="theme-color" content="#111614">` +
+				`<link rel="icon" href="/static/logo.svg" type="image/svg+xml">` +
+				`<link rel="alternate" type="application/atom+xml" title="` + bookTitle + `" href="/feed.xml">`,
+		}),
+	}
+	for o := range strings.SplitSeq(os.Getenv("SITE_ORIGIN"), ",") {
+		if o = strings.TrimSuffix(strings.ToLower(strings.TrimSpace(o)), "/"); o != "" {
+			origins = append(origins, o)
+			opts = append(opts, via.WithTrustedOrigin(o))
+		}
+	}
+	if len(origins) > 0 {
+		opts = append(opts, via.WithSecureCookies())
+	}
+	vr := via.NewRouter(opts...)
+	via.Mount(vr, "/", Library{})
+	via.Mount(vr, "/ch/{n}", ChapterPage{})
+	via.Mount(vr, "/privacy", Privacy{})
+	via.Mount(vr, "/me", MePage{})
+	via.Mount(vr, "/heat/{n}/{metric}", HeatPage{})
+	go heatLoop()
+
+	static, _ := fs.Sub(files, "static")
+	mux := http.NewServeMux()
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(static)))
+	mux.HandleFunc("GET /robots.txt", robots)
+	mux.HandleFunc("GET /sitemap.xml", sitemap)
+	mux.HandleFunc("GET /feed.xml", feed)
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
+		w.Write([]byte("ok " + version() + "\n"))
+	})
+	mux.Handle("/", vr) // via serves /_via/datastar.js, so it owns the root
+
+	srv := &http.Server{
+		Addr:              env("ADDR", "127.0.0.1:8080"),
+		Handler:           mux,
+		ReadHeaderTimeout: 10 * time.Second,
+	}
+	go func() {
+		if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+			log.Fatal(err)
+		}
+	}()
+	log.Printf("pub %s on %s, %d chapters", version(), srv.Addr, len(chapters))
+
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+	<-stop
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	vr.Shutdown(ctx) // first: open SSE streams would block srv.Shutdown
+	srv.Shutdown(ctx)
+}

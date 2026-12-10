@@ -1,0 +1,49 @@
+# L. Malfoy
+
+Reader site for *Lucretia Malfoy and the Heritage Circle*, a Harry Potter fan fiction posted as working drafts. Go + [via](https://github.com/go-via/via), SQLite, Caddy in front.
+
+## Run locally
+
+    go run ./cmd/export -src ../lucretia-malfoy.md -upto 1   # chapters 1..N → content/
+    go run .                                                # http://127.0.0.1:8080
+
+Needs Go 1.27. `content/` and `static/` are embedded, so re-export and rebuild to publish a chapter. Only chapters up to `-upto` are exported.
+
+## Layout
+
+- `main.go`: mux (`/static/`, `/healthz`, via at `/`), env config, shutdown.
+- `pages.go`: Library `/`, chapter `/ch/{n}`, `/privacy`.
+- `me.go`, `reader.go`: `/me` reader codes; reader key and bot filter.
+- `presence.go`: site-wide "N reading now", one count per reader, names derived from the reader key.
+- `share.go`: search and sharing: canonical URL, link-preview tags (`static/og.png`, 1200×630), schema.org microdata (Book, Chapter; via renders no `<script>`, so no JSON-LD), chapter descriptions from their opening words, robots.txt and sitemap.xml. Origins come from `SITE_ORIGIN` (comma-separated, main first); lmalfoid.go-via.dev is a temporary second name while lmalfoid.com DNS is parked.
+- `feed.go`: Atom feed `/feed.xml`. Chapter dates live in the `chapters` table: published when a chapter first deploys, updated when its text changes; the sitemap and chapter microdata use them.
+- `typo.go`: curly quotes, set at load on the in-memory text (paragraph IDs hash the source, so content/ keeps straight quotes); letter parts (salutation, signature) for quoted blocks.
+- `internal/book`: manuscript parser; paragraph IDs hash the text, so a revised paragraph's reactions start at zero.
+- `internal/store`: SQLite: reactions, reads, sessions (via's session store).
+- `deploy/`: OpenRC service, Caddy block and installer for the go-via-web host (Alpine), which also serves go-via.dev.
+
+## Deploy
+
+Build a bundle and run the installer in one SSH session (the host's port 22 locks out after ~6 quick sessions):
+
+    B=$(mktemp -d)
+    go run ./cmd/export -src ../lucretia-malfoy.md -upto 2
+    CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o $B/lmalfoid-pub .
+    cp deploy/lmalfoid.initd deploy/Caddyfile deploy/install.sh $B/
+    cp <caddy build, see "Caddy"> $B/caddy
+    (cd $B && sha256sum lmalfoid-pub lmalfoid.initd Caddyfile caddy > SHA256SUMS)
+    tar -C $B -cz . | ssh go-via-web 'rm -rf stage/lmalfoid && mkdir -p stage/lmalfoid && tar -xz -C stage/lmalfoid && cd stage/lmalfoid && sh ./install.sh'
+
+`install.sh` keeps the old binary as `lmalfoid-pub.prev`, makes `/etc/lmalfoid.env` (session key) on first run only, and appends the Caddy block once, restoring `/etc/caddy/Caddyfile.pre-lmalfoid` if validation fails. The service listens on 127.0.0.1:8083 and logs to `/var/log/lmalfoid.log`.
+
+Sessions live in the SQLite file (`sessions` table, 180-day sliding cookie) and survive restarts while `VIA_SESSION_KEY` stays the same. A reader's name is derived from their session, so it survives too.
+
+## Caddy
+
+The host's Caddy (`/usr/local/bin/caddy`, shared with go-via.dev) is a custom build; `install.sh` installs the bundled one when it differs, keeping `caddy.prev`, and restores both binary and Caddyfile if `checkconfig` fails. Build it with:
+
+    CGO_ENABLED=0 GOOS=linux GOARCH=amd64 xcaddy build v2.11.7 \
+      --with github.com/ueffel/caddy-brotli@v1.6.0 \
+      --with github.com/mholt/caddy-ratelimit@v0.1.0 --output caddy
+
+Rate limits live in `deploy/Caddyfile` (`rate_limit` zones: per IP, page loads, `/me` actions per IP, per cookie and site-wide). The app has none; it only refuses sessions to bot user agents (`reader.go`).

@@ -1,0 +1,1453 @@
+{
+ "n": 1,
+ "title": "Probation",
+ "scenes": [
+  {
+   "title": "The Legilimens, August 1998",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "01-c86deefdb9338a2b",
+       "runs": [
+        {
+         "t": "The room is on Level Two of the Ministry and has no window. It holds a table, two chairs, and an Auror on a stool by the door with the "
+        },
+        {
+         "t": "Prophet",
+         "em": true
+        },
+        {
+         "t": " open on his knee."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a7461c6d68334e19",
+       "runs": [
+        {
+         "t": "The man across the table has ink on his cuff and a cold. He blows his nose, folds the handkerchief into his pocket and uncaps his quill."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-33a90f4afde0820c",
+       "runs": [
+        {
+         "t": "\"Miss Malfoy. I am here for names. It goes quicker if you don't push.\" He raises his wand to the level of her eyes. \"Look at me, please. "
+        },
+        {
+         "t": "Legilimens.",
+         "em": true
+        },
+        {
+         "t": "\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-ded87be8936516bc",
+       "runs": [
+        {
+         "t": "He comes in fast, like a man who has been told to search a house and wants his lunch."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-6fb4e5e831000ecd",
+       "runs": [
+        {
+         "t": "Lucretia opens the rooms before he can reach for the handles. A necklace on a velvet tray in Borgin's back room, and her own hand on the counter, paying for it. A bottle of oak-matured mead she never carried, and the coin in her pocket that went warm when Madam Rosmerta sent it on. A cabinet in a room full of broken things, and her own wand at its hinges, night after night."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-c228f54412950e94",
+       "runs": [
+        {
+         "t": "He turns each one over. They are all true, and all in her statement. His quill stays where it is."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-bbde63706b864b63",
+       "runs": [
+        {
+         "t": "\"Who came to the house?\" His voice is a long way off."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-123e7d3b6abb87ca",
+       "runs": [
+        {
+         "t": "She gives him the cellar. The lamp on its hook by the door. Two people on the floor at the bottom of the steps, a girl in a torn jumper and an old man with his hands in his lap, and her aunt taking the lamp down to them. Her aunt went down most evenings that winter. Lucretia shows him three."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-657913ef95333966",
+       "runs": [
+        {
+         "t": "He wants the others. He goes along the hall towards the study, past the coats on their pegs. There is one evening at the end of that hall. She gives him the hall in the morning instead, with the sun on the floor and nobody in it, and he walks the length of it and turns at the end. The evening stays behind a door he passes twice."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-3182e2d14d76d407",
+       "runs": [
+        {
+         "t": "\"Who else?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-8558322ce05473d5",
+       "runs": [
+        {
+         "t": "He pushes. Something pulls tight behind her left eye. She hands him the dining room: the long table, the Dark Lord at the head of it, her father halfway down with his hands flat on the cloth. Every name at that table was in the papers by June. He takes them anyway, and stays a while, and goes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-80f357ff423285be",
+       "runs": [
+        {
+         "t": "The room comes back. He blows his nose. Then he writes, and she reads it upside down: "
+        },
+        {
+         "t": "The accused is trained in Occlumency. Nothing could be forced beyond her own statement.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-30e1c7eb55503931",
+       "runs": [
+        {
+         "t": "\"Thank you, Miss Malfoy. That's all.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-fc26b7496415c124",
+       "runs": [
+        {
+         "t": "In the lift she finds blood on her lip. She wipes it on the inside of her sleeve before the grilles open."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Wizengamot",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "01-67872d448fe75392",
+       "runs": [
+        {
+         "t": "The Wizengamot sits in a dungeon at the bottom of the Ministry, and the chair in the middle of it has chains on the arms. They don't bind her. They lie there and clink when she moves, so she doesn't move."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-ae3c5ef2d2cc6630",
+       "runs": [
+        {
+         "t": "She is eighteen. She has her father's pale, pointed face and her mother's straight back, and hair so fair it is almost white, pinned up this morning by her mother's hands. Her robes were made for her before the war came to the house, and hang off her now."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-2575e02172583ba6",
+       "runs": [
+        {
+         "t": "The benches rise on three sides, and they are full. Her father sat in this chair last week, named nobody, and went to Azkaban. Her mother was never charged; she never took the Mark."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-6194cdc2252426bd",
+       "runs": [
+        {
+         "t": "She has been sworn. The witch presiding reads from her parchment."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-ebf8d86c4f0d2ad9",
+       "runs": [
+        {
+         "t": "\"Lucretia Malfoy. The charges against you are these. That in the summer of 1996, being sixteen years of age, you took the Dark Mark. That you conspired in the murder of Albus Dumbledore. That in pursuit of it you caused a cursed necklace to be carried into Hogwarts, by which a student was gravely injured, and poisoned a bottle of mead, by which another nearly died. That you held Madam Rosmerta under the Imperius Curse to carry both. That on the thirtieth of June 1997 you admitted Death Eaters into the school, by means of a cabinet you had repaired for the purpose. That you were present at Malfoy Manor while prisoners were held and tortured there.\" She looks up. \"Do you dispute any of that?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a06fcf42f6466d91",
+       "runs": [
+        {
+         "t": "\"No.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-9178ba845007b6c5",
+       "runs": [
+        {
+         "t": "\"The student who was injured. Do you know her name?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-6e7a942996134fd1",
+       "runs": [
+        {
+         "t": "\"Katie Bell.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-644dd9e015e23721",
+       "runs": [
+        {
+         "t": "\"And the one who was poisoned?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-d68e5d0c51b4e48b",
+       "runs": [
+        {
+         "t": "\"Ronald Weasley.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-7f53997ae3e5126d",
+       "runs": [
+        {
+         "t": "\"You were sixteen. Were you threatened?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-cf87b23d0f70cff8",
+       "runs": [
+        {
+         "t": "\"Yes.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-899fc8d245ef6e83",
+       "runs": [
+        {
+         "t": "\"By whom?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-753996cfd2473dc0",
+       "runs": [
+        {
+         "t": "\"The Dark Lord.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-f2dcf8f4a9dc7680",
+       "runs": [
+        {
+         "t": "\"Is that your defence?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-e86a4223dce9b28e",
+       "runs": [
+        {
+         "t": "\"No,\" Lucretia says. \"It is what happened.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-99bdfe972f810238",
+       "runs": [
+        {
+         "t": "The witch turns a page. \"Who else came to that house?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-fea4aad4271646a2",
+       "runs": [
+        {
+         "t": "A name comes to her before the question is finished. A man in the gallery, four rows up, who has watched her from the moment she sat down."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-339fdaa19b79886d",
+       "runs": [
+        {
+         "t": "One word, and he would be in front of an Auror by Friday."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-345edabdd25b0e4e",
+       "runs": [
+        {
+         "t": "\"It would be remembered in your favour, Miss Malfoy.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-0c2ca958b07512d2",
+       "runs": [
+        {
+         "t": "\"I know,\" she says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-577114aad633c87f",
+       "runs": [
+        {
+         "t": "The last man who bought his way out of this chair with names lived fifteen years on the bargain, and they found him in the end. This time it would be her mother."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-ccb11344bb64e446",
+       "runs": [
+        {
+         "t": "The witch waits with her quill lifted. Up in the gallery the man has not looked away. Lucretia keeps her back an inch off the wood, and says nothing, and the chains are quiet."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-75b28858807bc7ac",
+       "runs": [
+        {
+         "t": "Then someone is on his feet. She has not seen him since the morning after the battle. He is thinner, and his hair is no tidier for the Wizengamot than it ever was for school."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-f8f2bf8b0563ee30",
+       "runs": [
+        {
+         "t": "\"Mr Potter,\" the witch says. \"You have not been called.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-16c30d23ced9547c",
+       "runs": [
+        {
+         "t": "He doesn't sit down. \"I was on that tower, under my cloak. I couldn't move. I saw her disarm Dumbledore. She isn't the one who murdered him. She lowered her wand.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-22ed0285f33067f7",
+       "runs": [
+        {
+         "t": "Lucretia grips the arms of the chair, and the chains clink."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-2ab9751423cdcbec",
+       "runs": [
+        {
+         "t": "\"She let Death Eaters into the school,\" the witch says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-e25f74c8aeab10de",
+       "runs": [
+        {
+         "t": "\"She did. She's just told you so. And at the Manor she looked straight at me and told her family she couldn't be sure it was me. If she'd said my name, I'd be dead. She's not innocent. But I'm alive because of her.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-619dda0c4d0ffcdf",
+       "runs": [
+        {
+         "t": "It is true, and he has the reason wrong."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-7c832e962beafa8b",
+       "runs": [
+        {
+         "t": "The witch calls for the vote. Hands go up along the benches, not all at once, and Lucretia counts them. It is more than half. It is not many more."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-ccf0bd00df467860",
+       "runs": [
+        {
+         "t": "\"Probation,\" the witch says. \"Two years of restricted magic. Your wand will be examined on the first of every month. You are not to leave the country. What remains of the Malfoy inheritance is forfeit to reparations.\" She rolls up her parchment. \"You may stand.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-0d173cf6602448b5",
+       "runs": [
+        {
+         "t": "The chains don't move when she gets up. Her legs take longer."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-3c5ce9c6eb7be3a8",
+       "runs": [
+        {
+         "t": "Her mother is waiting in the corridor outside. Potter is there too, briefly, stopped by a clerk with a form to sign. Her mother inclines her head to him, an inch, as she would to an equal, and he nods back. Lucretia has no idea what that is for."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-5f357cbbf135934a",
+       "runs": [
+        {
+         "t": "\"Did my mother ask you to do that, Potter?\" she asks."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a06fcf42f6466d91-2",
+       "runs": [
+        {
+         "t": "\"No.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-15751c603c215f8a",
+       "runs": [
+        {
+         "t": "\"Then why?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-babcd82be0e4d95c",
+       "runs": [
+        {
+         "t": "\"Because it was true.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-9e20bb55641a7f95",
+       "runs": [
+        {
+         "t": "He signs the clerk's form. The clerk hands him a narrow box, and he opens it and holds out what is inside, handle first. Hawthorn, ten inches. He took it out of her hand at the Manor and finished the war with it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-14f39bbd1c9dcd10",
+       "runs": [
+        {
+         "t": "She takes it. It is her wand, and it doesn't feel like hers."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-bfa19140ec701a6a",
+       "runs": [
+        {
+         "t": "He goes. She looks for his angle."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The letters",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "01-8d141c4bfbe493d4",
+       "runs": [
+        {
+         "t": "They come within the week. She and her mother take breakfast in the kitchen now; neither of them has sat at the dining table since the Dark Lord sat there. Two envelopes of heavy cream parchment are lying side by side next to the teapot. One is for her mother. The other is for her."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "quote": true,
+     "paras": [
+      {
+       "id": "01-0e184469703a440c",
+       "runs": [
+        {
+         "t": "My dear Lucretia,"
+        }
+       ]
+      },
+      {
+       "id": "01-4b5fbfdf5e8974fb",
+       "runs": [
+        {
+         "t": "I was in the gallery for your hearing. You answered very sensibly, and I wanted you to know that it was noticed. You were only a child in the war. I hope you will be allowed to forget it, as children do, and I am certain your father, where he is, would wish the same."
+        }
+       ]
+      },
+      {
+       "id": "01-061481c4bb82c85e",
+       "runs": [
+        {
+         "t": "A.S."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-162816e5842e4ac0",
+       "runs": [
+        {
+         "t": "Aldous Selwyn swore to the Wizengamot that he spent the war in Zürich. He spent the week the cellar was full in this house. One evening her father kept him to dinner in the study, and afterwards he put up his hood and went down with her aunt, and came back an hour later, rolling down his sleeves. She and her mother were in the hall. There was nothing on his forearm. She looked. He asked for his coat, and she was the one who fetched it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-24d1062b30e5dae5",
+       "runs": [
+        {
+         "t": "Her mother's letter is in the same hand. She reads it and folds it along its creases."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-88f146f1f70ff14b",
+       "runs": [
+        {
+         "t": "\"France,\" she says. \"Tonight, if it can be arranged. Both of us.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-4a0a2191398693e5",
+       "runs": [
+        {
+         "t": "\"I can't go.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-6ff7758c1962ab05",
+       "runs": [
+        {
+         "t": "\"Then I shall stay until you can.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a06fcf42f6466d91-3",
+       "runs": [
+        {
+         "t": "\"No.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-5c820d360dda07ac",
+       "runs": [
+        {
+         "t": "\"I told the Dark Lord to his face that Potter was dead,\" her mother says, \"so that I could find out whether you were alive. Do not ask me to leave you to Aldous Selwyn.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-52be4fe8a89a293d",
+       "runs": [
+        {
+         "t": "\"That is why you have to go,\" Lucretia says. \"If you named him, the Wizengamot would believe you.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-48933fd98d3aa8f5",
+       "runs": [
+        {
+         "t": "Her mother lays her letter on top of Lucretia's and squares the edges."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-ec80db8541ff3ce4",
+       "runs": [
+        {
+         "t": "\"And you?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-aa5b65b438b44347",
+       "runs": [
+        {
+         "t": "\"Here. Quiet. Where they can see me.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-2c1f0d81fd6a2a3d",
+       "runs": [
+        {
+         "t": "\"For how long?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-cd83acec62d301b0",
+       "runs": [
+        {
+         "t": "\"I don't know.\""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The terrace",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "01-6a3f6f4642b0c59a",
+       "runs": [
+        {
+         "t": "Her mother packs for herself, which Lucretia has never seen her do. Lucretia sits on the end of the bed and hands her the tissue, a sheet at a time. Her mother folds each dress the way she was taught as a girl, sleeves in, the skirt over in thirds, and smooths the tissue on top with the flat of her hand."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-2e95f6e8334d8288",
+       "runs": [
+        {
+         "t": "\"Watch, Lucie,\" she says, and does the next one more slowly."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-8b77ce0f879ae11e",
+       "runs": [
+        {
+         "t": "Lucretia watches. Then her mother takes most of them out again and hangs them back up."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-3484b1d9a9e9aa5e",
+       "runs": [
+        {
+         "t": "\"I shall need very little in France,\" she says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-37c9f0ecd1402e34",
+       "runs": [
+        {
+         "t": "Two trunks. A Portkey for the Thursday morning, arranged by someone who still owes the Blacks a favour."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-984d66d2a4941c13",
+       "runs": [
+        {
+         "t": "On the Wednesday evening her mother goes through the house with a lamp, and Lucretia goes with her. At the dining room door she stops. The long table is under a dust sheet. She looks at it and doesn't go in."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-1040df7b9da7f5e1",
+       "runs": [
+        {
+         "t": "\"You will write,\" she says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-de24ea267dcff6a7",
+       "runs": [
+        {
+         "t": "\"Every month.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-bf508fcfbda06ebe",
+       "runs": [
+        {
+         "t": "\"And you will tell me how your father is.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-762eda46de36c6a6",
+       "runs": [
+        {
+         "t": "\"And what he says?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-878cedb774b3aaa0",
+       "runs": [
+        {
+         "t": "\"Only that.\" Her mother turns down the lamp."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-856aeb16317b0583",
+       "runs": [
+        {
+         "t": "In the morning the Portkey is an old riding boot on the terrace, set to go at nine. The grass is wet. One of the peacocks has come up onto the flagstones to look at the trunks."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-cb087f4ad9f3fbdd",
+       "runs": [
+        {
+         "t": "Her mother puts on her gloves, a finger at a time, and checks the clasp of her cloak. At five to, she pulls the gloves off again and takes Lucretia's face in both hands, as she did on the platform every September, and says nothing at all."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-4f8215395774257e",
+       "runs": [
+        {
+         "t": "At nine her mother's bare hand is on the boot, and then the boot is gone, and the trunks with it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-21d188ceaf742cf2",
+       "runs": [
+        {
+         "t": "Lucretia watches the flagstone where the boot stood. The peacock walks across it. Then she goes in."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "October",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "01-41314c6e18df3b99",
+       "runs": [
+        {
+         "t": "The Ministry's men come with ledgers. They go through the Manor room by room and value everything in it, and Lucretia signs after them. Her great-grandmother's portrait is put down at eleven Galleons and complains about it all afternoon. The peacocks go to a man from Devon."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-81491de2a2e0c206",
+       "runs": [
+        {
+         "t": "The cellar comes near the end. The two men light their wands at the top of the steps. Lucretia takes the lamp from its hook by the door and goes down after them."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-e680fb99fea127a1",
+       "runs": [
+        {
+         "t": "The last time she came down these steps, Luna Lovegood and Mr Ollivander were sitting on this floor. Mr Ollivander made her wand."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-161ac29e6dbb55fa",
+       "runs": [
+        {
+         "t": "At the bottom it is cold and smells of cork. The racks run along both walls to the far end. Her grandfather laid all of it down, a little every year, and her father used to bring guests down after dinner to choose."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-684a1054c4d99385",
+       "runs": [
+        {
+         "t": "One man draws a bottle out by the neck and reads the label by wandlight, and the other writes. The dust comes off on the first man's thumb in a grey roll. He wipes it on his robes and runs one finger down the rack."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-1da32544c0609909",
+       "runs": [
+        {
+         "t": "\"Four dozen.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-addf732f4954b45c",
+       "runs": [
+        {
+         "t": "She walks behind them from rack to rack, with the lamp up over their shoulders, and counts the racks as they go. Eleven. Twelve. At the far wall the clerk rules off his column."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-131f98de2012a8bb",
+       "runs": [
+        {
+         "t": "\"Anything down here that isn't wine?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a06fcf42f6466d91-4",
+       "runs": [
+        {
+         "t": "\"No.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a9f7022787da1ad6",
+       "runs": [
+        {
+         "t": "He lifts his wand and looks along the racks for himself, both walls and back. Bottles. He writes it as she gave it, "
+        },
+        {
+         "t": "Cellar. Wine, five hundred and seventy-six bottles. Nothing else",
+         "em": true
+        },
+        {
+         "t": ", and holds out the ledger and the quill."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a51884767298c4cd",
+       "runs": [
+        {
+         "t": "She sets the lamp on the floor to take them. The light goes along the flags to the far corner, where they are darker in a square the size of a blanket. She signs close beneath his line, "
+        },
+        {
+         "t": "L. Malfoy",
+         "em": true
+        },
+        {
+         "t": "."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-5969743bcf3ee068",
+       "runs": [
+        {
+         "t": "It is in ink now."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-00762557e5429e27",
+       "runs": [
+        {
+         "t": "He shuts the ledger. She picks up the lamp. The men go up first. At the top she shuts the cellar door and hangs the lamp back on its hook."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-0ff37fbf2d664aeb",
+       "runs": [
+        {
+         "t": "What the Ministry has written down goes to auction on Saturday. She is allowed one trunk. She packs it in her bedroom, the last room left to value."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-f45e33f597868b5b",
+       "runs": [
+        {
+         "t": "The broom is in the wardrobe, where it has been since she stopped playing: a Nimbus Two Thousand and One. Her father bought seven of them, one for every player, the year she made the team. It would fit in the trunk if she took the winter robes out."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-2215397f24e7b597",
+       "runs": [
+        {
+         "t": "The Ministry man waits with his quill."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-8a8f7f6a6607f7de",
+       "runs": [
+        {
+         "t": "\"That goes,\" she says, and he writes it down and goes out to the landing."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Saturday",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "01-598eeddb6ef02b9e",
+       "runs": [
+        {
+         "t": "The Ministry puts trestles on the lawn and the lots on the trestles, each with a number on a card. By ten the gates are open, and people are walking up the drive."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-42203cff596b57ad",
+       "runs": [
+        {
+         "t": "She stands on the terrace by the drawing-room window, where the Ministry man has put her in case anything needs signing. Nobody comes up the steps."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-5a4dc4e5e880355a",
+       "runs": [
+        {
+         "t": "She knows some of them by face. A witch who used to come to her mother's Christmas dinners turns over the silver salvers one by one and reads the hallmarks. Two men who used to bring their sons to shoot stand by the guns and talk about the weather. A woman she has never seen buys her great-grandmother's portrait for nine Galleons, two less than it was put down at."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-abad3e80c4d176f0",
+       "runs": [
+        {
+         "t": "\"Lot forty. A racing broom, Nimbus Two Thousand and One. One owner.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-6cd9fa3b6e6edc5a",
+       "runs": [
+        {
+         "t": "A boy of about twelve has his hand up before the auctioneer has finished. His father puts it down for him, and bids himself. It goes for six Galleons. The boy carries it off with both arms round it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-9bd3043f95097ca5",
+       "runs": [
+        {
+         "t": "At noon the auctioneer's clerk turns to the page in the ledger with her name at the foot."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-4da86e4d34e7a791",
+       "runs": [
+        {
+         "t": "\"Lot one hundred and twelve. The contents of the cellar, in one lot. Wine, five hundred and seventy-six bottles.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-7ea913611adc3221",
+       "runs": [
+        {
+         "t": "Two dealers from Diagon Alley bid against each other in Sickles, then in Galleons. At the back, under the cedar, a man in a brown coat holds up one finger and keeps it up. The dealers look round at him, and stop."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-3f85ad89ce1a79ad",
+       "runs": [
+        {
+         "t": "The gavel comes down. The man in the brown coat comes to the foot of the steps and says something to the auctioneer, and the auctioneer writes it in his book. She does not know his face. The man is gone before the next lot."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-3d8d890d1b80f21d",
+       "runs": [
+        {
+         "t": "In the afternoon the crates come up the cellar steps, a dozen bottles to a crate, and go down the drive in a line on a levitation charm, an arm's length above the gravel, behind a cart she doesn't know."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a3899f6be9a9e864",
+       "runs": [
+        {
+         "t": "She counts them out of the gate. Forty-eight."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-6ce73c4ea77bc1b4",
+       "runs": [
+        {
+         "t": "When the cart has gone, she opens her trunk on the floor of the hall, where the chairs used to stand. She puts Selwyn's letter into the lining, under the hem, where she used to keep things she didn't want her father to find."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

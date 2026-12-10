@@ -1,0 +1,105 @@
+package main
+
+import (
+	"log/slog"
+
+	"github.com/go-via/via"
+	"github.com/go-via/via/h"
+	"github.com/go-via/via/on"
+
+	"github.com/lmalfoid/pub/internal/names"
+)
+
+// MePage is /me: the reader's name, a code to save, and a form to bring an
+// earlier reader back with their code. Its only actions are MakeCode and
+// Redeem (no presence pill, no consent bar), so Caddy's rate limit on
+// /me/_via/a/* limits exactly those (deploy/Caddyfile).
+type MePage struct {
+	// Typed is a signal because only the browser knows what was typed.
+	Typed via.Signal[string]
+	name  string
+	code  string // shown once, right after it is made; never stored readable
+	note  string // result of the last action
+}
+
+func (m *MePage) PageMeta() via.Meta {
+	return via.Meta{Title: "Your reader code · " + siteName, Lang: "en", Assets: assets, Robots: "noindex"}
+}
+
+func (m *MePage) OnInit(ctx *via.Ctx) error {
+	if k := ensureReader(ctx); k != "" {
+		m.name = names.For(k)
+	}
+	return nil
+}
+
+// MakeCode shows a new code and cancels the reader's earlier one.
+func (m *MePage) MakeCode(ctx *via.Ctx) {
+	k := readerKey(ctx)
+	if k == "" {
+		return
+	}
+	c, err := db.NewCode(k)
+	if err != nil {
+		slog.Error("codes: new", "err", err)
+		m.note = "Something went wrong. Try again."
+		return
+	}
+	m.code, m.note = c, ""
+}
+
+// Redeem makes this browser read as the reader the code belongs to. The
+// session ID rotates after, as after any login.
+func (m *MePage) Redeem(ctx *via.Ctx) {
+	if ctx.Session().ID() == "" || isBot(ctx.Request()) {
+		return
+	}
+	k, ok, err := db.Redeem(m.Typed.Get())
+	if err != nil {
+		slog.Error("codes: redeem", "err", err)
+		m.note = "Something went wrong. Try again."
+		return
+	}
+	if !ok {
+		m.note = "That code doesn't match a reader."
+		return
+	}
+	p := prefs(ctx)
+	p.Reader = k
+	ctx.Session().Put(p)
+	ctx.Session().Rotate()
+	ctx.Redirect("/me")
+}
+
+func (m *MePage) View() h.H {
+	return h.Div(h.Class("page"),
+		top(nil, h.Span()),
+		h.Main(h.Class("prose me-page"),
+			h.H1(h.Str("Your reader code")),
+			via.When(m.name != "", func() h.H {
+				return h.P(h.Str("You are "), h.Strong(h.Class("you"), h.Str(m.name)), h.Str(". This browser remembers you for up to 180 days."))
+			}),
+			h.H2(h.Str("Save a code")),
+			h.P(h.Str("A code brings back your name, reactions and reading progress in another browser, or here after the cookie is gone. Anyone with it can react as you. Making a new code cancels the old one.")),
+			via.When(m.code != "", func() h.H {
+				return h.Div(h.Class("code-shown"),
+					h.El("output", h.Class("code"), h.Str(m.code)),
+					h.P(h.Class("hint"), h.Str("Copy it now: it is shown only once.")),
+				)
+			}),
+			h.Button(h.Type("button"), h.Class("btn"), on.Click(m.MakeCode), h.Str("Make a code")),
+			h.H2(h.Str("Have a code?")),
+			h.Form(h.Class("redeem"), on.Submit(m.Redeem),
+				h.Label(h.For("code-in"), h.Str("Reader code")),
+				h.Input(h.ID("code-in"), h.Type("text"), m.Typed.Bind(), h.AutoComplete("off"),
+					h.RawAttr("autocapitalize", "characters"), h.RawAttr("spellcheck", "false"),
+					h.MaxLength(20), h.Placeholder("XXXX-XXXX-XXXX"), h.Required(true)),
+				h.Button(h.Type("submit"), h.Class("btn ghost"), h.Str("Use code")),
+			),
+			via.When(m.note != "", func() h.H { return h.P(h.Class("note"), h.Aria("live", "polite"), h.Str(m.note)) }),
+			// Caddy answers a 429 past its limit, which shows as no change here.
+			h.P(h.Class("note"), h.Str("Ten tries per 15 minutes. If nothing happens, wait and try again.")),
+		),
+		footer(),
+	)
+}

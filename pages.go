@@ -1,0 +1,499 @@
+package main
+
+import (
+	"fmt"
+	"log/slog"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/go-via/via"
+	"github.com/go-via/via/h"
+	"github.com/go-via/via/on"
+
+	"github.com/lmalfoid/pub/internal/book"
+	"github.com/lmalfoid/pub/internal/store"
+)
+
+const (
+	bookTitle = "Lucretia Malfoy and the Heritage Circle"
+	siteName  = "L. Malfoy"
+	tagline   = "A Malfoid Fanfic Series"
+	author    = "L. Malfoy"
+	// blurb is the library card's two or three lines; empty hides the paragraph.
+	blurb = "August 1998. Lucretia Malfoy admits every charge and names nobody, though it would count in her favour. Potter stands up uncalled to speak for her. Her father goes to Azkaban; she goes to a room four flights up, with a loose floorboard and what she kept from the Wizengamot under it."
+)
+
+// tags are the fandom terms readers search for (AO3's tag names), shown under
+// the author. Premise and genre only: nothing a chapter has yet to reveal.
+var tags = []string{"Harry Potter", "Malfoid", "Female Draco Malfoy", "Post-war", "Political thriller", "Slow burn", "Morally grey"}
+
+// assets is constant: via derives the CSP from it and panics if it varies.
+var assets = via.Assets{Styles: []via.Style{{Href: "/static/site.css"}}}
+
+var numWords = []string{"Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
+	"Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty",
+	"Twenty-one", "Twenty-two", "Twenty-three", "Twenty-four", "Twenty-five", "Twenty-six", "Twenty-seven",
+	"Twenty-eight", "Twenty-nine", "Thirty"}
+
+func chapterLabel(n int) string {
+	if n < len(numWords) {
+		return "Chapter " + numWords[n]
+	}
+	return "Chapter " + strconv.Itoa(n)
+}
+
+func chapterHref(n int) string { return "/ch/" + strconv.Itoa(n) }
+
+// top takes the rendered presence child: via.Child's argument must be a field
+// selector on the page (l.Presence), not a copy passed in.
+// nav is the chapter navigation, nil on other pages. Chapter pages pass
+// their chapter so the brand becomes the board's book lockup.
+func top(nav, live h.H, ch ...book.Chapter) h.H {
+	brand := h.A(h.Class("brand"), h.Href("/"), h.Aria("label", siteName+", library"),
+		h.Img(h.Src("/static/logo.svg"), h.Alt("")),
+		h.Span(h.Class("words"),
+			h.Span(h.Class("name"), h.Str("L. MALFOY")),
+			h.Span(h.Class("series"), h.Str(tagline)),
+		),
+	)
+	if len(ch) == 1 {
+		brand = h.A(h.Class("brand lockup"), h.Href("/"), h.Aria("label", siteName+", library"),
+			h.Img(h.Src("/static/logo.svg"), h.Alt("")),
+			h.Span(h.Class("title"), h.Str(bookTitle)),
+			h.Span(h.Class("where"), h.Str(fmt.Sprintf("Ch. %d · %s", ch[0].N, ch[0].Title))),
+		)
+	}
+	kids := []h.H{h.Class("top")}
+	if len(ch) == 1 {
+		kids = append(kids, contents(ch[0].N))
+	}
+	kids = append(kids, brand)
+	if nav != nil {
+		kids = append(kids, nav)
+	}
+	return h.Header(append(kids, live)...)
+}
+
+// contents is the phone header's chapter menu: a native <details>, so it
+// opens without a script or a server round trip. Desktop uses chnav instead.
+func contents(at int) h.H {
+	return h.El("details", h.Class("contents"),
+		h.El("summary", h.Aria("label", "Contents"),
+			h.El("svg", h.RawAttr("viewBox", "0 0 24 24"), h.Aria("hidden", "true"),
+				h.El("path", h.RawAttr("d", "M4 6h16M4 12h16M4 18h10")))),
+		h.Nav(h.Class("menu"), h.Aria("label", "Chapters"),
+			h.A(h.Href("/"), h.Str("Contents")),
+			via.Each(chapters, func(c book.Chapter) h.H {
+				cls := ""
+				if c.N == at {
+					cls = "at"
+				}
+				return h.A(h.Class(cls), h.Href(chapterHref(c.N)),
+					h.Span(h.Class("n"), h.Str(c.N)), h.Span(h.Str(c.Title)))
+			}),
+		),
+	)
+}
+
+// chnav is "‹ prev · Ch. n of N · next ›"; an end with no chapter is greyed.
+func chnav(n int) h.H {
+	_, hasPrev := chapterByN(n - 1)
+	_, hasNext := chapterByN(n + 1)
+	link := func(ok bool, to int, cls, label string) h.H {
+		if !ok {
+			return h.Span(h.Class("off "+cls), h.Str(label))
+		}
+		return h.A(h.Class(cls), h.Href(chapterHref(to)), h.Str(label))
+	}
+	return h.Nav(h.Class("chnav"), h.Aria("label", "Chapters"),
+		link(hasPrev, n-1, "prev", "‹ prev"),
+		h.Span(h.Class("at"), h.Str(fmt.Sprintf("Ch. %d of %d", n, len(chapters)))),
+		link(hasNext, n+1, "next", "next ›"),
+	)
+}
+
+// words counts a chapter's words, for "N words · about M min".
+func words(c book.Chapter) int {
+	n := 0
+	for _, s := range c.Scenes {
+		for _, b := range s.Blocks {
+			for _, p := range b.Paras {
+				for _, r := range p.Runs {
+					n += len(strings.Fields(r.Text))
+				}
+			}
+		}
+	}
+	return n
+}
+
+// paraOrder maps each paragraph ID to its position in the chapter.
+func paraOrder(c book.Chapter) map[string]int {
+	order := map[string]int{}
+	for _, s := range c.Scenes {
+		for _, b := range s.Blocks {
+			for _, p := range b.Paras {
+				order[p.ID] = len(order)
+			}
+		}
+	}
+	return order
+}
+
+// thousands formats 60320 as "60,320".
+func thousands(n int) string {
+	s := strconv.Itoa(n)
+	for i := len(s) - 3; i > 0; i -= 3 {
+		s = s[:i] + "," + s[i:]
+	}
+	return s
+}
+
+func footer() h.H {
+	return h.Footer(
+		h.P(h.Str("© 2026 lmalfoid · "), h.A(h.Href("/privacy"), h.Str("Privacy")), h.Str(" · "), h.A(h.Href("/me"), h.Str("Reader code"))),
+		h.P(h.Str("Harry Potter and its characters, places and names belong to J.K. Rowling and Warner Bros. This is non-commercial fan fiction, not endorsed by them.")),
+		h.P(h.Str("Drafted and revised with the help of AI tools.")),
+	)
+}
+
+// Library lists the book and its exported chapters.
+type Library struct {
+	Presence Presence
+	Now      Now
+	Consent  Consent
+	origin   string // originOf the request, for PageMeta
+}
+
+func (l *Library) OnInit(ctx *via.Ctx) error {
+	l.origin = originOf(ctx)
+	return nil
+}
+
+func (l *Library) PageMeta() via.Meta {
+	desc := blurb
+	if desc == "" {
+		desc = bookTitle + ", a Harry Potter fan fiction, as working drafts."
+	}
+	// The book's name and genre lead: they are what people search for.
+	return shared(via.Meta{Title: bookTitle + ", a Harry Potter fan fiction", Lang: "en", Assets: assets, Description: desc}, l.origin, "/")
+}
+
+func (l *Library) View() h.H {
+	total := 0
+	for _, c := range chapters {
+		total += words(c)
+	}
+	chs := "chapters"
+	if len(chapters) == 1 {
+		chs = "chapter"
+	}
+	return h.Div(h.Class("page"),
+		top(nil, via.Child(l.Presence)),
+		h.Main(h.Class("library"),
+			h.H1(h.Str("Library")),
+			h.Div(h.Class("books"), h.Article(append([]h.H{h.Class("book"), itemscope, itemtype("Book")}, append(bookFacts(),
+				h.A(h.Class("cover"), h.Href(chapterHref(1)), h.Aria("label", bookTitle),
+					h.Span(
+						h.Span(h.Class("vol"), h.Str("I")),
+						h.Span(h.Class("t"),
+							h.Span(h.Class("t1"), h.Str("Lucretia Malfoy")),
+							h.Span(h.Class("and"), h.Str("and the")),
+							h.Span(h.Class("t2"), h.Str("Heritage Circle")),
+						),
+						h.Span(h.Class("gem"), h.Aria("hidden", "true")),
+					),
+				),
+				h.Div(h.Class("about"),
+					h.H2(h.Span(h.Class("a"), h.Str("Lucretia Malfoy "), h.El("small", h.Str("and the"))), h.Span(h.Class("b"), h.Str("Heritage Circle"))),
+					h.Span(h.Class("by"), h.Str(author)),
+					h.Ul(h.Class("tags"), h.Aria("label", "Tags"), via.Each(tags, func(t string) h.H {
+						return h.Li(prop("keywords"), h.Str(t))
+					})),
+					via.When(blurb != "", func() h.H { return h.P(h.Class("blurb"), prop("description"), h.Str(blurb)) }),
+					h.Div(h.Class("meta"),
+						h.Span(h.Str(fmt.Sprintf("%d %s", len(chapters), chs))),
+						h.Span(h.Str(thousands(total)+" words")),
+						via.Child(l.Now),
+					),
+					h.Div(h.Class("actions"),
+						h.A(h.Class("btn"), h.Href(chapterHref(1)), h.Str("Start reading")),
+						h.A(h.Class("btn ghost"), h.Href(heatHref(1, "hearts")), h.Str("Heatmap")),
+					),
+				),
+			)...)...)),
+			h.Ol(h.Class("toc"), via.Each(chapters, func(c book.Chapter) h.H {
+				return h.Li(h.A(h.Href(chapterHref(c.N)),
+					h.Span(h.Class("n"), h.Str(c.N)),
+					h.Span(h.Str(c.Title)),
+				))
+			})),
+		),
+		footer(),
+		via.Child(l.Consent),
+	)
+}
+
+// ChapterPage renders /ch/{n}. Each paragraph has ♥ and "lost me" toggles,
+// bound on the page: a click re-renders the page and Datastar morphs it.
+type ChapterPage struct {
+	Presence Presence
+	Consent  Consent
+	ch       book.Chapter
+	reader   string          // readerKey of the session; "" if none
+	mine     map[string]bool // this reader's reactions, keyed "paraID kind"
+	counts   map[string]int  // everyone's reactions, keyed "paraID kind"
+	track    bool            // reader agreed to reading metrics
+	order    map[string]int  // paraOrder(ch)
+	furthest int             // paragraphs up to and including the furthest one reached; 0 if none
+	origin   string          // originOf the request, for PageMeta
+}
+
+func (c *ChapterPage) OnInit(ctx *via.Ctx) error {
+	n := ctx.Param[int]("n") // a non-numeric segment is already a 404
+	ch, ok := chapterByN(n)
+	if !ok {
+		return via.ErrNotFound
+	}
+	c.ch = ch
+	c.origin = originOf(ctx)
+	c.order = paraOrder(ch)
+	c.reader = ensureReader(ctx)
+	c.track = tracking(ctx)
+	c.loadMine()
+	return nil
+}
+
+// OnReload runs after an action; without it via answers 204 and the
+// buttons keep their pre-click state.
+func (c *ChapterPage) OnReload(*via.Ctx) error {
+	c.loadMine()
+	return nil
+}
+
+func (c *ChapterPage) loadMine() {
+	c.mine, c.counts, c.furthest = nil, nil, 0
+	if db != nil {
+		n, err := db.Counts(fmt.Sprintf("%02d-", c.ch.N))
+		if err != nil {
+			slog.Error("reactions: counts", "err", err)
+		}
+		c.counts = n
+	}
+	if c.reader == "" || db == nil {
+		return
+	}
+	m, err := db.Mine(fmt.Sprintf("%02d-", c.ch.N), c.reader)
+	if err != nil {
+		slog.Error("reactions: read", "err", err)
+		return
+	}
+	c.mine = m
+	if !c.track {
+		return
+	}
+	// Seen re-renders the page, so the bar moves as the reader does.
+	ids, err := db.Reached(fmt.Sprintf("%02d-", c.ch.N), c.reader)
+	if err != nil {
+		slog.Error("reading: reached", "err", err)
+	}
+	for _, id := range ids {
+		if i, ok := c.order[id]; ok {
+			c.furthest = max(c.furthest, i+1)
+		}
+	}
+}
+
+func (c *ChapterPage) Heart(ctx *via.Ctx, paraID string) { c.toggle(ctx, paraID, store.Heart) }
+func (c *ChapterPage) Lost(ctx *via.Ctx, paraID string)  { c.toggle(ctx, paraID, store.Lost) }
+
+// Seen and Left fire when a paragraph is half in view and when it drops
+// below half. Both are bound only when the reader consented; the consent
+// check here covers a choice changed in another tab.
+func (c *ChapterPage) Seen(ctx *via.Ctx, paraID string) {
+	if k := readerKey(ctx); k != "" && tracking(ctx) {
+		seen(k, paraID)
+	}
+}
+
+func (c *ChapterPage) Left(ctx *via.Ctx, paraID string) {
+	if k := readerKey(ctx); k != "" && tracking(ctx) {
+		left(k, paraID)
+	}
+}
+
+// toggle trusts paraID: via dispatches only arguments this render bound.
+func (c *ChapterPage) toggle(ctx *via.Ctx, paraID, kind string) {
+	k := readerKey(ctx)
+	if k == "" {
+		return
+	}
+	if _, err := db.Toggle(paraID, kind, k); err != nil {
+		slog.Error("reactions: toggle", "err", err)
+	}
+	markHeat()
+}
+
+func (c *ChapterPage) PageMeta() via.Meta {
+	title := siteName
+	if c.ch.N > 0 {
+		// Chapter title first (tabs cut the end), then the book's name, which
+		// is what a search for it matches.
+		title = c.ch.Title + " · " + chapterLabel(c.ch.N) + " · " + bookTitle
+	}
+	desc := opening(c.ch, 155)
+	return shared(via.Meta{Title: title, Lang: "en", Assets: assets, Description: desc}, c.origin, chapterHref(c.ch.N))
+}
+
+func (c *ChapterPage) View() h.H {
+	w := words(c.ch)
+	next, hasNext := chapterByN(c.ch.N + 1)
+	return h.Div(h.Class("page"),
+		via.When(c.track, c.progress),
+		top(chnav(c.ch.N), via.Child(c.Presence), c.ch),
+		h.Main(h.Article(h.Class("chapter"), itemscope, itemtype("Chapter"),
+			metaProp("position", fmt.Sprint(c.ch.N)),
+			metaProp("datePublished", chapterDates[c.ch.N-1].Published.Format(time.DateOnly)),
+			metaProp("dateModified", chapterDates[c.ch.N-1].Updated.Format(time.DateOnly)),
+			h.Span(append([]h.H{h.Class("md"), prop("isPartOf"), itemscope, itemtype("Book")}, bookFacts()...)...),
+			h.Div(h.Class("head"),
+				h.Span(h.Class("kicker"), h.Str(chapterLabel(c.ch.N))),
+				h.H1(prop("name"), h.Str(c.ch.Title)),
+			),
+			via.Each(c.ch.Scenes, c.scene),
+			h.Div(h.Class("fleuron"), h.Aria("hidden", "true"), h.Str("· · ·")),
+			h.P(h.Class("heatlink"), h.A(h.Href(heatHref(c.ch.N, "hearts")), h.Str("See what readers did with this chapter →"))),
+			h.Div(h.Class("end"),
+				h.Span(h.Class("meta"), h.Str(fmt.Sprintf("%s words · about %d min", thousands(w), max(1, (w+125)/250)))),
+				via.When(hasNext, func() h.H {
+					return h.A(h.Class("btn"), h.Href(chapterHref(next.N)), h.Str(chapterLabel(next.N)+": "+next.Title+" ›"))
+				}),
+			),
+		)),
+		footer(),
+		via.Child(c.Consent),
+	)
+}
+
+// progress is the board's 3px bar: how far into the chapter this reader has
+// got, by the furthest paragraph reached. A <progress> element, not a styled
+// div, because the width needs no inline style.
+func (c *ChapterPage) progress() h.H {
+	return h.El("progress", h.Class("progress"),
+		h.RawAttr("max", strconv.Itoa(len(c.order))), h.RawAttr("value", strconv.Itoa(c.furthest)),
+		h.Aria("label", "How far you have read"))
+}
+
+func (c *ChapterPage) scene(s book.Scene) h.H {
+	return h.Section(
+		via.When(s.Title != "", func() h.H { return h.H3(h.Str(s.Title)) }),
+		h.Div(h.Class("paras"), via.Each(s.Blocks, c.block)),
+	)
+}
+
+func (c *ChapterPage) block(b book.Block) h.H {
+	if b.Quote { // a letter or note: set as paper, salutation and signature placed
+		kids := []h.H{h.Class("letter")}
+		for i, p := range b.Paras {
+			kids = append(kids, c.paraAs(p, letterRole(b.Paras, i)))
+		}
+		return h.Blockquote(kids...)
+	}
+	return via.Each(b.Paras, c.para)
+}
+
+func (c *ChapterPage) para(p book.Para) h.H { return c.paraAs(p, "") }
+
+// paraAs renders one paragraph; role is an extra class ("salutation", …).
+// Its id is the reaction key: it changes when the paragraph text does.
+func (c *ChapterPage) paraAs(p book.Para, role string) h.H {
+	cls := "para"
+	if role != "" {
+		cls += " " + role
+	}
+	kids := []h.H{h.ID("p-" + p.ID)}
+	if c.track {
+		kids = append(kids, watch(p.ID, c.Seen, c.Left)...)
+	}
+	return h.Div(append(kids, h.Class(cls), h.TabIndex(-1),
+		h.P(via.Each(p.Runs, run)),
+		h.Div(h.Class("rail"),
+			c.button(p.ID, store.Heart, heartIcon(), "Heart this paragraph", c.Heart),
+			c.button(p.ID, store.Lost, h.Span(h.Str("lost me")), "", c.Lost),
+		),
+	)...)
+}
+
+// button's aria may be "" when the label already says what it does.
+func (c *ChapterPage) button(paraID, kind string, label h.H, aria string, fn func(*via.Ctx, string)) h.H {
+	pressed := c.mine[paraID+" "+kind]
+	cls := kind
+	if pressed {
+		cls += " on"
+	}
+	// The count is everyone's, 0 included, as on the design board.
+	count := strconv.Itoa(c.counts[paraID+" "+kind])
+	kids := []h.H{h.Type("button"), h.Class(cls), h.Aria("pressed", strconv.FormatBool(pressed)),
+		on.Click(on.Bind(fn, paraID)), label, h.Span(h.Class("n"), h.Str(count))}
+	if aria != "" {
+		kids = append(kids, h.Aria("label", aria))
+	}
+	return h.Button(kids...)
+}
+
+// heartIcon is the board's heart; CSS fills it when pressed.
+func heartIcon() h.H {
+	return h.El("svg", h.RawAttr("viewBox", "0 0 24 24"), h.Aria("hidden", "true"),
+		h.El("path", h.RawAttr("d", "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z")))
+}
+
+// watch reports a paragraph entering and leaving view. Datastar's
+// on-intersect has no server binding of its own, so it re-dispatches as DOM
+// events that on.Event binds to actions: no signal, no script file.
+func watch(paraID string, seenFn, leftFn func(*via.Ctx, string)) []h.H {
+	return []h.H{
+		h.Data("on-intersect__half", "el.dispatchEvent(new Event('seen'))"),
+		h.Data("on-intersect__half__exit", "el.dispatchEvent(new Event('left'))"),
+		on.Event("seen", on.Bind(seenFn, paraID)),
+		on.Event("left", on.Bind(leftFn, paraID)),
+	}
+}
+
+func run(r book.Run) h.H {
+	switch {
+	case r.Strong && r.Em:
+		return h.Strong(h.Em(h.Str(r.Text)))
+	case r.Strong:
+		return h.Strong(h.Str(r.Text))
+	case r.Em:
+		return h.Em(h.Str(r.Text))
+	}
+	return h.Str(r.Text)
+}
+
+// Privacy is a plain page; it states what the site stores today.
+type Privacy struct {
+	Presence Presence
+	Consent  Consent
+}
+
+func (p *Privacy) PageMeta() via.Meta {
+	return via.Meta{Title: "Privacy · " + siteName, Lang: "en", Assets: assets}
+}
+
+func (p *Privacy) View() h.H {
+	return h.Div(h.Class("page"),
+		top(nil, via.Child(p.Presence)),
+		h.Main(h.Class("prose"),
+			h.H1(h.Str("Privacy")),
+			h.P(h.Str("This site sets one cookie, a random session ID. It counts each reader once, gives you an anonymous name and remembers your reactions and your answer below. It holds nothing about you and expires within 180 days of your last visit.")),
+			h.P(h.Str("Reactions (♥ and \"lost me\") are stored against the paragraph and a one-way hash of the session ID.")),
+			h.P(h.Str("If you say yes to reading metrics, the site also records which paragraphs you reached and how long each was on screen, against the same hash. It is used only to revise the book. Say no and nothing of the kind is recorded.")),
+			h.P(h.Str("If you make a reader code, the site stores only a one-way hash of it, next to the hash above. Requests are rate-limited by IP address; addresses are not stored.")),
+			h.P(h.Str("No analytics services, no third-party scripts, no fonts or files from other servers.")),
+		),
+		footer(),
+		via.Child(p.Consent),
+	)
+}
