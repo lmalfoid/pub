@@ -15,6 +15,7 @@ import (
 // Redeem (no presence pill, no consent bar), so Caddy's rate limit on
 // /me/_via/a/* limits exactly those (deploy/Caddyfile).
 type MePage struct {
+	look string // lookClass
 	// Typed is a signal because only the browser knows what was typed.
 	Typed via.Signal[string]
 	name  string
@@ -23,10 +24,11 @@ type MePage struct {
 }
 
 func (m *MePage) PageMeta() via.Meta {
-	return via.Meta{Title: "Your reader code · " + siteName, Lang: "en", Assets: assets, Robots: "noindex"}
+	return withLook(via.Meta{Title: "Your reader code · " + siteName, Lang: "en", Assets: assets, Robots: "noindex"}, m.look)
 }
 
 func (m *MePage) OnInit(ctx *via.Ctx) error {
+	m.look = lookClass(ctx)
 	if k := ensureReader(ctx); k != "" {
 		m.name = names.For(k)
 	}

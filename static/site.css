@@ -14,11 +14,34 @@
   --line:#222B28; --line-2:#2C3632;
   --live:#9CC5B2; --live-hi:#C6E3D5; --live-dot:#7FD1A8; --live-line:#2E4A3F; --live-bg:#16211D;
   --heart:#E2A65A; --heart-line:#3A3226;
-  --silver:#C3CACC;
+  --silver:#C3CACC; --on-live:#0F1513;
   --serif:Literata,Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box;min-width:0}
 [data-offline] #via-reconnect-banner,[data-offline] .consent,[data-offline] .rail,[data-offline] .live{display:none!important} /* cached copy (offline.go): only the text works */
+/* Reader settings (look.go): classes on <html>. Sepia and light redefine
+   the tokens; the cover stays a dark book in every theme. */
+html.theme-sepia{color-scheme:light;--bg:#F1E7D0;--surface:#F7EEDA;--raised:#E9DDC2;--ink:#3A2E21;--ink-2:#4D4031;--ink-3:#5C4E3D;--mute:#76674F;--mute-2:#7E6D55;--faint:#A08F74;--line:#DDCDAE;--line-2:#CFBC98;--live:#6A5A2C;--live-hi:#54461F;--live-dot:#7E8A3A;--live-line:#D2C49A;--live-bg:#ECE2C6;--heart:#A8611A;--heart-line:#DCC59F;--silver:#5C4E3D;--on-live:#FBF6EA}
+html.theme-light{color-scheme:light;--bg:#F7F5EF;--surface:#FFFDF8;--raised:#EEEBE2;--ink:#1D2320;--ink-2:#353D39;--ink-3:#4A524E;--mute:#5B6661;--mute-2:#636D68;--faint:#8D9691;--line:#E0DCD1;--line-2:#CFCABD;--live:#2F6A55;--live-hi:#22503F;--live-dot:#2E9468;--live-line:#B9D3C6;--live-bg:#E6F0EA;--heart:#B26B1C;--heart-line:#E4D1B6;--silver:#4A524E;--on-live:#FFFFFF}
+html.theme-sepia .brand img,html.theme-light .brand img{filter:brightness(.4)} /* the logo's silver is drawn for a dark ground */
+.cover{--ink:#E7E3D8;--ink-2:#C6CCC6;--mute:#9AA59F;--live:#9CC5B2} /* a dark book in every theme */
+html.size-s .chapter{font-size:17px}
+html.size-l .chapter{font-size:22px}
+.tools{display:flex;align-items:center;gap:10px}
+.look{position:relative}
+.look summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:22px;border:1px solid var(--line-2);color:var(--ink-2);font:16px/1 var(--serif)}
+.look summary::-webkit-details-marker{display:none}
+.look[open] summary,.look summary:hover{border-color:var(--ink-3)}
+.look-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:5;display:flex;flex-direction:column;gap:12px;min-width:260px;padding:14px;background:var(--raised);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.3);font:13px var(--mono);color:var(--mute)}
+.look-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.look-row div{display:flex;gap:6px}
+.look-row button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid var(--line-2);background:none;color:var(--ink-2);font:13px var(--mono)}
+.look-row button:hover{border-color:var(--ink-3)}
+.look-row button[aria-pressed=true]{background:var(--live);border-color:var(--live);color:var(--on-live)}
+/* Chapter opening, as in print: a drop cap and a small-caps first line. */
+.chapter section:first-of-type .paras>.para:first-child>p::first-letter{float:left;font-size:3.4em;line-height:.8;margin:.07em .09em 0 0;font-weight:600;color:var(--ink)}
+.chapter section:first-of-type .paras>.para:first-child>p::first-line{font-variant-caps:small-caps;letter-spacing:.02em}
+.para{scroll-margin-top:100px} /* "Continue" lands below the fixed header */
 .md{display:none} /* schema.org microdata holders: for search engines, not layout */
 html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 var(--serif);overflow-x:clip}
@@ -29,8 +52,8 @@ html{-webkit-tap-highlight-color:transparent}
 .page{min-height:100vh;display:flex;flex-direction:column}
 
 /* Reading progress: 3px, fixed to the bottom edge while reading */
-.progress{position:fixed;left:0;bottom:0;z-index:4;display:block;width:100%;height:3px;border:0;margin:0;appearance:none;background:#1E2724;color:var(--live)}
-.progress::-webkit-progress-bar{background:#1E2724}
+.progress{position:fixed;left:0;bottom:0;z-index:4;display:block;width:100%;height:3px;border:0;margin:0;appearance:none;background:var(--line);color:var(--live)}
+.progress::-webkit-progress-bar{background:var(--line)}
 .progress::-webkit-progress-value{background:var(--live)}
 .progress::-moz-progress-bar{background:var(--live)}
 
@@ -91,11 +114,11 @@ blockquote.letter em{font-style:italic}
 .letter .salutation p,.letter .signoff p{font-style:italic}
 .letter .signoff p{text-align:right}
 .chapter .para p{text-wrap:pretty} /* no one-word last lines */
-.fleuron{font-size:16px;line-height:normal;display:flex;justify-content:center;margin:48px 0;color:#5C6762;letter-spacing:.6em}
+.fleuron{font-size:16px;line-height:normal;display:flex;justify-content:center;margin:48px 0;color:var(--faint);letter-spacing:.6em}
 .end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:32px}
 .meta{font:13px var(--mono);color:var(--mute-2)}
-.btn{line-height:normal;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--live);color:#0F1513;text-decoration:none;font-size:16px}
-.btn:hover{background:var(--live-hi);color:#0F1513}
+.btn{line-height:normal;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--live);color:var(--on-live);text-decoration:none;font-size:16px}
+.btn:hover{background:var(--live-hi);color:var(--on-live)}
 .btn.ghost{background:none;border:1px solid var(--line-2);color:var(--ink-2)}
 .btn.ghost:hover{border-color:var(--ink-3)}
 
@@ -162,7 +185,7 @@ footer a{color:var(--mute)}
 .consent p{margin:0;flex:1 1 20em;color:var(--ink-2)}
 .consent .choices{display:flex;gap:8px}
 .consent button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line-2);background:none;color:var(--ink-2);font-size:15px}
-.consent button:first-child{background:var(--live);border-color:var(--live);color:#0F1513}
+.consent button:first-child{background:var(--live);border-color:var(--live);color:var(--on-live)}
 
 /* Heatmap: one hue per metric, ten shade buckets (the CSP allows no inline styles). */
 .metrics{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.5em;font:13px var(--mono)}
@@ -206,6 +229,8 @@ footer a{color:var(--mute)}
   .letter .para+.para{margin-top:.6em}
   .intro{gap:20px}
   .intro .lead{font-size:19px}
+  html.size-s .chapter{font-size:15.5px}
+  html.size-l .chapter{font-size:19.5px}
   blockquote.letter{padding:.9em 1em}
   body{font-size:17px;line-height:1.65}
   .top{gap:8px;padding:8px 16px;flex-wrap:nowrap}
@@ -233,7 +258,7 @@ footer a{color:var(--mute)}
   .rail button{gap:8px;min-height:44px;padding:0 16px;border-radius:22px}
   .rail .heart{border-color:var(--heart)}
   .rail .heart svg{width:16px;height:16px;fill:currentColor;stroke:currentColor}
-  .rail .heart.on{background:var(--heart);color:#1A140C}
+  .rail .heart.on{background:var(--heart);color:var(--on-live)}
   .rail .heart.on svg{fill:currentColor}
   .me{display:flex;justify-content:flex-end;gap:.5ch;position:fixed;left:0;right:0;bottom:0;z-index:1;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg);font-size:12px}
   footer{padding-bottom:72px}

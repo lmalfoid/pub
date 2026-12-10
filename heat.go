@@ -84,6 +84,7 @@ func metricByKey(k string) (metric, bool) {
 // HeatPage is public: /heat/{n}/{metric}. The page is plain; the map is
 // its live Child, so pushes re-render the map only.
 type HeatPage struct {
+	look     string // lookClass
 	Presence Presence
 	Consent  Consent
 	Map      HeatMap
@@ -92,6 +93,7 @@ type HeatPage struct {
 }
 
 func (p *HeatPage) OnInit(ctx *via.Ctx) error {
+	p.look = lookClass(ctx)
 	ch, m, ok := heatParams(ctx)
 	if !ok {
 		return via.ErrNotFound
@@ -117,7 +119,7 @@ func (p *HeatPage) PageMeta() via.Meta {
 		title = "Heatmap: " + chapterLabel(p.ch.N) + " · " + siteName
 	}
 	// noindex: reaction counts, not the book; the chapters are what to find.
-	return via.Meta{Title: title, Lang: "en", Assets: assets, Robots: "noindex"}
+	return withLook(via.Meta{Title: title, Lang: "en", Assets: assets, Robots: "noindex"}, p.look)
 }
 
 func (p *HeatPage) View() h.H {

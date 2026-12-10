@@ -14,6 +14,9 @@ type Prefs struct {
 	Consent string `json:"consent,omitempty"` // "", "yes" or "no"
 	Reader  string `json:"reader,omitempty"`  // reader key a code restored; "" = hash of the session ID
 	Started bool   `json:"started,omitempty"` // opened a chapter: the library's intro is for those who haven't
+	Last    int    `json:"last,omitempty"`    // chapter last opened: the library's "Continue"
+	Size    string `json:"size,omitempty"`    // text size: "", "s" or "l" (look.go)
+	Theme   string `json:"theme,omitempty"`   // "", "sepia" or "light"
 }
 
 func prefs(ctx *via.Ctx) Prefs {

@@ -20,6 +20,7 @@ Needs Go 1.27. `content/` and `static/` are embedded, so re-export and rebuild t
 - `typo.go`: curly quotes, set at load on the in-memory text (paragraph IDs hash the source, so content/ keeps straight quotes); letter parts (salutation, signature) for quoted blocks.
 - `offline.go`: installable and readable offline. `/sw.js` caches static files, the library, privacy and every chapter; navigations go network first, then the cached copy, marked `data-offline` so CSS hides the live parts. Manifest and icons in `static/`.
 - Library intro (`intro()` in pages.go): shown until the session opens a chapter (`Prefs.Started`, set only on a real navigation, not the offline pre-fetch); crawlers always get it.
+- `look.go`: reader settings (text size, dark/sepia/light) in `Prefs`, set as `<html>` classes by each page's PageMeta; the "Aa" menu on chapter pages. Library "Continue" goes to `Prefs.Last` (set on a real chapter open), at the furthest paragraph for consented readers.
 - `internal/book`: manuscript parser; paragraph IDs hash the text, so a revised paragraph's reactions start at zero.
 - `internal/store`: SQLite: reactions, reads, sessions (via's session store).
 - `deploy/`: OpenRC service, Caddy block and installer for the go-via-web host (Alpine), which also serves go-via.dev.

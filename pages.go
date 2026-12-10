@@ -167,11 +167,30 @@ type Library struct {
 	Consent  Consent
 	origin   string // originOf the request, for PageMeta
 	intro    bool   // no chapter opened yet (crawlers included): show the intro
+	cont     string // "Continue" href: the last chapter, at the furthest paragraph if tracked
+	contN    int
+	look     string // lookClass
 }
 
 func (l *Library) OnInit(ctx *via.Ctx) error {
 	l.origin = originOf(ctx)
-	l.intro = !prefs(ctx).Started
+	p := prefs(ctx)
+	l.intro, l.look = !p.Started, lookClass(ctx)
+	if ch, ok := chapterByN(p.Last); ok {
+		l.cont, l.contN = chapterHref(ch.N), ch.N
+		if k := readerKey(ctx); k != "" && p.Consent == "yes" {
+			order, best := paraOrder(ch), ""
+			ids, _ := db.Reached(fmt.Sprintf("%02d-", ch.N), k)
+			for _, id := range ids {
+				if best == "" || order[id] > order[best] {
+					best = id
+				}
+			}
+			if best != "" {
+				l.cont += "#p-" + best
+			}
+		}
+	}
 	return nil
 }
 
@@ -201,7 +220,7 @@ func (l *Library) PageMeta() via.Meta {
 		desc = bookTitle + ", a Harry Potter fan fiction, as working drafts."
 	}
 	// The book's name and genre lead: they are what people search for.
-	return shared(via.Meta{Title: bookTitle + " · " + series + ", Book " + volume + " · a Harry Potter fan fiction", Lang: "en", Assets: assets, Description: desc}, l.origin, "/")
+	return withLook(shared(via.Meta{Title: bookTitle + " · " + series + ", Book " + volume + " · a Harry Potter fan fiction", Lang: "en", Assets: assets, Description: desc}, l.origin, "/"), l.look)
 }
 
 func (l *Library) View() h.H {
@@ -241,7 +260,10 @@ func (l *Library) View() h.H {
 						via.Child(l.Now),
 					),
 					h.Div(h.Class("actions"),
-						h.A(h.Class("btn"), h.Href(chapterHref(1)), h.Str("Start reading")),
+						via.When(l.cont == "", func() h.H { return h.A(h.Class("btn"), h.Href(chapterHref(1)), h.Str("Start reading")) }),
+						via.When(l.cont != "", func() h.H {
+							return h.A(h.Class("btn"), h.Href(l.cont), h.Str(fmt.Sprintf("Continue · Ch. %d", l.contN)))
+						}),
 						h.A(h.Class("btn ghost"), h.Href(heatHref(1, "hearts")), h.Str("Heatmap")),
 					),
 				),
@@ -271,6 +293,8 @@ type ChapterPage struct {
 	order    map[string]int  // paraOrder(ch)
 	furthest int             // paragraphs up to and including the furthest one reached; 0 if none
 	origin   string          // originOf the request, for PageMeta
+	look     string          // lookClass
+	Look     Look
 }
 
 func (c *ChapterPage) OnInit(ctx *via.Ctx) error {
@@ -285,8 +309,9 @@ func (c *ChapterPage) OnInit(ctx *via.Ctx) error {
 	c.reader = ensureReader(ctx)
 	// Only a real page open counts: the offline worker pre-fetches every
 	// chapter (Sec-Fetch-Mode: same-origin), and OnInit also runs on actions.
-	if p := prefs(ctx); c.reader != "" && !p.Started && ctx.Request().Header.Get("Sec-Fetch-Mode") == "navigate" {
-		p.Started = true
+	c.look = lookClass(ctx)
+	if p := prefs(ctx); c.reader != "" && (!p.Started || p.Last != ch.N) && ctx.Request().Header.Get("Sec-Fetch-Mode") == "navigate" {
+		p.Started, p.Last = true, ch.N
 		ctx.Session().Put(p)
 	}
 	c.track = tracking(ctx)
@@ -372,7 +397,7 @@ func (c *ChapterPage) PageMeta() via.Meta {
 		title = c.ch.Title + " · " + chapterLabel(c.ch.N) + " · " + bookTitle
 	}
 	desc := opening(c.ch, 155)
-	return shared(via.Meta{Title: title, Lang: "en", Assets: assets, Description: desc}, c.origin, chapterHref(c.ch.N))
+	return withLook(shared(via.Meta{Title: title, Lang: "en", Assets: assets, Description: desc}, c.origin, chapterHref(c.ch.N)), c.look)
 }
 
 func (c *ChapterPage) View() h.H {
@@ -380,7 +405,7 @@ func (c *ChapterPage) View() h.H {
 	next, hasNext := chapterByN(c.ch.N + 1)
 	return h.Div(h.Class("page"),
 		via.When(c.track, c.progress),
-		top(chnav(c.ch.N), via.Child(c.Presence), c.ch),
+		top(chnav(c.ch.N), h.Div(h.Class("tools"), via.Child(c.Look), via.Child(c.Presence)), c.ch),
 		h.Main(h.Article(h.Class("chapter"), itemscope, itemtype("Chapter"),
 			metaProp("position", fmt.Sprint(c.ch.N)),
 			metaProp("datePublished", chapterDates[c.ch.N-1].Published.Format(time.DateOnly)),
@@ -505,10 +530,16 @@ func run(r book.Run) h.H {
 type Privacy struct {
 	Presence Presence
 	Consent  Consent
+	look     string
+}
+
+func (p *Privacy) OnInit(ctx *via.Ctx) error {
+	p.look = lookClass(ctx)
+	return nil
 }
 
 func (p *Privacy) PageMeta() via.Meta {
-	return via.Meta{Title: "Privacy · " + siteName, Lang: "en", Assets: assets}
+	return withLook(via.Meta{Title: "Privacy · " + siteName, Lang: "en", Assets: assets}, p.look)
 }
 
 func (p *Privacy) View() h.H {
