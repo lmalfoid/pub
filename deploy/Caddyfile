@@ -44,7 +44,7 @@ lmalfoid.com, lmalfoid.go-via.dev {
 			zone pages {
 				match {
 					method GET
-					not path /static/* /_via/* */_via/* /healthz
+					not path /static/* /_via/* */_via/* /healthz /sw.js
 				}
 				key {remote_host}
 				events 120

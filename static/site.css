@@ -18,6 +18,7 @@
   --serif:Literata,Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box;min-width:0}
+[data-offline] #via-reconnect-banner,[data-offline] .consent,[data-offline] .rail,[data-offline] .live{display:none!important} /* cached copy (offline.go): only the text works */
 .md{display:none} /* schema.org microdata holders: for search engines, not layout */
 html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 var(--serif);overflow-x:clip}
@@ -99,6 +100,12 @@ blockquote.letter em{font-style:italic}
 .btn.ghost:hover{border-color:var(--ink-3)}
 
 /* Library */
+.intro{display:flex;flex-direction:column;gap:28px;max-width:760px}
+.intro .lead{margin:0;font-size:22px;line-height:1.5}
+.intro strong{font-weight:600;color:var(--ink)}
+.intro ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 28px}
+.intro li{font-size:15px;line-height:1.55;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px}
+.intro li strong{display:block;margin-bottom:4px}
 .library{max-width:1120px;display:flex;flex-direction:column;gap:40px}
 .library h1{font-size:40px;letter-spacing:normal}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:32px}
@@ -106,20 +113,17 @@ blockquote.letter em{font-style:italic}
 .book{display:flex;flex-wrap:wrap;gap:28px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .cover{flex:none;width:200px;height:300px;padding:14px;background:#1B2B25;border-radius:4px 8px 8px 4px;box-shadow:inset 6px 0 0 #142019,0 12px 28px rgba(0,0,0,.45);text-decoration:none}
 .cover>span{height:100%;border:1px solid #5F8A78;padding:28px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
-.cover .vol{font:10px var(--mono);letter-spacing:.24em;color:var(--live)}
+.cover .vol{font:10px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--live)}
 .cover .t{line-height:normal;display:flex;flex-direction:column;gap:10px;align-items:center}
 .cover .t1{font-size:24px;line-height:1.15;letter-spacing:.04em;font-variant:small-caps;color:var(--ink)}
 .cover .and{display:flex;align-items:center;gap:8px;font-size:10px;font-style:italic;color:var(--mute)}
 .cover .and::before,.cover .and::after{content:"";width:28px;height:1px;background:#5F8A78}
-.cover .t2{font-size:18px;font-style:italic;color:var(--ink-2)}
 .cover .gem{width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--live)}
 .about{flex:1 1 220px;display:flex;flex-direction:column;gap:14px}
 .about h2{margin:0;display:flex;flex-direction:column;gap:2px;font-weight:600}
 .about h2 .a{line-height:normal;font-size:15px;font-weight:400;letter-spacing:.04em;color:var(--mute-2)}
-.about h2 .a small{font-size:12px}
 .about h2 .b{font-size:28px;line-height:1.2}
 .about .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;margin:0;line-height:normal}
-.about .by{font-size:15px;color:var(--mute)}
 .about .tags{list-style:none;margin:-6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font:12px/1.5 var(--mono);color:var(--mute-2)}
 .about .tags li:not(:last-child)::after{content:"·";padding:0 8px;color:var(--faint)} /* after, not before: a wrapped line never opens on a dot */
 .about .blurb{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2)}
@@ -200,6 +204,8 @@ footer a{color:var(--mute)}
 @media (max-width:760px){
   .chapter .para p{hyphens:auto;hyphenate-limit-chars:7 3 3} /* narrow columns: even the ragged edge; long words only */
   .letter .para+.para{margin-top:.6em}
+  .intro{gap:20px}
+  .intro .lead{font-size:19px}
   blockquote.letter{padding:.9em 1em}
   body{font-size:17px;line-height:1.65}
   .top{gap:8px;padding:8px 16px;flex-wrap:nowrap}
@@ -235,6 +241,5 @@ footer a{color:var(--mute)}
   .cover{width:160px;height:240px;padding:11px} /* 0.8 of the desktop cover, insides too */
   .cover>span{padding:22px 10px}
   .cover .t1{font-size:19px}
-  .cover .t2{font-size:14.5px}
   .cover .and::before,.cover .and::after{width:22px}
 }

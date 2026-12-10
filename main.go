@@ -119,7 +119,11 @@ func main() {
 			Raw: `<meta name="viewport" content="width=device-width, initial-scale=1">` +
 				`<meta name="theme-color" content="#111614">` +
 				`<link rel="icon" href="/static/logo.svg" type="image/svg+xml">` +
-				`<link rel="alternate" type="application/atom+xml" title="` + bookTitle + `" href="/feed.xml">`,
+				`<link rel="alternate" type="application/atom+xml" title="` + bookTitle + `" href="/feed.xml">` +
+				`<link rel="manifest" href="/static/manifest.webmanifest">` +
+				`<link rel="apple-touch-icon" href="/static/icon-192.png">`,
+			// Registers the offline service worker (offline.go).
+			Assets: via.Assets{Scripts: []via.Script{{Src: "/static/pwa.js", Defer: true}}},
 		}),
 	}
 	for o := range strings.SplitSeq(os.Getenv("SITE_ORIGIN"), ",") {
@@ -145,6 +149,7 @@ func main() {
 	mux.HandleFunc("GET /robots.txt", robots)
 	mux.HandleFunc("GET /sitemap.xml", sitemap)
 	mux.HandleFunc("GET /feed.xml", feed)
+	mux.HandleFunc("GET /sw.js", serviceWorker)
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.Write([]byte("ok " + version() + "\n"))
 	})

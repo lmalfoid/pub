@@ -13,6 +13,7 @@ import (
 type Prefs struct {
 	Consent string `json:"consent,omitempty"` // "", "yes" or "no"
 	Reader  string `json:"reader,omitempty"`  // reader key a code restored; "" = hash of the session ID
+	Started bool   `json:"started,omitempty"` // opened a chapter: the library's intro is for those who haven't
 }
 
 func prefs(ctx *via.Ctx) Prefs {

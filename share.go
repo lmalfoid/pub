@@ -47,7 +47,7 @@ func shared(m via.Meta, origin, path string) via.Meta {
 		"image":        origin + "/static/og.png", // 1200×630: the cover and title
 		"image:width":  "1200",
 		"image:height": "630",
-		"image:alt":    bookTitle + ", by " + author,
+		"image:alt":    bookTitle + ", " + series + " Book " + volume,
 	}
 	m.Twitter = map[string]string{"card": "summary_large_image"}
 	return m
@@ -118,5 +118,7 @@ func bookFacts() []h.H {
 		metaProp("inLanguage", "en"),
 		h.Span(h.Class("md"), prop("author"), itemscope, itemtype("Person"), metaProp("name", author)),
 		h.Span(h.Class("md"), prop("isBasedOn"), itemscope, itemtype("CreativeWork"), metaProp("name", "Harry Potter")),
+		h.Span(h.Class("md"), prop("isPartOf"), itemscope, itemtype("BookSeries"), metaProp("name", series)),
+		metaProp("bookEdition", "Book "+volume),
 	}
 }

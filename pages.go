@@ -16,10 +16,12 @@ import (
 )
 
 const (
-	bookTitle = "Lucretia Malfoy and the Heritage Circle"
+	bookTitle = "The Heritage Circle"
+	series    = "L. Malfoy" // the series; each book is one volume of it
+	volume    = "I"
 	siteName  = "L. Malfoy"
-	tagline   = "A Malfoid Fanfic Series"
-	author    = "L. Malfoy"
+	tagline   = "A Harry Potter fan fiction series"
+	author    = "lmalfoid"
 	// blurb is the library card's two or three lines; empty hides the paragraph.
 	blurb = "August 1998. Lucretia Malfoy admits every charge and names nobody, though it would count in her favour. Potter stands up uncalled to speak for her. Her father goes to Azkaban; she goes to a room four flights up, with a loose floorboard and what she kept from the Wizengamot under it."
 )
@@ -164,11 +166,33 @@ type Library struct {
 	Now      Now
 	Consent  Consent
 	origin   string // originOf the request, for PageMeta
+	intro    bool   // no chapter opened yet (crawlers included): show the intro
 }
 
 func (l *Library) OnInit(ctx *via.Ctx) error {
 	l.origin = originOf(ctx)
+	l.intro = !prefs(ctx).Started
 	return nil
+}
+
+// intro tells a new visitor what the site is, what their reading does here,
+// and what it costs them.
+func intro() h.H {
+	return h.Section(h.Class("intro"), h.Aria("label", "About these books"),
+		h.P(h.Class("lead"), h.El("strong", h.Str("The "+series+" books.")),
+			h.Str(" A series of Harry Potter novels, posted as they’re written. Book "+volume+", "),
+			h.Em(h.Str(bookTitle)), h.Str(", is going up now, chapter by chapter. There is no fixed release schedule: visit regularly to check for a new chapter.")),
+		h.Ul(
+			h.Li(h.El("strong", h.Str("Your reading shapes them.")),
+				h.Str("Tap ♥ on a paragraph that lands and “lost me” where you drift. Revisions follow what readers mark; "),
+				h.A(h.Href(heatHref(1, "hearts")), h.Str("the heatmap")), h.Str(" shows it.")),
+			h.Li(h.El("strong", h.Str("No account.")),
+				h.Str("You get a random name and nothing else is asked. "),
+				h.A(h.Href("/privacy"), h.Str("What is kept")), h.Str(".")),
+			h.Li(h.El("strong", h.Str("Read anywhere.")),
+				h.Str("Add the site to your home screen and the books read offline.")),
+		),
+	)
 }
 
 func (l *Library) PageMeta() via.Meta {
@@ -177,7 +201,7 @@ func (l *Library) PageMeta() via.Meta {
 		desc = bookTitle + ", a Harry Potter fan fiction, as working drafts."
 	}
 	// The book's name and genre lead: they are what people search for.
-	return shared(via.Meta{Title: bookTitle + ", a Harry Potter fan fiction", Lang: "en", Assets: assets, Description: desc}, l.origin, "/")
+	return shared(via.Meta{Title: bookTitle + " · " + series + ", Book " + volume + " · a Harry Potter fan fiction", Lang: "en", Assets: assets, Description: desc}, l.origin, "/")
 }
 
 func (l *Library) View() h.H {
@@ -192,22 +216,21 @@ func (l *Library) View() h.H {
 	return h.Div(h.Class("page"),
 		top(nil, via.Child(l.Presence)),
 		h.Main(h.Class("library"),
+			via.When(l.intro, intro),
 			h.H1(h.Str("Library")),
 			h.Div(h.Class("books"), h.Article(append([]h.H{h.Class("book"), itemscope, itemtype("Book")}, append(bookFacts(),
 				h.A(h.Class("cover"), h.Href(chapterHref(1)), h.Aria("label", bookTitle),
 					h.Span(
-						h.Span(h.Class("vol"), h.Str("I")),
+						h.Span(h.Class("vol"), h.Str(series+" · "+volume)),
 						h.Span(h.Class("t"),
-							h.Span(h.Class("t1"), h.Str("Lucretia Malfoy")),
-							h.Span(h.Class("and"), h.Str("and the")),
-							h.Span(h.Class("t2"), h.Str("Heritage Circle")),
+							h.Span(h.Class("and"), h.Str("The")),
+							h.Span(h.Class("t1"), h.Str("Heritage Circle")),
 						),
 						h.Span(h.Class("gem"), h.Aria("hidden", "true")),
 					),
 				),
 				h.Div(h.Class("about"),
-					h.H2(h.Span(h.Class("a"), h.Str("Lucretia Malfoy "), h.El("small", h.Str("and the"))), h.Span(h.Class("b"), h.Str("Heritage Circle"))),
-					h.Span(h.Class("by"), h.Str(author)),
+					h.H2(h.Span(h.Class("a"), h.Str(series+" · Book "+volume)), h.Span(h.Class("b"), h.Str(bookTitle))),
 					h.Ul(h.Class("tags"), h.Aria("label", "Tags"), via.Each(tags, func(t string) h.H {
 						return h.Li(prop("keywords"), h.Str(t))
 					})),
@@ -260,6 +283,12 @@ func (c *ChapterPage) OnInit(ctx *via.Ctx) error {
 	c.origin = originOf(ctx)
 	c.order = paraOrder(ch)
 	c.reader = ensureReader(ctx)
+	// Only a real page open counts: the offline worker pre-fetches every
+	// chapter (Sec-Fetch-Mode: same-origin), and OnInit also runs on actions.
+	if p := prefs(ctx); c.reader != "" && !p.Started && ctx.Request().Header.Get("Sec-Fetch-Mode") == "navigate" {
+		p.Started = true
+		ctx.Session().Put(p)
+	}
 	c.track = tracking(ctx)
 	c.loadMine()
 	return nil
