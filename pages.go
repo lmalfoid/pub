@@ -68,9 +68,10 @@ func top(live h.H) h.H {
 }
 
 // dock is the reading bar fixed to the bottom of chapter and heatmap pages:
-// progress (consented readers only), the phone chapter menu, where you are,
-// prev/next, and tools (the Look settings on chapter pages). progress and
-// tools may be nil.
+// progress (consented readers only), the phone chapter menu, the book and
+// chapter (the book hidden under 760px, where the bar is full), prev/next,
+// and tools (the Look settings on chapter pages). progress and tools may be
+// nil.
 func dock(ch book.Chapter, progress, tools h.H) h.H {
 	kids := []h.H{h.Class("dock")}
 	if progress != nil {
@@ -78,8 +79,9 @@ func dock(ch book.Chapter, progress, tools h.H) h.H {
 	}
 	bar := []h.H{h.Class("bar"), contents(ch.N),
 		h.Span(h.Class("where"),
-			h.Img(h.Class("dockseal"), h.Src("/static/oak-seal-clear.svg"), h.Alt("")),
-			h.Span(h.Class("booktitle"), h.Str(bookTitle)),
+			h.Span(h.Class("title"),
+				h.Img(h.Src("/static/oak-seal-clear.svg"), h.Alt("")),
+				h.Em(h.Str(bookTitle)), h.Str(" · ")),
 			h.Str(fmt.Sprintf("Ch. %d · %s", ch.N, ch.Title))),
 		chnav(ch.N)}
 	tail := []h.H{h.Class("tail")}
@@ -566,7 +568,8 @@ func (c *ChapterPage) button(paraID, kind string, label h.H, aria string, fn fun
 
 // sealImg is the cover's emblem: an oak seal (static/oak-seal.svg; the oak is
 // Fox-Davies' 1909 heraldic woodcut, public domain), drawn in the cover's
-// green; the cover is dark in every theme.
+// green; the cover is dark in every theme. The dock uses oak-seal-clear.svg,
+// the same seal without its backing disc, so the bar shows through.
 func sealImg() h.H {
 	return h.Img(h.Class("seal"), h.Src("/static/oak-seal.svg"), h.Alt(""))
 }
