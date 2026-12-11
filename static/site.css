@@ -269,6 +269,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 .dock .bar{display:flex;align-items:center;gap:16px;padding:6px max(24px,calc((100% - 1072px)/2));font:13px var(--mono);color:var(--mute)}
 .dock .where{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .where .booktitle{font-style:italic;color:var(--ink)}
+.dock .where .dockseal{width:20px;height:20px;vertical-align:-5px;margin-right:8px}
 .dock .where .booktitle::after{content:" · ";font-style:normal;color:var(--mute)}
 .dock .chnav{flex:none}
 .dock .chnav a,.dock .chnav .off{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
@@ -303,7 +304,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .dock .bar{gap:4px;padding:4px 8px}
   .dock .chnav .at{display:none}
   .dock .where{text-align:center}
-  .dock .where .booktitle{display:none}
+  .dock .where .booktitle,.dock .where .dockseal{display:none}
   .dock .contents{order:-1}
   .dock .contents .menu{top:auto;bottom:100%;margin:0 0 8px;max-height:70vh;overflow:auto}
   .dock .tail{flex:none}
