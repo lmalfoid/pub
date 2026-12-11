@@ -69,7 +69,7 @@ func top(live h.H) h.H {
 
 // dock is the reading bar fixed to the bottom of chapter and heatmap pages:
 // progress (consented readers only), the phone chapter menu, the book and
-// chapter (the book hidden under 760px, where the bar is full), prev/next,
+// chapter (the book hidden under 900px, where the bar is full), prev/next,
 // and tools (the Look settings on chapter pages). progress and tools may be
 // nil.
 func dock(ch book.Chapter, progress, tools h.H) h.H {

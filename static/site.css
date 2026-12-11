@@ -40,7 +40,8 @@ html.size-l .chapter{font-size:22px}
 /* Chapter opening, as in print: a drop cap and a small-caps first line. */
 .chapter section:first-of-type .paras>.para:first-child>p::first-letter{float:left;font-size:3.4em;line-height:.8;margin:.07em .09em 0 0;font-weight:600;color:var(--ink)}
 .chapter section:first-of-type .paras>.para:first-child>p::first-line{font-variant-caps:small-caps;letter-spacing:.02em}
-.para{scroll-margin-top:100px} /* "Continue" lands below the fixed header */
+html{scroll-padding-top:100px} /* anchor jumps land below the sticky header */
+.para{scroll-margin-top:100px} /* "Continue" lands below the sticky header */
 .md{display:none} /* schema.org microdata holders: for search engines, not layout */
 html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 var(--serif);overflow-x:clip}
@@ -57,7 +58,7 @@ html{-webkit-tap-highlight-color:transparent}
 .progress::-moz-progress-bar{background:var(--live)}
 
 /* Header */
-.top{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px max(24px,calc((100% - 1072px)/2));border-bottom:1px solid var(--line)} /* edges line up with main's 1120px box and its 24px padding */
+.top{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px max(24px,calc((100% - 1072px)/2));border-bottom:1px solid var(--line)} /* edges line up with main's 1120px box and its 24px padding */
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand img{width:40px;height:40px;flex:none}
 .brand .words{display:flex;flex-direction:column;gap:4px;line-height:normal}
@@ -270,6 +271,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 .dock .where{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .where em{color:var(--ink)}
 .dock .where img{width:20px;height:20px;vertical-align:-5px;margin-right:8px}
+@media (max-width:900px){.dock .where .title{display:none}} /* below this the chapter name would be cut */
 .dock .chnav{flex:none}
 .dock .chnav a,.dock .chnav .off{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .dock .tail{flex:1 1 0;display:flex;justify-content:flex-end}
@@ -303,7 +305,6 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .dock .bar{gap:4px;padding:4px 8px}
   .dock .chnav .at{display:none}
   .dock .where{text-align:center}
-  .dock .where .title{display:none}
   .dock .contents{order:-1}
   .dock .contents .menu{top:auto;bottom:100%;margin:0 0 8px;max-height:70vh;overflow:auto}
   .dock .tail{flex:none}
