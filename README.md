@@ -25,6 +25,7 @@ Needs Go 1.27. `content/` and `static/` are embedded, so re-export and rebuild t
 - `filter.go`: every 5 min deletes notes with profanity or sexual words (whole words, leet/stretched/spaced forms; HP swearing allowed); the rule shows on `/notes`. Its writer still sees a removed note (no signal to game).
 - Backups: `main.go` copies the database daily to `/var/lib/lmalfoid/backups` (14 kept); `deploy/pull-backup.sh [dir]` takes the newest off the host (run it from cron; the copy holds reader notes, keep it out of the repo).
 - `deploy/notes.sh` saves every note as Markdown to `../.claude/reader-notes.md` (the binary's `notes` subcommand), for the writing process.
+- `push.go` + `static/push.js` + `internal/webpush`: new-chapter alerts by Web Push (stdlib RFC 8291/8292, tested against the RFC's vector). The library's button subscribes the browser; a chapter seen for the first time on start is pushed to every subscription. Hosts allowlisted, 5 per reader, 20k total. `VAPID_KEY` in /etc/lmalfoid.env (install.sh).
 - Reply alerts: the library shows "N new replies to your notes" (`Prefs.Replies`), `/me#replies` lists them and marks them seen.
 - `notes.go` + `static/notes.js`: reader notes on selected words, public; a second reader's reply makes a thread. Spoiler guard (`Prefs.Far`), reports (3 hide), author moderation, `/notes` (author only). Author = redeem `AUTHOR_CODE` (/etc/lmalfoid.env) on /me. Live via the `NotesPulse` child.
 - `internal/book`: manuscript parser; paragraph IDs hash the text, so a revised paragraph's reactions start at zero.

@@ -178,16 +178,21 @@ type Library struct {
 	intro    bool   // no chapter opened yet (crawlers included): show the intro
 	cont     string // "Continue" href: the last chapter, at the furthest paragraph if tracked
 	contN    int
-	look     string // lookClass
-	replies  int    // unseen replies to this reader's notes
+	look     string             // lookClass
+	replies  int                // unseen replies to this reader's notes
+	reader   string             // readerKey: alerts need one
+	pushOn   bool               // this browser has new-chapter alerts on
+	pushMsg  string             // result of the last alert action
+	PushSub  via.Signal[string] // PushSubscription JSON from push.js: only the browser knows it
 }
 
 func (l *Library) OnInit(ctx *via.Ctx) error {
 	l.origin = originOf(ctx)
 	p := prefs(ctx)
 	l.intro, l.look = !p.Started, lookClass(ctx)
-	if k := readerKey(ctx); k != "" {
-		_, l.replies = replies(k, p.Replies)
+	l.reader, l.pushOn = ensureReader(ctx), p.Push != "" // Presence makes the session anyway; this gets it on the first visit too
+	if l.reader != "" {
+		_, l.replies = replies(l.reader, p.Replies)
 	}
 	if ch, ok := chapterByN(p.Last); ok {
 		l.cont, l.contN = chapterHref(ch.N), ch.N
@@ -279,6 +284,7 @@ func (l *Library) View() h.H {
 						}),
 						h.A(h.Class("btn ghost"), h.Href(heatHref(1, "hearts")), h.Str("Heatmap")),
 					),
+					l.pushBox(),
 				),
 			)...)...)),
 			h.Ol(h.Class("toc"), via.Each(chapters, func(c book.Chapter) h.H {

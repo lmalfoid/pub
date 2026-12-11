@@ -20,6 +20,7 @@ type Prefs struct {
 	Far     int    `json:"far,omitempty"`     // furthest chapter opened: the notes' spoiler guard
 	Author  bool   `json:"author,omitempty"`  // redeemed AUTHOR_CODE on /me
 	Replies int64  `json:"replies,omitempty"` // newest reply to this reader's notes seen on /me
+	Push    string `json:"push,omitempty"`    // this browser's push endpoint, while new-chapter alerts are on
 }
 
 func prefs(ctx *via.Ctx) Prefs {

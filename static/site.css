@@ -326,3 +326,8 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 .reply-item{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
 .reply-item .nq a{color:inherit;text-decoration:none}
 .reply-item .new{padding:0 6px;border-radius:8px;background:var(--live);color:var(--on-live)}
+
+/* New-chapter alerts (push.go) */
+.push{margin-top:14px}
+.push-state{margin:0;font:13px var(--mono);color:var(--mute)}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--live);text-decoration:underline;cursor:pointer}

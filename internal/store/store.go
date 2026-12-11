@@ -44,7 +44,7 @@ func Open(path string) (*Store, error) {
 		return nil, err
 	}
 	db.SetMaxOpenConns(1) // one writer; SQLite serialises writes anyway
-	if _, err := db.Exec(schema + sessionSchema + codeSchema + chapterSchema + noteSchema); err != nil {
+	if _, err := db.Exec(schema + sessionSchema + codeSchema + chapterSchema + noteSchema + pushSchema); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("schema: %w", err)
 	}

@@ -119,6 +119,9 @@ func (m *MePage) View() h.H {
 					h.P(h.Str("This browser is signed in as the author: your notes show as "), h.Strong(h.Str(author)), h.Str(", and you can hide any note. "),
 						h.A(h.Href("/notes"), h.Str("All notes →"))),
 					h.Button(h.Type("button"), h.Class("btn ghost"), on.Click(m.SignOut), h.Str("Sign out as author")),
+					via.When(vapid != nil, func() h.H {
+						return h.Button(h.Type("button"), h.Class("btn ghost"), on.Click(m.TestPush), h.Str("Send a test alert"))
+					}),
 				)
 			}),
 			via.When(len(m.replies) > 0, m.repliesList),

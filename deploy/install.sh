@@ -27,6 +27,12 @@ if ! $D -n grep -q '^AUTHOR_CODE=' /etc/lmalfoid.env; then
 	printf 'AUTHOR_CODE=%s\n' "$code" | $D -n tee -a /etc/lmalfoid.env >/dev/null
 	unset code
 fi
+# Push alerts key (VAPID, push.go): made once by the binary, never printed.
+if ! $D -n grep -q '^VAPID_KEY=' /etc/lmalfoid.env; then
+	vk=$(./lmalfoid-pub vapid-key)
+	printf 'VAPID_KEY=%s\n' "$vk" | $D -n tee -a /etc/lmalfoid.env >/dev/null
+	unset vk
+fi
 
 if [ -f /usr/local/bin/lmalfoid-pub ]; then
 	$D -n cp -p /usr/local/bin/lmalfoid-pub /usr/local/bin/lmalfoid-pub.prev

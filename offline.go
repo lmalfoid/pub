@@ -33,6 +33,16 @@ self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c =>
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks =>
   Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))
 ).then(() => self.clients.claim())));
+// New-chapter alerts (push.go): show the payload, open its chapter on click.
+self.addEventListener("push", e => {
+  const m = e.data ? e.data.json() : {};
+  e.waitUntil(self.registration.showNotification(m.title || "New chapter", {
+    body: m.body || "", icon: "/static/icon-192.png", data: {url: m.url || "/"}, tag: "chapter"}));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil(self.clients.openWindow(e.notification.data.url));
+});
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;

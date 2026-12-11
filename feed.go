@@ -19,16 +19,21 @@ var chapterDates []store.Dates
 
 // stampChapters records each exported chapter in the database, so a new one
 // gets today as its publish date and a revised one a new updated date.
-func stampChapters(db *store.Store, now time.Time) error {
+// It returns the newest chapter seen for the first time (0 if none): the
+// one to announce.
+func stampChapters(db *store.Store, now time.Time) (fresh int, err error) {
 	chapterDates = make([]store.Dates, len(chapters))
 	for i, c := range chapters {
 		d, err := db.Stamp(c.N, hex.EncodeToString(chapterSum(c)), now)
 		if err != nil {
-			return err
+			return 0, err
 		}
 		chapterDates[i] = d
+		if d.Published.Unix() == now.Unix() {
+			fresh = c.N
+		}
 	}
-	return nil
+	return fresh, nil
 }
 
 // lastUpdate is the newest chapter's updated date: the book's.

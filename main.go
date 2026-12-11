@@ -11,6 +11,7 @@
 //	                 (sessions themselves are kept in DB_PATH)
 //	DB_PATH          SQLite file (default data/pub.db)
 //	BACKUP_DIR       daily database copies, 14 kept (default backups/ beside DB_PATH)
+//	VAPID_KEY        signs new-chapter push alerts (push.go); made by install.sh; unset hides the button
 //	AUTHOR_CODE      redeemed on /me, makes the browser the author (notes.go); ignored under 24 characters
 package main
 
@@ -18,6 +19,7 @@ import (
 	"context"
 	"embed"
 	"errors"
+	"fmt"
 	"io/fs"
 	"log"
 	"net/http"
@@ -33,6 +35,7 @@ import (
 
 	"github.com/lmalfoid/pub/internal/book"
 	"github.com/lmalfoid/pub/internal/store"
+	"github.com/lmalfoid/pub/internal/webpush"
 )
 
 // Content and assets are embedded so a deploy is one file.
@@ -95,6 +98,14 @@ func sweepSessions(s store.Sessions) {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "vapid-key" { // install.sh, once
+		k, err := webpush.NewKey()
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println(k)
+		return
+	}
 	var err error
 	if chapters, err = book.Load(files, "content"); err != nil {
 		log.Fatal(err)
@@ -125,8 +136,17 @@ func main() {
 		return
 	}
 
-	if err := stampChapters(db, time.Now()); err != nil {
+	fresh, err := stampChapters(db, time.Now())
+	if err != nil {
 		log.Fatal(err)
+	}
+	if k := os.Getenv("VAPID_KEY"); k != "" {
+		if vapid, err = webpush.ParseKey(k); err != nil {
+			log.Fatalf("VAPID_KEY: %v", err)
+		}
+	}
+	if fresh > 0 {
+		go announce(fresh)
 	}
 
 	sessions := store.Sessions{DB: db.DB}
@@ -145,8 +165,9 @@ func main() {
 				`<link rel="alternate" type="application/atom+xml" title="` + bookTitle + `" href="/feed.xml">` +
 				`<link rel="manifest" href="/static/manifest.webmanifest">` +
 				`<link rel="apple-touch-icon" href="/static/icon-192.png">`,
-			// pwa.js registers the offline worker (offline.go); notes.js runs reader notes.
-			Assets: via.Assets{Scripts: []via.Script{{Src: "/static/pwa.js", Defer: true}, {Src: "/static/notes.js", Defer: true}}},
+			// pwa.js registers the offline worker (offline.go); notes.js runs reader
+			// notes; push.js subscribes to new-chapter alerts (push.go).
+			Assets: via.Assets{Scripts: []via.Script{{Src: "/static/pwa.js", Defer: true}, {Src: "/static/notes.js", Defer: true}, {Src: "/static/push.js", Defer: true}}},
 		}),
 	}
 	for o := range strings.SplitSeq(os.Getenv("SITE_ORIGIN"), ",") {
