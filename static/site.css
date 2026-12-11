@@ -318,3 +318,11 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .cover .and::before,.cover .and::after{width:22px}
 }
 @media (max-width:350px){.brand.lockup img{display:none}} /* smallest phones: keep "Book I · Ch. N" whole */
+
+/* Replies to a reader's notes: library alert, /me list (notes.go replies) */
+.replies-alert{margin:0 0 20px;font:14px var(--mono)}
+.replies-alert a{color:var(--live);text-decoration:none;border-bottom:1px solid var(--live-line)}
+.replies{margin:8px 0 28px}
+.reply-item{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.reply-item .nq a{color:inherit;text-decoration:none}
+.reply-item .new{padding:0 6px;border-radius:8px;background:var(--live);color:var(--on-live)}

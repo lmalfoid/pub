@@ -145,6 +145,7 @@ func (s *Store) AddDwell(reader, paraID string, d time.Duration) error {
 // ParaStat is one paragraph's numbers for the heatmap.
 type ParaStat struct {
 	Hearts, Lost int   // reactions, from every reader
+	Notes        int   // notes and replies readers can see, by the paragraph they were written on
 	Reached      int   // consenting readers who saw it
 	Dropped      int   // consenting readers for whom it is the furthest point
 	DwellMs      int64 // total time in view across readers
@@ -175,6 +176,23 @@ func (s *Store) Stats(chapterPrefix string, order map[string]int) (map[string]*P
 			stat(id).Lost = c
 		}
 	}
+	// Visible as Note.Visible defines it.
+	nrows, err := s.DB.Query(`SELECT para_id, count(*) FROM notes n WHERE substr(para_id, 1, ?) = ?
+		AND (state = 'kept' OR (state = '' AND (SELECT count(*) FROM note_reports r WHERE r.note = n.id) < ?))
+		GROUP BY para_id`, n, chapterPrefix, ReportsToHide)
+	if err != nil {
+		return nil, 0, err
+	}
+	for nrows.Next() {
+		var id string
+		var c int
+		if err := nrows.Scan(&id, &c); err != nil {
+			nrows.Close()
+			return nil, 0, err
+		}
+		stat(id).Notes = c
+	}
+	nrows.Close()
 
 	rows, err := s.DB.Query(`SELECT session, para_id, dwell_ms FROM reads WHERE substr(para_id, 1, ?) = ?`, n, chapterPrefix)
 	if err != nil {

@@ -53,6 +53,8 @@ var metrics = []metric{
 		func(s *store.ParaStat) string { return "♥ " + strconv.Itoa(s.Hearts) }},
 	{"lost", "lost me", func(s *store.ParaStat) float64 { return float64(s.Lost) },
 		func(s *store.ParaStat) string { return "lost " + strconv.Itoa(s.Lost) }},
+	{"notes", "notes", func(s *store.ParaStat) float64 { return float64(s.Notes) },
+		func(s *store.ParaStat) string { return "notes " + strconv.Itoa(s.Notes) }},
 	{"dropoff", "stopped here", func(s *store.ParaStat) float64 {
 		if s.Reached == 0 {
 			return 0

@@ -46,6 +46,12 @@ func TestNotes(t *testing.T) {
 	if n, _, _ := s.Note(root); n.State != Deleted {
 		t.Fatalf("author undid a delete: %q", n.State)
 	}
+	if rs, err := s.RepliesTo("r1", 10); err != nil || len(rs) != 1 || rs[0].Reader != "r2" {
+		t.Fatalf("RepliesTo(r1) = %+v, %v", rs, err)
+	}
+	if rs, _ := s.RepliesTo("r2", 10); len(rs) != 0 {
+		t.Fatalf("RepliesTo(r2) lists r2's own reply: %+v", rs)
+	}
 	if m, _ := s.Reported("a"); !m[root] {
 		t.Fatal("Reported missed a")
 	}

@@ -10,6 +10,7 @@
 //	VIA_SESSION_KEY  session signing key; without it sessions die on restart
 //	                 (sessions themselves are kept in DB_PATH)
 //	DB_PATH          SQLite file (default data/pub.db)
+//	BACKUP_DIR       daily database copies, 14 kept (default backups/ beside DB_PATH)
 //	AUTHOR_CODE      redeemed on /me, makes the browser the author (notes.go); ignored under 24 characters
 package main
 
@@ -74,6 +75,17 @@ func version() string {
 // after the last visit. The privacy page states the 180.
 const sessionTTL = 180 * 24 * time.Hour
 
+// backups copies the database once a day (hourly checks: a restart can't
+// skip a day, and a day's copy is made once). deploy/pull-backup.sh takes
+// the newest off the host.
+func backups(dir string) {
+	for ; ; time.Sleep(time.Hour) {
+		if _, err := db.Backup(dir, time.Now(), 14); err != nil {
+			log.Printf("backup: %v", err)
+		}
+	}
+}
+
 func sweepSessions(s store.Sessions) {
 	for range time.Tick(time.Hour) {
 		if err := s.Sweep(); err != nil {
@@ -104,12 +116,22 @@ func main() {
 	}
 	defer db.Close()
 
+	if len(os.Args) > 1 && os.Args[1] == "notes" { // deploy/notes.sh
+		ns, err := db.Notes(0)
+		if err != nil {
+			log.Fatal(err)
+		}
+		writeNotesMD(os.Stdout, ns, time.Now())
+		return
+	}
+
 	if err := stampChapters(db, time.Now()); err != nil {
 		log.Fatal(err)
 	}
 
 	sessions := store.Sessions{DB: db.DB}
 	go sweepSessions(sessions)
+	go backups(env("BACKUP_DIR", filepath.Join(filepath.Dir(dbPath), "backups")))
 	go runFilter(context.Background()) // the process exits on SIGTERM; nothing to drain
 	opts := []via.Option{
 		via.WithSessionStore(sessions),

@@ -82,6 +82,11 @@ func TestStats(t *testing.T) {
 		must(t, s.Seen(b, p))
 	}
 	must(t, s.Seen(a, "01-old")) // a revised paragraph: ignored
+	_, err = s.AddNote(Note{Ch: 1, Para: "01-b", Quote: "q", Reader: a, Reach: 1, Body: "x", At: time.Unix(1, 0)})
+	must(t, err)
+	gone, err := s.AddNote(Note{Ch: 1, Para: "01-b", Quote: "q", Reader: a, Reach: 1, Body: "y", At: time.Unix(1, 0)})
+	must(t, err)
+	must(t, s.DeleteNote(gone, a))
 	_, err = s.Toggle("01-b", Heart, a)
 	must(t, err)
 	st, readers, err := s.Stats("01-", order)
@@ -90,6 +95,9 @@ func TestStats(t *testing.T) {
 	}
 	if readers != 2 || st["01-a"].Reached != 2 || st["01-b"].Dropped != 1 || st["01-b"].Hearts != 1 {
 		t.Fatalf("readers %d, a %+v, b %+v", readers, *st["01-a"], *st["01-b"])
+	}
+	if st["01-b"].Notes != 1 {
+		t.Fatalf("b notes = %d, want 1 (a deleted note doesn't count)", st["01-b"].Notes)
 	}
 	if c := st["01-c"]; c.Reached != 1 || c.Dropped != 0 { // last paragraph counts finishers, not drop-off
 		t.Fatalf("c %+v", *c)

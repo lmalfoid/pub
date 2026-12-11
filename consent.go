@@ -19,6 +19,7 @@ type Prefs struct {
 	Theme   string `json:"theme,omitempty"`   // "", "sepia" or "light"
 	Far     int    `json:"far,omitempty"`     // furthest chapter opened: the notes' spoiler guard
 	Author  bool   `json:"author,omitempty"`  // redeemed AUTHOR_CODE on /me
+	Replies int64  `json:"replies,omitempty"` // newest reply to this reader's notes seen on /me
 }
 
 func prefs(ctx *via.Ctx) Prefs {

@@ -172,3 +172,11 @@ func (s *Store) RemoveNote(id int64, rule string, now time.Time) error {
 	}
 	return tx.Commit()
 }
+
+// RepliesTo returns the newest replies (up to limit) by other readers in
+// threads this reader wrote in, deleted ones left out. Visible decides the rest.
+func (s *Store) RepliesTo(reader string, limit int) ([]Note, error) {
+	return s.notes(`WHERE n.root <> 0 AND n.reader <> ? AND n.state <> 'deleted'
+		AND n.root IN (SELECT id FROM notes WHERE reader = ? AND root = 0 UNION SELECT root FROM notes WHERE reader = ? AND root <> 0)
+		ORDER BY n.id DESC LIMIT ?`, reader, reader, reader, limit)
+}

@@ -23,7 +23,7 @@ const (
 	tagline   = "A Harry Potter fan fiction series"
 	author    = "lmalfoid"
 	// blurb is the library card's two or three lines; empty hides the paragraph.
-	blurb = "August 1998. Lucretia Malfoy admits every charge and names nobody, though it would count in her favour. Potter stands up uncalled to speak for her. Her father goes to Azkaban; she goes to a room four flights up, with a loose floorboard and what she kept from the Wizengamot under it."
+	blurb = "Seven years after the war, the Malfoy name opens no doors. Someone is cutting down Aurors with a curse nobody can close. Lucretia keeps a dead man’s notebook and has shown it to no one. Then the Heritage Circle, old families with friends at the Ministry, takes an interest in her father’s parole from Azkaban. They would be glad of a conversation."
 )
 
 // tags are the fandom terms readers search for (AO3's tag names), shown under
@@ -179,12 +179,16 @@ type Library struct {
 	cont     string // "Continue" href: the last chapter, at the furthest paragraph if tracked
 	contN    int
 	look     string // lookClass
+	replies  int    // unseen replies to this reader's notes
 }
 
 func (l *Library) OnInit(ctx *via.Ctx) error {
 	l.origin = originOf(ctx)
 	p := prefs(ctx)
 	l.intro, l.look = !p.Started, lookClass(ctx)
+	if k := readerKey(ctx); k != "" {
+		_, l.replies = replies(k, p.Replies)
+	}
 	if ch, ok := chapterByN(p.Last); ok {
 		l.cont, l.contN = chapterHref(ch.N), ch.N
 		if k := readerKey(ctx); k != "" && p.Consent == "yes" {
@@ -238,6 +242,13 @@ func (l *Library) View() h.H {
 		top(nil, via.Child(l.Presence)),
 		h.Main(h.Class("library"),
 			via.When(l.intro, intro),
+			via.When(l.replies > 0, func() h.H {
+				s := "replies"
+				if l.replies == 1 {
+					s = "reply"
+				}
+				return h.P(h.Class("replies-alert"), h.A(h.Href("/me#replies"), h.Str(fmt.Sprintf("%d new %s to your notes →", l.replies, s))))
+			}),
 			h.H1(h.Str("Library")),
 			h.Div(h.Class("books"), h.Article(append([]h.H{h.Class("book"), itemscope, itemtype("Book")}, append(bookFacts(),
 				h.A(h.Class("cover"), h.Href(chapterHref(1)), h.Aria("label", bookTitle),

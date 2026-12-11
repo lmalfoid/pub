@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log/slog"
 
 	"github.com/go-via/via"
@@ -8,6 +9,7 @@ import (
 	"github.com/go-via/via/on"
 
 	"github.com/lmalfoid/pub/internal/names"
+	"github.com/lmalfoid/pub/internal/store"
 )
 
 // MePage is /me: the reader's name, a code to save, and a form to bring an
@@ -17,11 +19,14 @@ import (
 type MePage struct {
 	look string // lookClass
 	// Typed is a signal because only the browser knows what was typed.
-	Typed  via.Signal[string]
-	name   string
-	code   string // shown once, right after it is made; never stored readable
-	note   string // result of the last action
-	author bool
+	Typed   via.Signal[string]
+	name    string
+	code    string // shown once, right after it is made; never stored readable
+	note    string // result of the last action
+	author  bool
+	replies []store.Note // recent replies to this reader's notes
+	seen    int64        // Prefs.Replies before this visit: newer replies are marked new
+	reach   int          // furthest chapter opened: later readers' replies stay withheld
 }
 
 // SignOut drops the author flag; the reader name stays.
@@ -38,9 +43,16 @@ func (m *MePage) PageMeta() via.Meta {
 
 func (m *MePage) OnInit(ctx *via.Ctx) error {
 	m.look = lookClass(ctx)
-	m.author = prefs(ctx).Author
+	p := prefs(ctx)
+	m.author, m.seen, m.reach = p.Author, p.Replies, max(p.Far, p.Last)
 	if k := ensureReader(ctx); k != "" {
 		m.name = names.For(k)
+		m.replies, _ = replies(k, p.Replies)
+		// A real visit marks them seen; OnInit also runs on this page's actions.
+		if len(m.replies) > 0 && m.replies[0].ID > p.Replies && ctx.Request().Header.Get("Sec-Fetch-Mode") == "navigate" {
+			p.Replies = m.replies[0].ID
+			ctx.Session().Put(p)
+		}
 	}
 	return nil
 }
@@ -109,6 +121,7 @@ func (m *MePage) View() h.H {
 					h.Button(h.Type("button"), h.Class("btn ghost"), on.Click(m.SignOut), h.Str("Sign out as author")),
 				)
 			}),
+			via.When(len(m.replies) > 0, m.repliesList),
 			h.H2(h.Str("Save a code")),
 			h.P(h.Str("A code brings back your name, reactions and reading progress in another browser, or here after the cookie is gone. Anyone with it can react as you. Making a new code cancels the old one.")),
 			via.When(m.code != "", func() h.H {
@@ -131,5 +144,33 @@ func (m *MePage) View() h.H {
 			h.P(h.Class("note"), h.Str("Ten tries per 15 minutes. If nothing happens, wait and try again.")),
 		),
 		footer(),
+	)
+}
+
+// repliesList shows recent replies to this reader's notes, the unseen ones
+// marked, each linked to its paragraph. A reply from further into the book
+// is withheld, as on the chapter page.
+func (m *MePage) repliesList() h.H {
+	return h.Section(h.ID("replies"), h.Class("replies"),
+		h.H2(h.Str("Replies to your notes")),
+		via.Each(m.replies, func(n store.Note) h.H {
+			who := names.For(n.Reader)
+			if n.Author {
+				who = author + " · author"
+			}
+			body := n.Body
+			if n.Reach > m.reach && !n.Author {
+				body = fmt.Sprintf("Written by a reader who had read to %s. It shows once you get there.", chapterLabel(n.Reach))
+			}
+			return h.Div(h.Class("reply-item"),
+				h.Div(h.Class("nhead"),
+					via.When(n.ID > m.seen, func() h.H { return h.Span(h.Class("new"), h.Str("new")) }),
+					h.Span(h.Class("nwho"), h.Str(who)),
+					h.Str(n.At.Format("2 Jan")+" · "+chapterLabel(n.Ch)),
+				),
+				h.Blockquote(h.Class("nq"), h.A(h.Href(chapterHref(n.Ch)+"#p-"+n.Para), h.Str(n.Quote))),
+				h.P(h.Class("nbody"), h.Str(body)),
+			)
+		}),
 	)
 }

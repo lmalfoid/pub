@@ -3,10 +3,12 @@ package main
 import (
 	"crypto/subtle"
 	"fmt"
+	"io"
 	"log/slog"
 	"net"
 	"net/http"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -243,23 +245,7 @@ func (c *ChapterPage) loadNotes() {
 		slog.Error("notes: read", "err", err)
 		return
 	}
-	text := map[string]string{}
-	var order []string
-	for _, p := range paras(c.ch) {
-		text[p.ID] = paraText(p)
-		order = append(order, p.ID)
-	}
-	place := func(n store.Note) string {
-		if t, ok := text[n.Para]; ok && strings.Contains(t, n.Quote) {
-			return n.Para
-		}
-		for _, id := range order {
-			if strings.Contains(text[id], n.Quote) {
-				return id
-			}
-		}
-		return "" // revised away: listed on /notes only
-	}
+	place := placer(c.ch)
 	byID := map[int64]*thread{}
 	var roots []int64
 	where := map[int64]string{}
@@ -693,4 +679,123 @@ func (n *NotesPage) View() h.H {
 		h.Main(append([]h.H{h.Class("prose notes-page"), h.H1(h.Str("Reader notes"))}, kids...)...),
 		footer(),
 	)
+}
+
+// placer finds the paragraph of ch that holds a note's words now: the one it
+// was written on, or, after a revision changed that paragraph's ID, the first
+// one still holding the words. "" means the words were revised away.
+func placer(ch book.Chapter) func(store.Note) string {
+	text := map[string]string{}
+	var order []string
+	for _, p := range paras(ch) {
+		text[p.ID] = paraText(p)
+		order = append(order, p.ID)
+	}
+	return func(n store.Note) string {
+		if t, ok := text[n.Para]; ok && strings.Contains(t, n.Quote) {
+			return n.Para
+		}
+		for _, id := range order {
+			if strings.Contains(text[id], n.Quote) {
+				return id
+			}
+		}
+		return ""
+	}
+}
+
+// writeNotesMD writes every note as Markdown for the writing process
+// (deploy/notes.sh saves it as .claude/reader-notes.md): by chapter, then by
+// paragraph in reading order, each thread with its replies. Removed, hidden
+// and reported notes stay in, marked, since they are feedback too.
+func writeNotesMD(w io.Writer, ns []store.Note, now time.Time) {
+	type thread struct {
+		root    store.Note
+		replies []store.Note
+	}
+	byRoot := map[int64]*thread{}
+	var roots []*thread
+	for _, n := range ns {
+		if n.Root == 0 {
+			t := &thread{root: n}
+			byRoot[n.ID] = t
+			roots = append(roots, t)
+		} else if t := byRoot[n.Root]; t != nil {
+			t.replies = append(t.replies, n)
+		}
+	}
+	line := func(n store.Note) string {
+		who := names.For(n.Reader)
+		if n.Author {
+			who = author + " (author)"
+		}
+		var flags []string
+		switch {
+		case n.Removed != "":
+			flags = append(flags, "removed by filter: "+n.Removed)
+		case n.State == store.Deleted:
+			flags = append(flags, "deleted by writer")
+		case n.State == store.Hidden:
+			flags = append(flags, "hidden")
+		}
+		if n.Reports > 0 {
+			flags = append(flags, fmt.Sprintf("reported ×%d", n.Reports))
+		}
+		meta := fmt.Sprintf("%s, read to Ch. %d", n.At.Format("2 Jan"), n.Reach)
+		if len(flags) > 0 {
+			meta += "; " + strings.Join(flags, "; ")
+		}
+		return fmt.Sprintf("**%s** (%s): %s", who, meta, strings.Join(strings.Fields(n.Body), " "))
+	}
+	fmt.Fprintf(w, "# Reader notes\n\nExported %s: %d notes in %d threads. Written by readers of the published chapters; each > line quotes the words they selected.\n", now.UTC().Format(time.DateOnly), len(ns), len(roots))
+	for _, ch := range chapters {
+		place, order := placer(ch), paraOrder(ch)
+		var here []*thread
+		for _, t := range roots {
+			if t.root.Ch == ch.N {
+				here = append(here, t)
+			}
+		}
+		if len(here) == 0 {
+			continue
+		}
+		pos := func(t *thread) int {
+			if id := place(t.root); id != "" {
+				return order[id]
+			}
+			return len(order) // revised away: last
+		}
+		slices.SortStableFunc(here, func(a, b *thread) int { return pos(a) - pos(b) })
+		fmt.Fprintf(w, "\n## %s: %s\n", chapterLabel(ch.N), ch.Title)
+		for _, t := range here {
+			where := "words since revised away"
+			if p := pos(t); p < len(order) {
+				where = fmt.Sprintf("¶ %d", p+1)
+			}
+			fmt.Fprintf(w, "\n### %s\n\n> %s\n\n- %s\n", where, t.root.Quote, line(t.root))
+			for _, r := range t.replies {
+				fmt.Fprintf(w, "  - %s\n", line(r))
+			}
+		}
+	}
+}
+
+// replies returns the recent replies readers can see in threads this reader
+// wrote in, newest first, and how many are newer than seen (Prefs.Replies).
+func replies(reader string, seen int64) (rs []store.Note, unseen int) {
+	all, err := db.RepliesTo(reader, 20)
+	if err != nil {
+		slog.Error("notes: replies", "err", err)
+		return nil, 0
+	}
+	for _, n := range all {
+		if !n.Visible() {
+			continue
+		}
+		rs = append(rs, n)
+		if n.ID > seen {
+			unseen++
+		}
+	}
+	return rs, unseen
 }
