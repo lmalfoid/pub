@@ -267,9 +267,9 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 /* Dock: reading controls fixed to the bottom of chapter and heatmap pages */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .dock .bar{display:flex;align-items:center;gap:16px;padding:6px max(24px,calc((100% - 1072px)/2));font:13px var(--mono);color:var(--mute)}
-.dock .where{flex:1 1 0;min-width:0;display:flex;flex-direction:column;line-height:1.3}
-.dock .where span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dock .where .book{font-size:11px;font-style:italic}
+.dock .where{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .where .booktitle{font-style:italic;color:var(--ink)}
+.dock .where .booktitle::after{content:" · ";font-style:normal;color:var(--mute)}
 .dock .chnav{flex:none}
 .dock .chnav a,.dock .chnav .off{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .dock .tail{flex:1 1 0;display:flex;justify-content:flex-end}
@@ -303,6 +303,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .dock .bar{gap:4px;padding:4px 8px}
   .dock .chnav .at{display:none}
   .dock .where{text-align:center}
+  .dock .where .booktitle{display:none}
   .dock .contents{order:-1}
   .dock .contents .menu{top:auto;bottom:100%;margin:0 0 8px;max-height:70vh;overflow:auto}
   .dock .tail{flex:none}
