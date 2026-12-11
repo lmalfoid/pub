@@ -39,10 +39,11 @@ Build a bundle and run the installer in one SSH session (the host's port 22 lock
     B=$(mktemp -d)
     go run ./cmd/export -src ../lucretia-malfoy.md -upto 2
     CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o $B/lmalfoid-pub .
-    cp deploy/lmalfoid.initd deploy/Caddyfile deploy/install.sh $B/
-    cp <caddy build, see "Caddy"> $B/caddy
-    (cd $B && sha256sum lmalfoid-pub lmalfoid.initd Caddyfile caddy > SHA256SUMS)
+    cp deploy/lmalfoid.initd deploy/install.sh $B/
+    (cd $B && sha256sum lmalfoid-pub lmalfoid.initd > SHA256SUMS)
     tar -C $B -cz . | ssh go-via-web 'rm -rf stage/lmalfoid && mkdir -p stage/lmalfoid && tar -xz -C stage/lmalfoid && cd stage/lmalfoid && sh ./install.sh'
+
+This bundle leaves the host's Caddy alone. Only when the Caddy block or build changes, add `deploy/Caddyfile` and/or a `caddy` build (see "Caddy") to `$B` and to `SHA256SUMS`; `install.sh` touches Caddy only for what the bundle carries.
 
 `install.sh` keeps the old binary as `lmalfoid-pub.prev`, makes `/etc/lmalfoid.env` (`VIA_SESSION_KEY`, `AUTHOR_CODE`) once, and replaces the Caddy block (first comment line to `# end lmalfoid`) on each deploy, restoring `/etc/caddy/Caddyfile.pre-lmalfoid` if validation fails. The service listens on 127.0.0.1:8083 and logs to `/var/log/lmalfoid.log`.
 

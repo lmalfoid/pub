@@ -1,6 +1,8 @@
 #!/bin/sh
 # Runs on go-via-web from the unpacked bundle dir: installs or upgrades the
-# lmalfoid service, the custom Caddy build and its Caddy block. Idempotent.
+# lmalfoid service. Caddy (binary, block) is touched only when the bundle
+# carries `caddy` or `Caddyfile`: a chapter deploy leaves the shared Caddy alone.
+# Idempotent.
 set -eu
 D=doas
 $D -n true
@@ -45,18 +47,23 @@ sleep 2
 up=$(wget -qO- http://127.0.0.1:8083/healthz) || { echo "upstream down; /usr/local/bin/lmalfoid-pub.prev is kept" >&2; exit 1; }
 echo "upstream: $up"
 
-# Caddy. The bundle carries the custom build (brotli + ratelimit); install it
-# when it differs. The lmalfoid block runs from its first comment line to
-# "# end lmalfoid" and is replaced whole.
+# Caddy, only when the bundle carries it. `caddy` (custom build: brotli +
+# ratelimit) is installed when it differs. The lmalfoid block runs from its
+# first comment line to "# end lmalfoid" and is replaced whole.
+if [ ! -f caddy ] && [ ! -f Caddyfile ]; then
+	echo "caddy: not in bundle, left alone"
+	exit 0
+fi
 C=/etc/caddy/Caddyfile
 MARK='# Appended to /etc/caddy/Caddyfile on go-via-web'
 new_bin=0
-if ! cmp -s caddy /usr/local/bin/caddy; then
+if [ -f caddy ] && ! cmp -s caddy /usr/local/bin/caddy; then
 	$D -n cp -p /usr/local/bin/caddy /usr/local/bin/caddy.prev
 	$D -n install -m 755 caddy /usr/local/bin/caddy
 	new_bin=1
 fi
 undo_bin() { [ $new_bin = 0 ] || $D -n cp -p /usr/local/bin/caddy.prev /usr/local/bin/caddy; }
+if [ ! -f Caddyfile ]; then cp $C Caddyfile.new; else
 start=$(grep -n "^$MARK" $C | head -1 | cut -d: -f1 || true)
 if [ -z "$start" ]; then
 	{ cat $C; echo; cat Caddyfile; } >Caddyfile.new
@@ -67,6 +74,7 @@ else
 	echo "lmalfoid block in $C is not the one deployed; left alone" >&2
 	undo_bin
 	exit 1
+fi
 fi
 if [ $new_bin = 1 ] || ! cmp -s Caddyfile.new $C; then
 	$D -n cp -p $C $C.pre-lmalfoid
