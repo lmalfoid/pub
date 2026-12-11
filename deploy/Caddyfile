@@ -3,8 +3,7 @@
 # "Caddy"); ACME uses TLS-ALPN only. install.sh replaces this block up to the
 # end marker on each deploy.
 
-# lmalfoid.go-via.dev: temporary name (go-via.dev wildcard) while lmalfoid.com DNS is parked.
-lmalfoid.com, lmalfoid.go-via.dev {
+lmalfoid.com {
 	tls {
 		issuer acme {
 			disable_http_challenge
@@ -87,7 +86,8 @@ lmalfoid.com, lmalfoid.go-via.dev {
 	}
 }
 
-www.lmalfoid.com {
+# The old temporary name (go-via.dev wildcard): redirect so its links keep working.
+www.lmalfoid.com, lmalfoid.go-via.dev {
 	tls {
 		issuer acme {
 			disable_http_challenge

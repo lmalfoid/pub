@@ -16,7 +16,7 @@ Needs Go 1.27. `content/` and `static/` are embedded, so re-export and rebuild t
 - `heat.go`: heatmap `/{bookSlug}/heat/{n}/{metric}` (hearts, lost, dropoff, dwell).
 - `me.go`, `reader.go`: `/me` reader codes; reader key and bot filter.
 - `presence.go`: site-wide "N reading now", one count per reader, names derived from the reader key.
-- `share.go`: search and sharing: canonical URL, link-preview tags (`static/og.png`, 1200×630), schema.org microdata (Book, Chapter; via renders no `<script>`, so no JSON-LD), chapter descriptions from their opening words, robots.txt and sitemap.xml. Origins come from `SITE_ORIGIN` (comma-separated, main first); lmalfoid.go-via.dev is a temporary second name while lmalfoid.com DNS is parked.
+- `share.go`: search and sharing: canonical URL, link-preview tags (`static/og.png`, 1200×630), schema.org microdata (Book, Chapter; via renders no `<script>`, so no JSON-LD), chapter descriptions from their opening words, robots.txt and sitemap.xml. Origins come from `SITE_ORIGIN` (comma-separated, main first): lmalfoid.com; the old lmalfoid.go-via.dev redirects to it in Caddy.
 - `feed.go`: Atom feed `/feed.xml`. Chapter dates live in the `chapters` table: published when a chapter first deploys, updated when its text changes; the sitemap and chapter microdata use them.
 - `typo.go`: curly quotes, set at load on the in-memory text (paragraph IDs hash the source, so content/ keeps straight quotes); letter parts (salutation, signature) for quoted blocks.
 - `offline.go`: installable and readable offline. `/sw.js` caches static files, the library, privacy and every chapter; navigations go network first, then the cached copy, marked `data-offline` so CSS hides the live parts. Manifest and icons in `static/`.
