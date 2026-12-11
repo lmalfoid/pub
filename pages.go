@@ -77,7 +77,9 @@ func dock(ch book.Chapter, progress, tools h.H) h.H {
 		kids = append(kids, progress)
 	}
 	bar := []h.H{h.Class("bar"), contents(ch.N),
-		h.Span(h.Class("where"), h.Str(fmt.Sprintf("Ch. %d · %s", ch.N, ch.Title))),
+		h.Span(h.Class("where"),
+			h.Span(h.Class("book"), h.Str(bookTitle)),
+			h.Span(h.Str(fmt.Sprintf("Ch. %d · %s", ch.N, ch.Title)))),
 		chnav(ch.N)}
 	tail := []h.H{h.Class("tail")}
 	if tools != nil {
