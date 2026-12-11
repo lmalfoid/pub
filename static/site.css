@@ -111,7 +111,7 @@ blockquote.letter{margin:1.6em 0;padding:1.1em 1.4em;border:1px solid var(--line
 blockquote.letter em{font-style:italic}
 .letter .salutation p,.letter .signoff p{font-style:italic}
 .letter .signoff p{text-align:right}
-.chapter .para p{text-wrap:pretty} /* no one-word last lines */
+.chapter .para p{text-wrap:pretty;font-weight:350} /* no one-word last lines; Literata at 400 reads heavy at book length */
 .fleuron{font-size:16px;line-height:normal;display:flex;justify-content:center;margin:48px 0;color:var(--faint);letter-spacing:.6em}
 .end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:32px}
 .meta{font:13px var(--mono);color:var(--mute-2)}
