@@ -78,7 +78,7 @@ func dock(ch book.Chapter, progress, tools h.H) h.H {
 	}
 	bar := []h.H{h.Class("bar"), contents(ch.N),
 		h.Span(h.Class("where"),
-			h.Img(h.Class("dockseal"), h.Src("/static/oak-seal.svg"), h.Alt("")),
+			h.Img(h.Class("dockseal"), h.Src("/static/oak-seal-clear.svg"), h.Alt("")),
 			h.Span(h.Class("booktitle"), h.Str(bookTitle)),
 			h.Str(fmt.Sprintf("Ch. %d · %s", ch.N, ch.Title))),
 		chnav(ch.N)}
