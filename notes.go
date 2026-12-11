@@ -675,7 +675,7 @@ func (n *NotesPage) View() h.H {
 		kids = append(kids, h.P(h.Str("No notes yet.")))
 	}
 	return h.Div(h.Class("page"),
-		top(nil, h.Span()),
+		top(h.Span()),
 		h.Main(append([]h.H{h.Class("prose notes-page"), h.H1(h.Str("Reader notes"))}, kids...)...),
 		footer(),
 	)

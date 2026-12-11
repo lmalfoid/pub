@@ -126,7 +126,7 @@ func (p *HeatPage) PageMeta() via.Meta {
 
 func (p *HeatPage) View() h.H {
 	return h.Div(h.Class("page"),
-		top(chnav(p.ch.N), via.Child(p.Presence)),
+		top(via.Child(p.Presence)),
 		h.Main(
 			h.P(h.Class("kicker"), h.A(h.Href(chapterHref(p.ch.N)), h.Str("← "+chapterLabel(p.ch.N)+": "+p.ch.Title))),
 			h.H1(h.Str("What readers did")),
@@ -140,6 +140,7 @@ func (p *HeatPage) View() h.H {
 			via.Child(p.Map),
 		),
 		footer(),
+		via.When(p.ch.N > 0, func() h.H { return dock(p.ch, nil, nil) }),
 		via.Child(p.Consent),
 	)
 }

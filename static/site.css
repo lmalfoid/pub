@@ -27,7 +27,6 @@ html.theme-sepia .brand img,html.theme-light .brand img{filter:brightness(.4)} /
 .cover{--ink:#E7E3D8;--ink-2:#C6CCC6;--mute:#9AA59F;--live:#9CC5B2} /* a dark book in every theme */
 html.size-s .chapter{font-size:17px}
 html.size-l .chapter{font-size:22px}
-.tools{display:flex;align-items:center;gap:10px}
 .look{position:relative}
 .look summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:22px;border:1px solid var(--line-2);color:var(--ink-2);font:16px/1 var(--serif)}
 .look summary::-webkit-details-marker{display:none}
@@ -51,19 +50,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 html{-webkit-tap-highlight-color:transparent}
 .page{min-height:100vh;display:flex;flex-direction:column}
 
-/* Reading progress: 3px, fixed to the bottom edge while reading */
-.progress{position:fixed;left:0;bottom:0;z-index:4;display:block;width:100%;height:3px;border:0;margin:0;appearance:none;background:var(--line);color:var(--live)}
+/* Reading progress: 3px, along the top of the dock */
+.progress{display:block;width:100%;height:3px;border:0;margin:0;appearance:none;background:var(--line);color:var(--live)}
 .progress::-webkit-progress-bar{background:var(--line)}
 .progress::-webkit-progress-value{background:var(--live)}
 .progress::-moz-progress-bar{background:var(--live)}
 
 /* Header */
-.top{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 40px;border-bottom:1px solid var(--line)}
+.top{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px max(24px,calc((100% - 1072px)/2));border-bottom:1px solid var(--line)} /* edges line up with main's 1120px box and its 24px padding */
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand img{width:40px;height:40px;flex:none}
-.brand.lockup{line-height:normal;gap:10px;font-size:15px;letter-spacing:.08em;font-variant:small-caps}
-.brand.lockup img{width:28px;height:28px}
-.brand .where{display:none}
 .brand .words{display:flex;flex-direction:column;gap:4px;line-height:normal}
 .brand .name{font-size:20px;letter-spacing:.06em;line-height:1.1;white-space:nowrap}
 .brand .series{font-size:11.61px;font-style:italic;color:var(--mute);white-space:nowrap}
@@ -84,7 +80,8 @@ html{-webkit-tap-highlight-color:transparent}
 .me{display:none;color:var(--mute-2);text-decoration:none}
 .me b{font-weight:400;color:var(--heart)}
 
-main{width:100%;max-width:860px;margin:0 auto;padding:72px 24px 96px}
+main{width:100%;max-width:1120px;margin:0 auto;padding:72px 24px 96px}
+.chapter{max-width:680px;margin:0 auto} /* the text column is centred; the reaction rail hangs outside it */
 
 /* Chapter */
 .chapter .head{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:56px;text-align:center}
@@ -92,10 +89,10 @@ main{width:100%;max-width:860px;margin:0 auto;padding:72px 24px 96px}
 h1{margin:0;font-size:48px;font-weight:600;letter-spacing:.01em;line-height:normal}
 .chapter h3{text-align:center;color:var(--mute);font-size:15px;font-weight:600;font-variant:small-caps;letter-spacing:.04em;margin:2.4em 0 1em}
 .paras{display:flex;flex-direction:column;gap:4px}
-.para{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:20px;align-items:start;padding:10px 0;border-radius:6px}
-.para>p{margin:0;padding-left:12px}
+.para{position:relative;padding:10px 12px;border-radius:6px}
+.para>p{margin:0}
 .para:hover,.para:focus-within{background:var(--surface)}
-.rail{display:flex;flex-direction:column;gap:4px;opacity:.35;font:12px var(--mono);transition:opacity .15s}
+.rail{position:absolute;top:10px;left:calc(100% + 24px);width:128px;display:flex;flex-direction:column;gap:4px;opacity:.35;font:12px var(--mono);transition:opacity .15s}
 .para:hover .rail,.para:focus-within .rail,.rail:has(.on){opacity:1}
 .rail button{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:16px;background:transparent}
 .rail .heart{border:1px solid var(--heart-line);color:var(--heart)}
@@ -227,7 +224,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 .rail .notes-btn{border:1px solid var(--line-2);color:var(--ink-3)}
 .rail .notes-btn.has{border-color:var(--live-line);color:var(--live)}
 .rail:has([aria-expanded=true]){opacity:1}
-.para>.notes{grid-column:1/-1;display:flex;flex-direction:column;gap:16px;margin:4px 0 6px 12px;padding:16px 18px;border-left:2px solid var(--live-line);border-radius:0 8px 8px 0;background:var(--raised);font-size:15px;line-height:1.5}
+.para>.notes{grid-column:1/-1;display:flex;flex-direction:column;gap:16px;margin:4px 0 6px;padding:16px 18px;border-left:2px solid var(--live-line);border-radius:0 8px 8px 0;background:var(--raised);font-size:15px;line-height:1.5}
 .para>.notes.closed{display:none}
 .thread{display:flex;flex-direction:column;gap:8px}
 .thread+.thread{border-top:1px solid var(--line-2);padding-top:16px}
@@ -266,9 +263,27 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 .nall{display:flex;flex-direction:column;gap:4px;margin:14px 0}
 .nall.reply{margin:6px 0 6px 18px;padding-left:12px;border-left:1px solid var(--line-2)}
 
-/* Phone (board: Phone.dc.html): "Book I · Ch. n" in the header, contents menu at the right, the
-   count alone in the pill, a paragraph's buttons only once it is tapped
-   (tabindex=-1 makes a tap focus it: no script), "you are" in a bottom bar. */
+
+/* Dock: reading controls fixed to the bottom of chapter and heatmap pages */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dock .bar{display:flex;align-items:center;gap:16px;padding:6px max(24px,calc((100% - 1072px)/2));font:13px var(--mono);color:var(--mute)}
+.dock .where{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .chnav{flex:none}
+.dock .chnav a,.dock .chnav .off{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.dock .tail{flex:1 1 0;display:flex;justify-content:flex-end}
+.dock .look-panel{top:auto;bottom:calc(100% + 8px)}
+.page:has(.dock){padding-bottom:64px}
+.page:has(.dock) .consent{bottom:76px}
+/* Between phone and wide desktop the rail can't hang outside: back inside the column */
+@media (min-width:761px) and (max-width:1100px){
+  .chapter{max-width:860px}
+  .para{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:20px;align-items:start}
+  .rail{position:static;width:auto}
+}
+/* Phone (board: Phone.dc.html): the logo alone in the header, the count alone in
+   the pill, chapter menu and prev/next in the dock, a paragraph's buttons only
+   once it is tapped (tabindex=-1 makes a tap focus it: no script), "you are"
+   in a bar above the dock. */
 @media (max-width:760px){
   .chapter .para p{hyphens:auto;hyphenate-limit-chars:7 3 3} /* narrow columns: even the ragged edge; long words only */
   .letter .para+.para{margin-top:.6em}
@@ -281,26 +296,27 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .top{gap:8px;padding:8px 16px;flex-wrap:nowrap}
   .herenow{right:16px}
   .brand .words{display:none}
-  .brand img,.brand.lockup img{width:22px;height:22px}
-  .brand.lockup{line-height:normal;font:13px var(--mono);letter-spacing:normal;font-variant:normal;color:var(--ink-3);gap:8px}
-  .brand.lockup .title{display:none}
-  .brand.lockup{min-width:0;flex:1 1 auto}
-  .brand .where{display:inline;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .chnav{display:none}
-  .contents{display:block;order:9;margin-right:-10px} /* menu at the right edge, after the tools */
-  .top .tools{margin-left:auto;flex-shrink:0}
+  .brand img{width:22px;height:22px}
+  .contents{display:block}
+  .dock .bar{gap:4px;padding:4px 8px}
+  .dock .chnav .at{display:none}
+  .dock .where{text-align:center}
+  .dock .contents{order:-1}
+  .dock .contents .menu{top:auto;bottom:100%;margin:0 0 8px;max-height:70vh;overflow:auto}
+  .dock .tail{flex:none}
+  .page:has(.dock) .me{bottom:calc(56px + env(safe-area-inset-bottom,0px))}
   .pill{gap:6px;padding:0 12px}
   .pill .lbl{display:none}
   .dot{box-shadow:none}
   main{padding:20px 20px 72px}
   h1{font-size:36px}
   .paras{gap:14px}
-  .para{grid-template-columns:minmax(0,1fr);gap:12px;margin:0 -10px;padding:0 10px;border-radius:8px}
+  .para{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 -10px;padding:0 10px;border-radius:8px}
   .para:hover{background:none}
   .para:focus-within{background:var(--raised);padding:10px}
   .para:focus{outline:none}
   .para>p{padding-left:0}
-  .rail{display:none;flex-direction:row;gap:8px;font-size:13px;opacity:1}
+  .rail{position:static;width:auto;display:none;flex-direction:row;gap:8px;font-size:13px;opacity:1}
   .para:focus-within .rail,.rail:has(.on),.rail:has([aria-expanded=true]){display:flex}
   .para>.notes{margin-left:0;padding:14px}
   .rail button{gap:8px;min-height:44px;padding:0 16px;border-radius:22px}
@@ -317,7 +333,6 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .cover .seal{width:56px;height:56px}
   .cover .and::before,.cover .and::after{width:22px}
 }
-@media (max-width:350px){.brand.lockup img{display:none}} /* smallest phones: keep "Book I · Ch. N" whole */
 
 /* Replies to a reader's notes: library alert, /me list (notes.go replies) */
 .replies-alert{margin:0 0 20px;font:14px var(--mono)}

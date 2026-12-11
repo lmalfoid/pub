@@ -53,38 +53,42 @@ func chapterHref(n int) string { return "/" + bookSlug + "/ch/" + strconv.Itoa(n
 
 // top takes the rendered presence child: via.Child's argument must be a field
 // selector on the page (l.Presence), not a copy passed in.
-// nav is the chapter navigation, nil on other pages. Chapter pages pass
-// their chapter so the brand becomes the board's book lockup.
-func top(nav, live h.H, ch ...book.Chapter) h.H {
-	brand := h.A(h.Class("brand"), h.Href("/"), h.Aria("label", siteName+", library"),
-		h.Img(h.Src("/static/logo.svg"), h.Alt("")),
-		h.Span(h.Class("words"),
-			h.Span(h.Class("name"), h.Str("L. MALFOY")),
-			h.Span(h.Class("series"), h.Str(tagline)),
-		),
-	)
-	if len(ch) == 1 {
-		brand = h.A(h.Class("brand lockup"), h.Href("/"), h.Aria("label", siteName+", library"),
+// It is the same on every page; chapter navigation lives in dock.
+func top(live h.H) h.H {
+	return h.Header(h.Class("top"),
+		h.A(h.Class("brand"), h.Href("/"), h.Aria("label", siteName+", library"),
 			h.Img(h.Src("/static/logo.svg"), h.Alt("")),
-			h.Span(h.Class("title"), h.Str(bookTitle)),
-			// Phone only: which book and chapter (the series will have more than
-			// one book); the chapter title is the page's heading.
-			h.Span(h.Class("where"), h.Str(fmt.Sprintf("Book %s · Ch. %d", volume, ch[0].N))),
-		)
-	}
-	kids := []h.H{h.Class("top")}
-	if len(ch) == 1 {
-		kids = append(kids, contents(ch[0].N))
-	}
-	kids = append(kids, brand)
-	if nav != nil {
-		kids = append(kids, nav)
-	}
-	return h.Header(append(kids, live)...)
+			h.Span(h.Class("words"),
+				h.Span(h.Class("name"), h.Str("L. MALFOY")),
+				h.Span(h.Class("series"), h.Str(tagline)),
+			),
+		),
+		live,
+	)
 }
 
-// contents is the phone header's chapter menu: a native <details>, so it
-// opens without a script or a server round trip. Desktop uses chnav instead.
+// dock is the reading bar fixed to the bottom of chapter and heatmap pages:
+// progress (consented readers only), the phone chapter menu, where you are,
+// prev/next, and tools (the Look settings on chapter pages). progress and
+// tools may be nil.
+func dock(ch book.Chapter, progress, tools h.H) h.H {
+	kids := []h.H{h.Class("dock")}
+	if progress != nil {
+		kids = append(kids, progress)
+	}
+	bar := []h.H{h.Class("bar"), contents(ch.N),
+		h.Span(h.Class("where"), h.Str(fmt.Sprintf("Ch. %d · %s", ch.N, ch.Title))),
+		chnav(ch.N)}
+	tail := []h.H{h.Class("tail")}
+	if tools != nil {
+		tail = append(tail, tools)
+	}
+	bar = append(bar, h.Div(tail...))
+	return h.Div(append(kids, h.Div(bar...))...)
+}
+
+// contents is the dock's chapter menu on phones: a native <details>, so it
+// opens without a script or a server round trip. Desktop hides it.
 func contents(at int) h.H {
 	return h.El("details", h.Class("contents"),
 		h.El("summary", h.Aria("label", "Contents"),
@@ -244,7 +248,7 @@ func (l *Library) View() h.H {
 		chs = "chapter"
 	}
 	return h.Div(h.Class("page"),
-		top(nil, via.Child(l.Presence)),
+		top(via.Child(l.Presence)),
 		h.Main(h.Class("library"),
 			via.When(l.intro, intro),
 			via.When(l.replies > 0, func() h.H {
@@ -450,8 +454,7 @@ func (c *ChapterPage) View() h.H {
 	w := words(c.ch)
 	next, hasNext := chapterByN(c.ch.N + 1)
 	return h.Div(h.Class("page"),
-		via.When(c.track, c.progress),
-		top(chnav(c.ch.N), h.Div(h.Class("tools"), via.Child(c.Look), via.Child(c.Presence)), c.ch),
+		top(via.Child(c.Presence)),
 		h.Main(h.Article(h.Class("chapter"), itemscope, itemtype("Chapter"),
 			metaProp("position", fmt.Sprint(c.ch.N)),
 			metaProp("datePublished", chapterDates[c.ch.N-1].Published.Format(time.DateOnly)),
@@ -472,10 +475,19 @@ func (c *ChapterPage) View() h.H {
 			),
 		)),
 		footer(),
+		dock(c.ch, c.progressOrNil(), via.Child(c.Look)),
 		via.When(c.reader != "", c.noteBridge),
 		via.Child(c.Pulse),
 		via.Child(c.Consent),
 	)
+}
+
+// progressOrNil is the progress bar for consented readers, nil otherwise.
+func (c *ChapterPage) progressOrNil() h.H {
+	if !c.track {
+		return nil
+	}
+	return c.progress()
 }
 
 // progress is the board's 3px bar: how far into the chapter this reader has
@@ -604,7 +616,7 @@ func (p *Privacy) PageMeta() via.Meta {
 
 func (p *Privacy) View() h.H {
 	return h.Div(h.Class("page"),
-		top(nil, via.Child(p.Presence)),
+		top(via.Child(p.Presence)),
 		h.Main(h.Class("prose"),
 			h.H1(h.Str("Privacy")),
 			h.P(h.Str("This site sets one cookie, a random session ID. It counts each reader once and gives you an anonymous name. Against it the site keeps your answer below, your text size and theme, and which chapters you opened. It expires within 180 days of your last visit.")),

@@ -108,7 +108,7 @@ func (m *MePage) Redeem(ctx *via.Ctx) {
 
 func (m *MePage) View() h.H {
 	return h.Div(h.Class("page"),
-		top(nil, h.Span()),
+		top(h.Span()),
 		h.Main(h.Class("prose me-page"),
 			h.H1(h.Str("Your reader code")),
 			via.When(m.name != "", func() h.H {
