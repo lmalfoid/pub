@@ -133,13 +133,13 @@
     {
      "paras": [
       {
-       "id": "02-aa5cb4b592105870",
+       "id": "02-2792fd6dee522f65",
        "runs": [
         {
          "t": "The box comes up the stairs that autumn, carried by a Ministry clerk who won't meet her eyes. There's a stamp on the lid and a form to sign: "
         },
         {
-         "t": "Belongings of Severus Snape, deceased. Named recipient: L. Malfoy.",
+         "t": "Belongings of Severus Snape, deceased. Inspected. Named recipient: L. Malfoy.",
          "em": true
         },
         {
@@ -226,10 +226,10 @@
     {
      "paras": [
       {
-       "id": "02-8002159e3a0e4451",
+       "id": "02-22daafaf93894432",
        "runs": [
         {
-         "t": "That night she undoes her blouse at the mirror and follows the silver lines across her ribs with one finger, in the order on the page, the way he said it, three times through. Each part of the counter stops where a line stops."
+         "t": "That night she undoes her blouse at the mirror and follows the silver lines across her ribs with one finger, the way he said it, three times through. Each part of the counter stops where a line stops."
         }
        ]
       }
@@ -238,10 +238,10 @@
     {
      "paras": [
       {
-       "id": "02-cc0dacad4586fbfa",
+       "id": "02-be87eb1d3088bfd2",
        "runs": [
         {
-         "t": "She buttons it again, to the collar, and goes back to the page. Before she sleeps she takes Selwyn's letter out of the trunk lining and puts it under the loose floorboard, with the notebook in its oilcloth on top."
+         "t": "Then she goes back to the page. Before she sleeps she takes Selwyn's letter out of the trunk lining and puts it under the loose floorboard, with the notebook in its oilcloth on top."
         }
        ]
       }
@@ -250,46 +250,10 @@
     {
      "paras": [
       {
-       "id": "02-b6e196686c321be7",
+       "id": "02-4ca333b08fa24924",
        "runs": [
         {
-         "t": "The first cold night, in her winter robes at the table, she turns further in, to a curse she knows by name and has never seen undone. The Entrail-Expelling Curse. The writing comes up under her hand: what the curse does, line by line down the left, in the order it does it, and his counter beside them."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-bf96aaaa2d7fea3d",
-       "runs": [
-        {
-         "t": "She lights the candle with a match and pulls it closer. The wand is in the trunk, with the lid down. She lays Friday's rent receipt over his half of the page."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-2aea2459e4c698db",
-       "runs": [
-        {
-         "t": "The worst of it is at the seventh line, the one the curse is named for. She starts there, as the schoolbooks would, with a finger under it, and works down, mouthing the words. At the eleventh her lips stop. The six cuts above it are still bleeding, and the seventh opens again from them."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-4f6ae7f2295711f0",
-       "runs": [
-        {
-         "t": "She slides the receipt down the width of a finger. In the margin, above his first word:"
+         "t": "The first cold night, in her winter robes at the table, she lights the candle and turns further in. The pages fill under her thumb, one curse after another, and in the margins the same five words, more often than anything else he wrote:"
         }
        ]
       }
@@ -311,46 +275,14 @@
     {
      "paras": [
       {
-       "id": "02-7d69714adc457c7d",
+       "id": "02-e3ccfa52974c9085",
        "runs": [
         {
-         "t": "She turns on through the book. Each page fills under her thumb, and the five words are there in the margin, page after page, more often than anything else he wrote."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-a94d054e79e4d642",
-       "runs": [
+         "t": "Beside the Entrail-Expelling Curse he has written more. "
+        },
         {
-         "t": "She turns back to the curse and covers his half again. This time she starts at the first line, where it went in: a cold spot at the navel, no bigger than a Knut. She puts her finger under it and goes down in the order on the page, a line at a time, her lips moving, and at the eleventh there is nothing left open above her."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-45782e9f46460636",
-       "runs": [
-        {
-         "t": "She keeps the finger there and draws the receipt off. His counter begins where hers began and needs two lines fewer."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-fa3956cd8543290f",
-       "runs": [
-        {
-         "t": "By the end of the winter she lays the receipt over his half of every page before she reads her own."
+         "t": "Began at the worst of it, as the books say. It opened again. Began at the navel, where it went in, and it held.",
+         "em": true
         }
        ]
       }
@@ -363,18 +295,6 @@
        "runs": [
         {
          "t": "One page near the back stays blank under her hand. She tries it again in the spring. It stays blank."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-c1c3b31538cf659c",
-       "runs": [
-        {
-         "t": "She tells no one."
         }
        ]
       }
@@ -400,10 +320,10 @@
     {
      "paras": [
       {
-       "id": "02-7c27905faca191d4",
+       "id": "02-51e167cc88413da3",
        "runs": [
         {
-         "t": "She hears him on the stairs. She puts the wand in his hand and goes back until the loose board is under both feet."
+         "t": "She hears him on the stairs. She puts the wand in his hand and goes to stand on the loose board."
         }
        ]
       }
@@ -416,30 +336,6 @@
        "runs": [
         {
          "t": "He stands by the door, breathing hard from the climb. He takes out his book and his quill, lays the tip of his own wand against hers, and waits."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-6f3f237adcacf3b0",
-       "runs": [
-        {
-         "t": "She keeps her shoes together and her weight even, and looks at the table."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-22057b4a557ef647",
-       "runs": [
-        {
-         "t": "The candle is in a saucer with a chip out of the rim. It has burnt down to a stub no higher than her thumbnail, and it leans. The wax has run over on that side and set in a white skin, with the black end of the wick lying in it. It is the fourth since his last visit."
         }
        ]
       }
@@ -496,10 +392,10 @@
     {
      "paras": [
       {
-       "id": "02-55fee47dda298fa4",
+       "id": "02-61ea0d80efa9e72a",
        "runs": [
         {
-         "t": "He writes that down. He writes everything down."
+         "t": "He writes that down."
         }
        ]
       }
@@ -520,10 +416,10 @@
     {
      "paras": [
       {
-       "id": "02-88dcd3f599c63567",
+       "id": "02-d05126d94b511b43",
        "runs": [
         {
-         "t": "When he has gone she wipes the handle of the wand on her sleeve. She stays on the board until his feet are at the bottom of the stairs. Then she lets her weight go back onto her heels, and it moves under her, and she stands on it until it sits flat."
+         "t": "When he has gone she wipes the handle of the wand on her sleeve. She stays on the board until his feet are at the bottom of the stairs."
         }
        ]
       }
@@ -537,10 +433,10 @@
     {
      "paras": [
       {
-       "id": "02-89064692a487735b",
+       "id": "02-24f8c84871f422ee",
        "runs": [
         {
-         "t": "When the restrictions lift, she needs money more than she needs anything else. Nothing left in the trunk is worth selling. Her father's old friends write. Several offer her a position in their households."
+         "t": "When the restrictions lift, she needs money. Nothing left in the trunk is worth selling. Her father's old friends write. Several offer her a position in their households."
         }
        ]
       }
@@ -609,10 +505,10 @@
     {
      "paras": [
       {
-       "id": "02-f779efcb3c500d2f",
+       "id": "02-c8b887ed3cf981c4",
        "runs": [
         {
-         "t": "Lucretia puts the cup down on its saucer without a sound, as she was taught to in rooms like this one."
+         "t": "Lucretia puts the cup down on its saucer without a sound."
         }
        ]
       }
@@ -818,7 +714,7 @@
     {
      "paras": [
       {
-       "id": "02-1e86a197cf12af11",
+       "id": "02-9b33552e3e9840c6",
        "runs": [
         {
          "t": "Lucretia has never seen that curse. "
@@ -828,7 +724,7 @@
          "em": true
         },
         {
-         "t": " It went in at the fingers. They are all looking at the wrist."
+         "t": " The fingers are the darkest. It went in there. They are all looking at the wrist."
         }
        ]
       }
@@ -873,13 +769,13 @@
     {
      "paras": [
       {
-       "id": "02-1436cf79c8c47288",
+       "id": "02-fc7a98e801a3a53a",
        "runs": [
         {
          "t": "There is a notice on the wall beside her. "
         },
         {
-         "t": "Trainee Healers. Five N.E.W.T.s at Exceeds Expectations or better. Entry paper marked unnamed. Interview to follow.",
+         "t": "Trainee Healers. Five N.E.W.T.s at Exceeds Expectations or better. Entry paper. Interview to follow.",
          "em": true
         }
        ]
@@ -918,10 +814,10 @@
     {
      "paras": [
       {
-       "id": "02-343baaa0a94a8a0f",
+       "id": "02-26b6192c38adaada",
        "runs": [
         {
-         "t": "The Wizarding Examinations Authority lets outside candidates sit their N.E.W.T.s one at a time, in a room with no windows and a Ministry man who never takes his eyes off her. She sits five of them that winter. She takes the wand out of the trunk for the practicals, and puts it back after. Since the apothecary she has folded sheets at night in the laundry downstairs, for his money, and read whatever the lending library will give her. She gets what she needs in four subjects and better than that in Potions."
+         "t": "The Wizarding Examinations Authority lets outside candidates sit their N.E.W.T.s one at a time, in a room with no windows and a Ministry man who never takes his eyes off her. She sits five of them that winter. She takes the wand out of the trunk for the practicals, and puts it back after. Since the apothecary she has folded sheets at night in the laundry downstairs, for the rent, and read whatever the lending library will give her. She gets what she needs in four subjects and better than that in Potions."
         }
        ]
       }
@@ -1211,10 +1107,10 @@
     {
      "paras": [
       {
-       "id": "02-17fb70cb469dd9f4",
+       "id": "02-29b0cec48de54cb0",
        "runs": [
         {
-         "t": "\"Most people give up after one rejection. You've had two. Why do you keep applying?\""
+         "t": "\"Why do you keep applying?\""
         }
        ]
       }
@@ -1235,10 +1131,10 @@
     {
      "paras": [
       {
-       "id": "02-cfeeda2fdb585198",
+       "id": "02-eebfb29d9c0df962",
        "runs": [
         {
-         "t": "Thistlewood looks at her. \"That's either the most honest answer I've had in twenty years or the most calculated.\""
+         "t": "\"That's either the most honest answer I've had in twenty years or the most calculated.\""
         }
        ]
       }
