@@ -1,5 +1,5 @@
-// Package store is the SQLite database for reactions and, after consent,
-// reading metrics.
+// Package store is the site's SQLite file: reactions, consented reading
+// metrics, via sessions, reader codes, chapter dates and notes.
 package store
 
 import (
@@ -7,6 +7,7 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"fmt"
+	"strings"
 	"time"
 
 	_ "modernc.org/sqlite" // pure Go: no cgo, so the binary cross-builds as-is
@@ -38,12 +39,12 @@ CREATE TABLE IF NOT EXISTS reads (
 func Open(path string) (*Store, error) {
 	// WAL lets the heatmap read while reactions write; busy_timeout waits out
 	// short write locks instead of failing.
-	db, err := sql.Open("sqlite", "file:"+path+"?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)")
+	db, err := sql.Open("sqlite", "file:"+path+"?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)")
 	if err != nil {
 		return nil, err
 	}
 	db.SetMaxOpenConns(1) // one writer; SQLite serialises writes anyway
-	if _, err := db.Exec(schema + sessionSchema + codeSchema + chapterSchema); err != nil {
+	if _, err := db.Exec(schema + sessionSchema + codeSchema + chapterSchema + noteSchema); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("schema: %w", err)
 	}
@@ -74,10 +75,15 @@ func (s *Store) Toggle(paraID, kind, reader string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	if n, _ := res.RowsAffected(); n > 0 {
+	n, err := res.RowsAffected()
+	if err != nil {
+		return false, err
+	}
+	if n > 0 {
 		return false, nil
 	}
-	_, err = s.DB.Exec(`INSERT INTO reactions (para_id, kind, session, created_at) VALUES (?, ?, ?, ?)`,
+	// ON CONFLICT: a second tap racing this one already inserted it.
+	_, err = s.DB.Exec(`INSERT INTO reactions (para_id, kind, session, created_at) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING`,
 		paraID, kind, reader, time.Now().Unix())
 	return err == nil, err
 }
@@ -157,26 +163,20 @@ func (s *Store) Stats(chapterPrefix string, order map[string]int) (map[string]*P
 		return out[id]
 	}
 	n := len(chapterPrefix)
-	rows, err := s.DB.Query(`SELECT para_id, kind, count(*) FROM reactions WHERE substr(para_id, 1, ?) = ? GROUP BY para_id, kind`, n, chapterPrefix)
+	counts, err := s.Counts(chapterPrefix)
 	if err != nil {
 		return nil, 0, err
 	}
-	for rows.Next() {
-		var id, kind string
-		var c int
-		if err := rows.Scan(&id, &kind, &c); err != nil {
-			rows.Close()
-			return nil, 0, err
-		}
+	for k, c := range counts {
+		id, kind, _ := strings.Cut(k, " ")
 		if kind == Heart {
 			stat(id).Hearts = c
 		} else {
 			stat(id).Lost = c
 		}
 	}
-	rows.Close()
 
-	rows, err = s.DB.Query(`SELECT session, para_id, dwell_ms FROM reads WHERE substr(para_id, 1, ?) = ?`, n, chapterPrefix)
+	rows, err := s.DB.Query(`SELECT session, para_id, dwell_ms FROM reads WHERE substr(para_id, 1, ?) = ?`, n, chapterPrefix)
 	if err != nil {
 		return nil, 0, err
 	}

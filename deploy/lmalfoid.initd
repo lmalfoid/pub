@@ -21,7 +21,7 @@ depend() {
 }
 
 start_pre() {
-	# /etc/lmalfoid.env holds VIA_SESSION_KEY only.
+	# /etc/lmalfoid.env holds VIA_SESSION_KEY and AUTHOR_CODE.
 	set -a; . /etc/lmalfoid.env; set +a
 	export ADDR=127.0.0.1:8083 SITE_ORIGIN=https://lmalfoid.com,https://lmalfoid.go-via.dev DB_PATH=/var/lib/lmalfoid/pub.db
 	checkpath -f -o lmalfoid:lmalfoid -m 0600 /var/log/lmalfoid.log

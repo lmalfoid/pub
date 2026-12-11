@@ -81,7 +81,7 @@ func metricByKey(k string) (metric, bool) {
 	return metric{}, false
 }
 
-// HeatPage is public: /heat/{n}/{metric}. The page is plain; the map is
+// HeatPage is public: /{bookSlug}/heat/{n}/{metric}. The page is plain; the map is
 // its live Child, so pushes re-render the map only.
 type HeatPage struct {
 	look     string // lookClass
@@ -142,7 +142,9 @@ func (p *HeatPage) View() h.H {
 	)
 }
 
-func heatHref(n int, key string) string { return "/heat/" + strconv.Itoa(n) + "/" + key }
+func heatHref(n int, key string) string {
+	return "/" + bookSlug + "/heat/" + strconv.Itoa(n) + "/" + key
+}
 
 // HeatMap is the live unit: the chapter text shaded by one metric.
 type HeatMap struct {
@@ -166,7 +168,7 @@ func (hm *HeatMap) OnInit(ctx *via.Ctx) error {
 
 func (hm *HeatMap) load() {
 	order := paraOrder(hm.ch)
-	stats, readers, err := db.Stats(fmt.Sprintf("%02d-", hm.ch.N), order)
+	stats, readers, err := db.Stats(book.Prefix(hm.ch.N), order)
 	if err != nil {
 		slog.Error("heat: stats", "err", err)
 		return

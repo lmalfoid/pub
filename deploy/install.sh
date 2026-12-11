@@ -20,6 +20,13 @@ if ! $D -n test -f /etc/lmalfoid.env; then
 	$D -n chown root:root /etc/lmalfoid.env
 	$D -n chmod 600 /etc/lmalfoid.env
 fi
+# Author code (notes moderation, redeemed on /me): made once here, never
+# printed; read it with `doas grep AUTHOR_CODE /etc/lmalfoid.env`.
+if ! $D -n grep -q '^AUTHOR_CODE=' /etc/lmalfoid.env; then
+	code=$(tr -dc 'A-HJ-NP-Z2-9' </dev/urandom | head -c 32)
+	printf 'AUTHOR_CODE=%s\n' "$code" | $D -n tee -a /etc/lmalfoid.env >/dev/null
+	unset code
+fi
 
 if [ -f /usr/local/bin/lmalfoid-pub ]; then
 	$D -n cp -p /usr/local/bin/lmalfoid-pub /usr/local/bin/lmalfoid-pub.prev
@@ -29,7 +36,8 @@ $D -n install -m 755 lmalfoid.initd /etc/init.d/lmalfoid
 $D -n rc-update add lmalfoid default >/dev/null 2>&1 || true
 $D -n rc-service lmalfoid restart
 sleep 2
-echo "upstream: $(wget -qO- http://127.0.0.1:8083/healthz)"
+up=$(wget -qO- http://127.0.0.1:8083/healthz) || { echo "upstream down; /usr/local/bin/lmalfoid-pub.prev is kept" >&2; exit 1; }
+echo "upstream: $up"
 
 # Caddy. The bundle carries the custom build (brotli + ratelimit); install it
 # when it differs. The lmalfoid block runs from its first comment line to

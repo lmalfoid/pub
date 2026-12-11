@@ -18,9 +18,24 @@ var (
 // count as a night spent on one paragraph.
 const maxDwell = 10 * time.Minute
 
+// maxInView bounds inView: a client that posts Seen but never opens the
+// stream never calls left or leftAll.
+const maxInView = 50_000
+
 func seen(reader, paraID string) {
 	readMu.Lock()
-	inView[reader+" "+paraID] = time.Now()
+	k := reader + " " + paraID
+	if _, ok := inView[k]; !ok { // a second tab must not restart the stretch
+		inView[k] = time.Now()
+	}
+	if len(inView) > maxInView {
+		cut := time.Now().Add(-maxDwell)
+		for k, t := range inView {
+			if t.Before(cut) {
+				delete(inView, k)
+			}
+		}
+	}
 	readMu.Unlock()
 	if err := db.Seen(reader, paraID); err != nil {
 		slog.Error("reading: seen", "err", err)

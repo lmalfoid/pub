@@ -4,7 +4,7 @@ Reader site for *Lucretia Malfoy and the Heritage Circle*, a Harry Potter fan fi
 
 ## Run locally
 
-    go run ./cmd/export -src ../lucretia-malfoy.md -upto 1   # chapters 1..N → content/
+    go run ./cmd/export -src ../lucretia-malfoy.md -upto 2   # chapters 1..N → content/ (required)
     go run .                                                # http://127.0.0.1:8080
 
 Needs Go 1.27. `content/` and `static/` are embedded, so re-export and rebuild to publish a chapter. Only chapters up to `-upto` are exported.
@@ -12,7 +12,8 @@ Needs Go 1.27. `content/` and `static/` are embedded, so re-export and rebuild t
 ## Layout
 
 - `main.go`: mux (`/static/`, `/healthz`, via at `/`), env config, shutdown.
-- `pages.go`: Library `/`, chapter `/ch/{n}`, `/privacy`.
+- `pages.go`: Library `/`, chapter `/{bookSlug}/ch/{n}` (old `/ch/{n}` and `/heat/…` paths 301 to their slugged forms), `/privacy`.
+- `heat.go`: heatmap `/{bookSlug}/heat/{n}/{metric}` (hearts, lost, dropoff, dwell).
 - `me.go`, `reader.go`: `/me` reader codes; reader key and bot filter.
 - `presence.go`: site-wide "N reading now", one count per reader, names derived from the reader key.
 - `share.go`: search and sharing: canonical URL, link-preview tags (`static/og.png`, 1200×630), schema.org microdata (Book, Chapter; via renders no `<script>`, so no JSON-LD), chapter descriptions from their opening words, robots.txt and sitemap.xml. Origins come from `SITE_ORIGIN` (comma-separated, main first); lmalfoid.go-via.dev is a temporary second name while lmalfoid.com DNS is parked.
@@ -21,8 +22,10 @@ Needs Go 1.27. `content/` and `static/` are embedded, so re-export and rebuild t
 - `offline.go`: installable and readable offline. `/sw.js` caches static files, the library, privacy and every chapter; navigations go network first, then the cached copy, marked `data-offline` so CSS hides the live parts. Manifest and icons in `static/`.
 - Library intro (`intro()` in pages.go): shown until the session opens a chapter (`Prefs.Started`, set only on a real navigation, not the offline pre-fetch); crawlers always get it.
 - `look.go`: reader settings (text size, dark/sepia/light) in `Prefs`, set as `<html>` classes by each page's PageMeta; the "Aa" menu on chapter pages. Library "Continue" goes to `Prefs.Last` (set on a real chapter open), at the furthest paragraph for consented readers.
+- `filter.go`: every 5 min deletes notes with profanity or sexual words (whole words, leet/stretched/spaced forms; HP swearing allowed); the rule shows on `/notes`. Its writer still sees a removed note (no signal to game).
+- `notes.go` + `static/notes.js`: reader notes on selected words, public; a second reader's reply makes a thread. Spoiler guard (`Prefs.Far`), reports (3 hide), author moderation, `/notes` (author only). Author = redeem `AUTHOR_CODE` (/etc/lmalfoid.env) on /me. Live via the `NotesPulse` child.
 - `internal/book`: manuscript parser; paragraph IDs hash the text, so a revised paragraph's reactions start at zero.
-- `internal/store`: SQLite: reactions, reads, sessions (via's session store).
+- `internal/store`: SQLite: reactions, reads, sessions (via's session store), reader codes, chapter dates, notes.
 - `deploy/`: OpenRC service, Caddy block and installer for the go-via-web host (Alpine), which also serves go-via.dev.
 
 ## Deploy
@@ -37,7 +40,7 @@ Build a bundle and run the installer in one SSH session (the host's port 22 lock
     (cd $B && sha256sum lmalfoid-pub lmalfoid.initd Caddyfile caddy > SHA256SUMS)
     tar -C $B -cz . | ssh go-via-web 'rm -rf stage/lmalfoid && mkdir -p stage/lmalfoid && tar -xz -C stage/lmalfoid && cd stage/lmalfoid && sh ./install.sh'
 
-`install.sh` keeps the old binary as `lmalfoid-pub.prev`, makes `/etc/lmalfoid.env` (session key) on first run only, and appends the Caddy block once, restoring `/etc/caddy/Caddyfile.pre-lmalfoid` if validation fails. The service listens on 127.0.0.1:8083 and logs to `/var/log/lmalfoid.log`.
+`install.sh` keeps the old binary as `lmalfoid-pub.prev`, makes `/etc/lmalfoid.env` (`VIA_SESSION_KEY`, `AUTHOR_CODE`) once, and replaces the Caddy block (first comment line to `# end lmalfoid`) on each deploy, restoring `/etc/caddy/Caddyfile.pre-lmalfoid` if validation fails. The service listens on 127.0.0.1:8083 and logs to `/var/log/lmalfoid.log`.
 
 Sessions live in the SQLite file (`sessions` table, 180-day sliding cookie) and survive restarts while `VIA_SESSION_KEY` stays the same. A reader's name is derived from their session, so it survives too.
 
@@ -49,4 +52,4 @@ The host's Caddy (`/usr/local/bin/caddy`, shared with go-via.dev) is a custom bu
       --with github.com/ueffel/caddy-brotli@v1.6.0 \
       --with github.com/mholt/caddy-ratelimit@v0.1.0 --output caddy
 
-Rate limits live in `deploy/Caddyfile` (`rate_limit` zones: per IP, page loads, `/me` actions per IP, per cookie and site-wide). The app has none; it only refuses sessions to bot user agents (`reader.go`).
+Rate limits live in `deploy/Caddyfile` (`rate_limit` zones: per IP, page loads, `/me` actions per IP, per cookie and site-wide). The app limits only note posts (`allowPost` in `notes.go`: action URLs are opaque, so Caddy can't tell them apart) and refuses sessions to bot user agents (`reader.go`).

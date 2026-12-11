@@ -1,6 +1,7 @@
 package main
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 
@@ -67,14 +68,11 @@ func smartenRuns(runs []book.Run) {
 	}
 }
 
+// elided reports whether rest starts with an elided word ('em, 'n'). It
+// sees only the current run, which may hold no letters at all.
 func elided(rest []rune) bool {
-	w := strings.ToLower(strings.FieldsFunc(string(rest), func(r rune) bool { return !unicode.IsLetter(r) })[0])
-	for _, e := range elisions {
-		if w == e {
-			return true
-		}
-	}
-	return false
+	f := strings.FieldsFunc(string(rest), func(r rune) bool { return !unicode.IsLetter(r) })
+	return len(f) > 0 && slices.Contains(elisions, strings.ToLower(f[0]))
 }
 
 // letterRole names a paragraph's part in a quoted block (a letter): a short

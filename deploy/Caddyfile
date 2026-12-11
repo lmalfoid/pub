@@ -50,7 +50,7 @@ lmalfoid.com, lmalfoid.go-via.dev {
 				events 120
 				window 30m
 			}
-			# /me's only actions are making and redeeming reader codes.
+			# /me's actions: reader codes, the author code and sign-out; all rare, and codes must resist guessing.
 			zone code_ip {
 				match {
 					path /me/_via/a/*

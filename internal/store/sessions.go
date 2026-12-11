@@ -19,8 +19,8 @@ const sessionSchema = `
 CREATE TABLE IF NOT EXISTS sessions (
 	id      TEXT    PRIMARY KEY,           -- hash of the session ID, so a copied file holds no live IDs
 	data    BLOB    NOT NULL,
-	version INTEGER NOT NULL,              -- bumped on every write; kept on delete so it never repeats
-	expires INTEGER NOT NULL               -- unix seconds; 0 = deleted
+	version INTEGER NOT NULL,              -- bumped on every write; a deleted row keeps it for a day
+	expires INTEGER NOT NULL               -- unix seconds; Delete sets it to now
 );
 `
 
@@ -79,11 +79,11 @@ func (s Sessions) SaveIf(ctx context.Context, id string, data []byte, ttl time.D
 	return n == 1, err
 }
 
-// Delete marks the row deleted rather than removing it, so its version
-// keeps counting up if the ID is saved again.
+// Delete keeps the row a day (Sweep drops it then), so a SaveIf still in
+// flight can't match a reused version.
 func (s Sessions) Delete(ctx context.Context, id string) error {
-	_, err := s.DB.ExecContext(ctx, `UPDATE sessions SET data = x'', version = version + 1, expires = 0 WHERE id = ?`,
-		sessionKey(id))
+	_, err := s.DB.ExecContext(ctx, `UPDATE sessions SET data = x'', version = version + 1, expires = ? WHERE id = ?`,
+		time.Now().Unix(), sessionKey(id))
 	return err
 }
 

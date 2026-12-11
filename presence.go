@@ -95,9 +95,10 @@ func whereLabel(path string) string {
 	switch {
 	case path == "/":
 		return "contents"
-	case strings.HasPrefix(path, "/ch/"):
-		return "Ch. " + strings.TrimPrefix(path, "/ch/")
-	case strings.HasPrefix(path, "/heat/"):
+	case strings.Contains(path, "/ch/"):
+		_, n, _ := strings.Cut(path, "/ch/")
+		return "Ch. " + n
+	case strings.Contains(path, "/heat/"):
 		return "heatmap"
 	}
 	return strings.TrimPrefix(path, "/")
@@ -127,7 +128,7 @@ func (p *Presence) OnInit(ctx *via.Ctx) error {
 	}
 	p.me = key
 	// OnInit also runs on the stream's connect (/ch/2/_via/sse) and on
-	// actions (/_via/a/…); the page path is whatever precedes /_via/.
+	// actions (/ch/2/_via/a/…); the page path is whatever precedes /_via/.
 	where := ""
 	if page, _, _ := strings.Cut(ctx.Request().URL.Path, "/_via/"); page != "" {
 		where = whereLabel(page)

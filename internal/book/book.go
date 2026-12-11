@@ -145,7 +145,7 @@ func Parse(md string) ([]Chapter, error) {
 // text inside one chapter gets a -k suffix.
 func scopeIDs(c *Chapter) {
 	seen := map[string]int{}
-	prefix := fmt.Sprintf("%02d-", c.N)
+	prefix := Prefix(c.N)
 	for s := range c.Scenes {
 		for b := range c.Scenes[s].Blocks {
 			ps := c.Scenes[s].Blocks[b].Paras
@@ -225,3 +225,7 @@ func Load(fsys fs.FS, dir string) ([]Chapter, error) {
 	sort.Slice(chs, func(i, j int) bool { return chs[i].N < chs[j].N })
 	return chs, nil
 }
+
+// Prefix starts every paragraph ID of chapter n; the store selects a
+// chapter's rows by it.
+func Prefix(n int) string { return fmt.Sprintf("%02d-", n) }

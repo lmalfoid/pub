@@ -25,7 +25,7 @@ import (
 const swJS = `const V = %VERSION%;
 const PAGES = %PAGES%;
 const ASSETS = %ASSETS%;
-const cacheable = p => p === "/" || p === "/privacy" || /^\/ch\/\d+$/.test(p);
+const cacheable = p => p === "/" || p === "/privacy" || /^\/[a-z0-9-]+\/ch\/\d+$/.test(p);
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c =>
   c.addAll(ASSETS).then(() => Promise.all(PAGES.map(p =>
     fetch(p).then(r => r.ok && c.put(p, r)).catch(() => {}))))
@@ -50,7 +50,7 @@ self.addEventListener("fetch", e => {
     }).catch(cached));
     return;
   }
-  // Not /_via/datastar.js: without it an offline page is plain text, with
+  // Not /_via/datastar.js: without it an offline page is static HTML, with
   // no live parts to fail and no reconnect banner.
   if (!u.pathname.startsWith("/static/")) return;
   const put = res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; };
@@ -72,11 +72,14 @@ func buildSW() []byte {
 	sum := sha256.New()
 	sum.Write([]byte(swJS)) // a change to the worker itself also renames the cache
 	var assets []string
-	fs.WalkDir(files, "static", func(p string, d fs.DirEntry, err error) error {
+	err := fs.WalkDir(files, "static", func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
 		}
-		b, _ := files.ReadFile(p)
+		b, err := files.ReadFile(p)
+		if err != nil {
+			return err
+		}
 		sum.Write(b)
 		// og.png is for link previews, the licences for the repo: not reading.
 		if ext := path.Ext(p); p != "static/og.png" && ext != ".txt" {
@@ -84,17 +87,13 @@ func buildSW() []byte {
 		}
 		return nil
 	})
+	if err != nil {
+		panic(err) // the files are embedded: a build fault
+	}
 	pages := []string{"/", "/privacy"}
 	for _, c := range chapters {
 		pages = append(pages, chapterHref(c.N))
-		sum.Write([]byte(c.Title))
-		for _, s := range c.Scenes {
-			for _, b := range s.Blocks {
-				for _, p := range b.Paras {
-					sum.Write([]byte(p.ID))
-				}
-			}
-		}
+		sum.Write(chapterSum(c))
 	}
 	js := func(v any) string { b, _ := json.Marshal(v); return string(b) }
 	return []byte(strings.NewReplacer(

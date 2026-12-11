@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/lmalfoid/pub/internal/book"
 	"github.com/lmalfoid/pub/internal/store"
 )
 
@@ -21,16 +22,7 @@ var chapterDates []store.Dates
 func stampChapters(db *store.Store, now time.Time) error {
 	chapterDates = make([]store.Dates, len(chapters))
 	for i, c := range chapters {
-		sum := sha256.New()
-		sum.Write([]byte(c.Title))
-		for _, s := range c.Scenes {
-			for _, b := range s.Blocks {
-				for _, p := range b.Paras {
-					sum.Write([]byte("\n" + p.ID)) // IDs hash the text
-				}
-			}
-		}
-		d, err := db.Stamp(c.N, hex.EncodeToString(sum.Sum(nil)), now)
+		d, err := db.Stamp(c.N, hex.EncodeToString(chapterSum(c)), now)
 		if err != nil {
 			return err
 		}
@@ -109,4 +101,21 @@ func feed(w http.ResponseWriter, r *http.Request) {
 	if err := enc.Encode(f); err != nil {
 		slog.Error("feed", "err", err)
 	}
+}
+
+// chapterSum hashes what a reader sees of a chapter: its title, scene titles
+// and paragraph IDs (which hash the text). It dates revisions (stampChapters)
+// and versions the offline cache (buildSW).
+func chapterSum(c book.Chapter) []byte {
+	sum := sha256.New()
+	sum.Write([]byte(c.Title))
+	for _, s := range c.Scenes {
+		sum.Write([]byte("\n# " + s.Title))
+		for _, b := range s.Blocks {
+			for _, p := range b.Paras {
+				sum.Write([]byte("\n" + p.ID))
+			}
+		}
+	}
+	return sum.Sum(nil)
 }

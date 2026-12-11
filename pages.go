@@ -45,7 +45,11 @@ func chapterLabel(n int) string {
 	return "Chapter " + strconv.Itoa(n)
 }
 
-func chapterHref(n int) string { return "/ch/" + strconv.Itoa(n) }
+// bookSlug prefixes the book's paths (/heritage-circle/ch/1), so later
+// books in the series get their own.
+const bookSlug = "heritage-circle"
+
+func chapterHref(n int) string { return "/" + bookSlug + "/ch/" + strconv.Itoa(n) }
 
 // top takes the rendered presence child: via.Child's argument must be a field
 // selector on the page (l.Presence), not a copy passed in.
@@ -63,7 +67,9 @@ func top(nav, live h.H, ch ...book.Chapter) h.H {
 		brand = h.A(h.Class("brand lockup"), h.Href("/"), h.Aria("label", siteName+", library"),
 			h.Img(h.Src("/static/logo.svg"), h.Alt("")),
 			h.Span(h.Class("title"), h.Str(bookTitle)),
-			h.Span(h.Class("where"), h.Str(fmt.Sprintf("Ch. %d · %s", ch[0].N, ch[0].Title))),
+			// Phone only: which book and chapter (the series will have more than
+			// one book); the chapter title is the page's heading.
+			h.Span(h.Class("where"), h.Str(fmt.Sprintf("Book %s · Ch. %d", volume, ch[0].N))),
 		)
 	}
 	kids := []h.H{h.Class("top")}
@@ -118,27 +124,30 @@ func chnav(n int) h.H {
 // words counts a chapter's words, for "N words · about M min".
 func words(c book.Chapter) int {
 	n := 0
-	for _, s := range c.Scenes {
-		for _, b := range s.Blocks {
-			for _, p := range b.Paras {
-				for _, r := range p.Runs {
-					n += len(strings.Fields(r.Text))
-				}
-			}
+	for _, p := range paras(c) {
+		for _, r := range p.Runs {
+			n += len(strings.Fields(r.Text))
 		}
 	}
 	return n
 }
 
+// paras lists a chapter's paragraphs in reading order, letters included.
+func paras(c book.Chapter) []book.Para {
+	var ps []book.Para
+	for _, s := range c.Scenes {
+		for _, b := range s.Blocks {
+			ps = append(ps, b.Paras...)
+		}
+	}
+	return ps
+}
+
 // paraOrder maps each paragraph ID to its position in the chapter.
 func paraOrder(c book.Chapter) map[string]int {
 	order := map[string]int{}
-	for _, s := range c.Scenes {
-		for _, b := range s.Blocks {
-			for _, p := range b.Paras {
-				order[p.ID] = len(order)
-			}
-		}
+	for i, p := range paras(c) {
+		order[p.ID] = i
 	}
 	return order
 }
@@ -179,15 +188,8 @@ func (l *Library) OnInit(ctx *via.Ctx) error {
 	if ch, ok := chapterByN(p.Last); ok {
 		l.cont, l.contN = chapterHref(ch.N), ch.N
 		if k := readerKey(ctx); k != "" && p.Consent == "yes" {
-			order, best := paraOrder(ch), ""
-			ids, _ := db.Reached(fmt.Sprintf("%02d-", ch.N), k)
-			for _, id := range ids {
-				if best == "" || order[id] > order[best] {
-					best = id
-				}
-			}
-			if best != "" {
-				l.cont += "#p-" + best
+			if id, _ := furthest(ch, paraOrder(ch), k); id != "" {
+				l.cont += "#p-" + id
 			}
 		}
 	}
@@ -240,12 +242,12 @@ func (l *Library) View() h.H {
 			h.Div(h.Class("books"), h.Article(append([]h.H{h.Class("book"), itemscope, itemtype("Book")}, append(bookFacts(),
 				h.A(h.Class("cover"), h.Href(chapterHref(1)), h.Aria("label", bookTitle),
 					h.Span(
-						h.Span(h.Class("vol"), h.Str(series+" · "+volume)),
+						h.Span(h.Class("vol"), h.Str(series)),
 						h.Span(h.Class("t"),
 							h.Span(h.Class("and"), h.Str("The")),
 							h.Span(h.Class("t1"), h.Str("Heritage Circle")),
 						),
-						h.Span(h.Class("gem"), h.Aria("hidden", "true")),
+						sealImg(),
 					),
 				),
 				h.Div(h.Class("about"),
@@ -280,7 +282,7 @@ func (l *Library) View() h.H {
 	)
 }
 
-// ChapterPage renders /ch/{n}. Each paragraph has ♥ and "lost me" toggles,
+// ChapterPage renders /{bookSlug}/ch/{n}. Each paragraph has ♥ and "lost me" toggles,
 // bound on the page: a click re-renders the page and Datastar morphs it.
 type ChapterPage struct {
 	Presence Presence
@@ -295,6 +297,22 @@ type ChapterPage struct {
 	origin   string          // originOf the request, for PageMeta
 	look     string          // lookClass
 	Look     Look
+	// Notes (notes.go). The page is plain (a live page can't hold the live
+	// Presence), so each action gets a fresh instance: the tab's note state
+	// rides in signals bound in noteBridge, which every action posts back.
+	Sel       via.Signal[string] // "paraID|words" from notes.js
+	Open      via.Signal[string] // paragraph whose notes are shown
+	Draft     via.Signal[string] // "paraID|words" of the note being written
+	Reply     via.Signal[string] // ID of the note being replied to
+	Body      via.Signal[string] // the open form's text
+	Pulse     NotesPulse
+	threads   map[string][]thread
+	reported  map[int64]bool
+	noteVer   int64 // notesVer at load: notes.js refreshes when the Pulse passes it
+	noteMsg   string
+	refreshed bool // set by Refresh (notes.go)
+	author    bool
+	reach     int // furthest chapter this reader opened, this one included
 }
 
 func (c *ChapterPage) OnInit(ctx *via.Ctx) error {
@@ -310,12 +328,15 @@ func (c *ChapterPage) OnInit(ctx *via.Ctx) error {
 	// Only a real page open counts: the offline worker pre-fetches every
 	// chapter (Sec-Fetch-Mode: same-origin), and OnInit also runs on actions.
 	c.look = lookClass(ctx)
-	if p := prefs(ctx); c.reader != "" && (!p.Started || p.Last != ch.N) && ctx.Request().Header.Get("Sec-Fetch-Mode") == "navigate" {
-		p.Started, p.Last = true, ch.N
+	p := prefs(ctx)
+	if c.reader != "" && (!p.Started || p.Last != ch.N || p.Far < ch.N) && ctx.Request().Header.Get("Sec-Fetch-Mode") == "navigate" {
+		p.Started, p.Last, p.Far = true, ch.N, max(p.Far, ch.N)
 		ctx.Session().Put(p)
 	}
 	c.track = tracking(ctx)
+	c.author, c.reach = p.Author, max(p.Far, p.Last, ch.N)
 	c.loadMine()
+	c.loadNotes()
 	return nil
 }
 
@@ -323,13 +344,14 @@ func (c *ChapterPage) OnInit(ctx *via.Ctx) error {
 // buttons keep their pre-click state.
 func (c *ChapterPage) OnReload(*via.Ctx) error {
 	c.loadMine()
+	c.loadNotes()
 	return nil
 }
 
 func (c *ChapterPage) loadMine() {
 	c.mine, c.counts, c.furthest = nil, nil, 0
 	if db != nil {
-		n, err := db.Counts(fmt.Sprintf("%02d-", c.ch.N))
+		n, err := db.Counts(book.Prefix(c.ch.N))
 		if err != nil {
 			slog.Error("reactions: counts", "err", err)
 		}
@@ -338,7 +360,7 @@ func (c *ChapterPage) loadMine() {
 	if c.reader == "" || db == nil {
 		return
 	}
-	m, err := db.Mine(fmt.Sprintf("%02d-", c.ch.N), c.reader)
+	m, err := db.Mine(book.Prefix(c.ch.N), c.reader)
 	if err != nil {
 		slog.Error("reactions: read", "err", err)
 		return
@@ -348,15 +370,22 @@ func (c *ChapterPage) loadMine() {
 		return
 	}
 	// Seen re-renders the page, so the bar moves as the reader does.
-	ids, err := db.Reached(fmt.Sprintf("%02d-", c.ch.N), c.reader)
+	_, c.furthest = furthest(c.ch, c.order, c.reader)
+}
+
+// furthest is the furthest paragraph of ch this reader reached, and how many
+// paragraphs that is (0 if none).
+func furthest(ch book.Chapter, order map[string]int, reader string) (id string, n int) {
+	ids, err := db.Reached(book.Prefix(ch.N), reader)
 	if err != nil {
 		slog.Error("reading: reached", "err", err)
 	}
-	for _, id := range ids {
-		if i, ok := c.order[id]; ok {
-			c.furthest = max(c.furthest, i+1)
+	for _, x := range ids {
+		if i, ok := order[x]; ok && i+1 > n {
+			id, n = x, i+1
 		}
 	}
+	return id, n
 }
 
 func (c *ChapterPage) Heart(ctx *via.Ctx, paraID string) { c.toggle(ctx, paraID, store.Heart) }
@@ -426,6 +455,8 @@ func (c *ChapterPage) View() h.H {
 			),
 		)),
 		footer(),
+		via.When(c.reader != "", c.noteBridge),
+		via.Child(c.Pulse),
 		via.Child(c.Consent),
 	)
 }
@@ -471,11 +502,16 @@ func (c *ChapterPage) paraAs(p book.Para, role string) h.H {
 		kids = append(kids, watch(p.ID, c.Seen, c.Left)...)
 	}
 	return h.Div(append(kids, h.Class(cls), h.TabIndex(-1),
-		h.P(via.Each(p.Runs, run)),
+		h.P(c.noteRuns(p)),
 		h.Div(h.Class("rail"),
 			c.button(p.ID, store.Heart, heartIcon(), "Heart this paragraph", c.Heart),
 			c.button(p.ID, store.Lost, h.Span(h.Str("lost me")), "", c.Lost),
+			c.noteButton(p.ID),
 		),
+		// Rendered closed where notes exist: via authorises an action against a
+		// render made without the browser's signals, so their buttons must exist
+		// whether or not Open names this paragraph.
+		via.When(c.Open.Get() == p.ID || len(c.threads[p.ID]) > 0, func() h.H { return c.notesPanel(p.ID) }),
 	)...)
 }
 
@@ -494,6 +530,13 @@ func (c *ChapterPage) button(paraID, kind string, label h.H, aria string, fn fun
 		kids = append(kids, h.Aria("label", aria))
 	}
 	return h.Button(kids...)
+}
+
+// sealImg is the cover's emblem: an oak seal (static/oak-seal.svg; the oak is
+// Fox-Davies' 1909 heraldic woodcut, public domain), drawn in the cover's
+// green; the cover is dark in every theme.
+func sealImg() h.H {
+	return h.Img(h.Class("seal"), h.Src("/static/oak-seal.svg"), h.Alt(""))
 }
 
 // heartIcon is the board's heart; CSS fills it when pressed.
@@ -547,9 +590,10 @@ func (p *Privacy) View() h.H {
 		top(nil, via.Child(p.Presence)),
 		h.Main(h.Class("prose"),
 			h.H1(h.Str("Privacy")),
-			h.P(h.Str("This site sets one cookie, a random session ID. It counts each reader once, gives you an anonymous name and remembers your reactions and your answer below. It holds nothing about you and expires within 180 days of your last visit.")),
+			h.P(h.Str("This site sets one cookie, a random session ID. It counts each reader once and gives you an anonymous name. Against it the site keeps your answer below, your text size and theme, and which chapters you opened. It expires within 180 days of your last visit.")),
 			h.P(h.Str("Reactions (♥ and \"lost me\") are stored against the paragraph and a one-way hash of the session ID.")),
 			h.P(h.Str("If you say yes to reading metrics, the site also records which paragraphs you reached and how long each was on screen, against the same hash. It is used only to revise the book. Say no and nothing of the kind is recorded.")),
+			h.P(h.Str("Notes you leave on highlighted words are public: they show under your reader name with the words they quote, the date and the furthest chapter you had opened (so they stay hidden from readers behind you). They are stored against the same hash. Delete one and nobody sees it again.")),
 			h.P(h.Str("If you make a reader code, the site stores only a one-way hash of it, next to the hash above. Requests are rate-limited by IP address; addresses are not stored.")),
 			h.P(h.Str("No analytics services, no third-party scripts, no fonts or files from other servers.")),
 		),

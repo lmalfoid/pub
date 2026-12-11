@@ -17,6 +17,8 @@ type Prefs struct {
 	Last    int    `json:"last,omitempty"`    // chapter last opened: the library's "Continue"
 	Size    string `json:"size,omitempty"`    // text size: "", "s" or "l" (look.go)
 	Theme   string `json:"theme,omitempty"`   // "", "sepia" or "light"
+	Far     int    `json:"far,omitempty"`     // furthest chapter opened: the notes' spoiler guard
+	Author  bool   `json:"author,omitempty"`  // redeemed AUTHOR_CODE on /me
 }
 
 func prefs(ctx *via.Ctx) Prefs {

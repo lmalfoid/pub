@@ -11,16 +11,25 @@ import (
 )
 
 // MePage is /me: the reader's name, a code to save, and a form to bring an
-// earlier reader back with their code. Its only actions are MakeCode and
-// Redeem (no presence pill, no consent bar), so Caddy's rate limit on
-// /me/_via/a/* limits exactly those (deploy/Caddyfile).
+// earlier reader back with their code. Its only actions are MakeCode, Redeem
+// and SignOut (no presence pill, no consent bar), so Caddy's rate limit on
+// /me/_via/a/* covers exactly those (deploy/Caddyfile).
 type MePage struct {
 	look string // lookClass
 	// Typed is a signal because only the browser knows what was typed.
-	Typed via.Signal[string]
-	name  string
-	code  string // shown once, right after it is made; never stored readable
-	note  string // result of the last action
+	Typed  via.Signal[string]
+	name   string
+	code   string // shown once, right after it is made; never stored readable
+	note   string // result of the last action
+	author bool
+}
+
+// SignOut drops the author flag; the reader name stays.
+func (m *MePage) SignOut(ctx *via.Ctx) {
+	p := prefs(ctx)
+	p.Author = false
+	ctx.Session().Put(p)
+	ctx.Redirect("/me")
 }
 
 func (m *MePage) PageMeta() via.Meta {
@@ -29,6 +38,7 @@ func (m *MePage) PageMeta() via.Meta {
 
 func (m *MePage) OnInit(ctx *via.Ctx) error {
 	m.look = lookClass(ctx)
+	m.author = prefs(ctx).Author
 	if k := ensureReader(ctx); k != "" {
 		m.name = names.For(k)
 	}
@@ -56,6 +66,17 @@ func (m *MePage) Redeem(ctx *via.Ctx) {
 	if ctx.Session().ID() == "" || isBot(ctx.Request()) {
 		return
 	}
+	if isAuthorCode(m.Typed.Get()) {
+		p := prefs(ctx)
+		if p.Reader == "" {
+			p.Reader = readerKey(ctx) // Rotate changes the session ID the key hashes
+		}
+		p.Author = true
+		ctx.Session().Put(p)
+		ctx.Session().Rotate()
+		ctx.Redirect("/me")
+		return
+	}
 	k, ok, err := db.Redeem(m.Typed.Get())
 	if err != nil {
 		slog.Error("codes: redeem", "err", err)
@@ -81,6 +102,13 @@ func (m *MePage) View() h.H {
 			via.When(m.name != "", func() h.H {
 				return h.P(h.Str("You are "), h.Strong(h.Class("you"), h.Str(m.name)), h.Str(". This browser remembers you for up to 180 days."))
 			}),
+			via.When(m.author, func() h.H {
+				return h.Div(h.Class("author-box"),
+					h.P(h.Str("This browser is signed in as the author: your notes show as "), h.Strong(h.Str(author)), h.Str(", and you can hide any note. "),
+						h.A(h.Href("/notes"), h.Str("All notes →"))),
+					h.Button(h.Type("button"), h.Class("btn ghost"), on.Click(m.SignOut), h.Str("Sign out as author")),
+				)
+			}),
 			h.H2(h.Str("Save a code")),
 			h.P(h.Str("A code brings back your name, reactions and reading progress in another browser, or here after the cookie is gone. Anyone with it can react as you. Making a new code cancels the old one.")),
 			via.When(m.code != "", func() h.H {
@@ -95,7 +123,7 @@ func (m *MePage) View() h.H {
 				h.Label(h.For("code-in"), h.Str("Reader code")),
 				h.Input(h.ID("code-in"), h.Type("text"), m.Typed.Bind(), h.AutoComplete("off"),
 					h.RawAttr("autocapitalize", "characters"), h.RawAttr("spellcheck", "false"),
-					h.MaxLength(20), h.Placeholder("XXXX-XXXX-XXXX"), h.Required(true)),
+					h.MaxLength(48), h.Placeholder("XXXX-XXXX-XXXX"), h.Required(true)),
 				h.Button(h.Type("submit"), h.Class("btn ghost"), h.Str("Use code")),
 			),
 			via.When(m.note != "", func() h.H { return h.P(h.Class("note"), h.Aria("live", "polite"), h.Str(m.note)) }),

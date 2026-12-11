@@ -10,6 +10,7 @@
 //	VIA_SESSION_KEY  session signing key; without it sessions die on restart
 //	                 (sessions themselves are kept in DB_PATH)
 //	DB_PATH          SQLite file (default data/pub.db)
+//	AUTHOR_CODE      redeemed on /me, makes the browser the author (notes.go); ignored under 24 characters
 package main
 
 import (
@@ -109,9 +110,9 @@ func main() {
 
 	sessions := store.Sessions{DB: db.DB}
 	go sweepSessions(sessions)
+	go runFilter(context.Background()) // the process exits on SIGTERM; nothing to drain
 	opts := []via.Option{
 		via.WithSessionStore(sessions),
-		// Readers come back weeks apart; each visit pushes expiry out again.
 		via.WithSessionTTL(sessionTTL),
 		via.WithHead(via.Head{
 			Lang: "en",
@@ -122,8 +123,8 @@ func main() {
 				`<link rel="alternate" type="application/atom+xml" title="` + bookTitle + `" href="/feed.xml">` +
 				`<link rel="manifest" href="/static/manifest.webmanifest">` +
 				`<link rel="apple-touch-icon" href="/static/icon-192.png">`,
-			// Registers the offline service worker (offline.go).
-			Assets: via.Assets{Scripts: []via.Script{{Src: "/static/pwa.js", Defer: true}}},
+			// pwa.js registers the offline worker (offline.go); notes.js runs reader notes.
+			Assets: via.Assets{Scripts: []via.Script{{Src: "/static/pwa.js", Defer: true}, {Src: "/static/notes.js", Defer: true}}},
 		}),
 	}
 	for o := range strings.SplitSeq(os.Getenv("SITE_ORIGIN"), ",") {
@@ -137,19 +138,27 @@ func main() {
 	}
 	vr := via.NewRouter(opts...)
 	via.Mount(vr, "/", Library{})
-	via.Mount(vr, "/ch/{n}", ChapterPage{})
+	via.Mount(vr, "/"+bookSlug+"/ch/{n}", ChapterPage{})
 	via.Mount(vr, "/privacy", Privacy{})
 	via.Mount(vr, "/me", MePage{})
-	via.Mount(vr, "/heat/{n}/{metric}", HeatPage{})
+	via.Mount(vr, "/notes", NotesPage{})
+	via.Mount(vr, "/"+bookSlug+"/heat/{n}/{metric}", HeatPage{})
 	go heatLoop()
 
 	static, _ := fs.Sub(files, "static")
 	mux := http.NewServeMux()
-	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(static)))
+	mux.Handle("GET /static/", staticHandler(static))
 	mux.HandleFunc("GET /robots.txt", robots)
 	mux.HandleFunc("GET /sitemap.xml", sitemap)
 	mux.HandleFunc("GET /feed.xml", feed)
 	mux.HandleFunc("GET /sw.js", serviceWorker)
+	// Paths from before the book slug: shared links keep working.
+	mux.HandleFunc("GET /ch/{n}", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/"+bookSlug+"/ch/"+r.PathValue("n"), http.StatusMovedPermanently)
+	})
+	mux.HandleFunc("GET /heat/{n}/{metric}", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/"+bookSlug+"/heat/"+r.PathValue("n")+"/"+r.PathValue("metric"), http.StatusMovedPermanently)
+	})
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.Write([]byte("ok " + version() + "\n"))
 	})

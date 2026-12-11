@@ -2,6 +2,7 @@ package store
 
 import (
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 )
@@ -75,13 +76,14 @@ func TestStats(t *testing.T) {
 	order := map[string]int{"01-a": 0, "01-b": 1, "01-c": 2}
 	a, b := Reader("a"), Reader("b")
 	for _, p := range []string{"01-a", "01-b"} { // a stops at b
-		s.Seen(a, p)
+		must(t, s.Seen(a, p))
 	}
 	for _, p := range []string{"01-a", "01-b", "01-c"} { // b finishes
-		s.Seen(b, p)
+		must(t, s.Seen(b, p))
 	}
-	s.Seen(a, "01-old") // a revised paragraph: ignored
-	s.Toggle("01-b", Heart, a)
+	must(t, s.Seen(a, "01-old")) // a revised paragraph: ignored
+	_, err = s.Toggle("01-b", Heart, a)
+	must(t, err)
 	st, readers, err := s.Stats("01-", order)
 	if err != nil {
 		t.Fatal(err)
@@ -110,7 +112,17 @@ func TestReached(t *testing.T) {
 		t.Fatal(err)
 	}
 	got, err := s.Reached("01-", r)
-	if err != nil || len(got) != 2 {
+	slices.Sort(got)
+	if err != nil || !slices.Equal(got, []string{"01-aa", "01-bb"}) {
 		t.Fatalf("Reached = %v, %v; want 01-aa and 01-bb", got, err)
+	}
+}
+
+// must fails the test on a setup error, so it can't surface later as a
+// misleading assertion.
+func must(t *testing.T, err error) {
+	t.Helper()
+	if err != nil {
+		t.Fatal(err)
 	}
 }

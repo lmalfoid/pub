@@ -53,11 +53,11 @@ func shared(m via.Meta, origin, path string) via.Meta {
 	return m
 }
 
-// robots keeps crawlers off /me, whose only content is a reader's own code,
-// and points them at the sitemap.
+// robots keeps crawlers off /me (a reader's own code) and /notes (author
+// only), and points them at the sitemap.
 func robots(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	fmt.Fprintf(w, "User-agent: *\nDisallow: /me\n\nSitemap: %s/sitemap.xml\n", originFor(r.Host))
+	fmt.Fprintf(w, "User-agent: *\nDisallow: /me\nDisallow: /notes\n\nSitemap: %s/sitemap.xml\n", originFor(r.Host))
 }
 
 // sitemap lists the library and every exported chapter, the pages worth

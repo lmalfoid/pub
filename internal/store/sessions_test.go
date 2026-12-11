@@ -53,3 +53,31 @@ func TestSessions(t *testing.T) {
 		t.Fatal("Load returned an expired session")
 	}
 }
+
+func TestSessionDeleteSurvivesSweep(t *testing.T) {
+	s, err := Open(filepath.Join(t.TempDir(), "t.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	ss, ctx := Sessions{s.DB}, context.Background()
+	if ok, err := ss.SaveIf(ctx, "a", []byte("1"), time.Hour, 0); !ok || err != nil {
+		t.Fatalf("SaveIf = %v, %v", ok, err)
+	}
+	_, before, _, _ := ss.LoadVersion(ctx, "a")
+	if err := ss.Delete(ctx, "a"); err != nil {
+		t.Fatal(err)
+	}
+	if err := ss.Sweep(); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, ok, err := ss.LoadVersion(ctx, "a"); ok || err != nil {
+		t.Fatalf("deleted session loads: %v, %v", ok, err)
+	}
+	if ok, err := ss.SaveIf(ctx, "a", []byte("2"), time.Hour, 0); !ok || err != nil {
+		t.Fatalf("SaveIf after delete = %v, %v", ok, err)
+	}
+	if _, after, _, _ := ss.LoadVersion(ctx, "a"); after <= before {
+		t.Fatalf("version reused: %d after %d", after, before)
+	}
+}
