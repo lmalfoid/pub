@@ -588,8 +588,12 @@ func heartIcon() h.H {
 // events that on.Event binds to actions: no signal, no script file.
 func watch(paraID string, seenFn, leftFn func(*via.Ctx, string)) []h.H {
 	return []h.H{
-		h.Data("on-intersect__half", "el.dispatchEvent(new Event('seen'))"),
-		h.Data("on-intersect__half__exit", "el.dispatchEvent(new Event('left'))"),
+		// Seen waits until the paragraph has been half in view for 1 s; Left
+		// fires only after a Seen. A fast scroll sends nothing: one reader's
+		// scroll once sent 278 actions/s and froze the host (12 Dec 2026).
+		// Recorded dwell starts 1 s late.
+		h.Data("on-intersect__half", "el._t = setTimeout(() => { el._t = 0; el._v = 1; el.dispatchEvent(new Event('seen')) }, 1000)"),
+		h.Data("on-intersect__half__exit", "el._t ? (clearTimeout(el._t), el._t = 0) : el._v && (el._v = 0, el.dispatchEvent(new Event('left')))"),
 		on.Event("seen", on.Bind(seenFn, paraID)),
 		on.Event("left", on.Bind(leftFn, paraID)),
 	}

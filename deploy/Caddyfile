@@ -31,7 +31,25 @@ lmalfoid.com {
 	# touch go-via.dev's config too. Over a limit → 429 with Retry-After.
 	route {
 		rate_limit {
-			# Every request per IP; a chapter scroll fires many actions.
+			# The whole site. Each via action builds a page and waits on the one
+			# SQLite connection; 278 actions/s from one reader froze the host
+			# (12 Dec 2026).
+			zone site {
+				key all
+				events 300
+				window 10s
+			}
+			# Actions per IP. Reading metrics send about one a second (pages.go
+			# watch), which leaves room for clicks.
+			zone actions_ip {
+				match {
+					path /_via/a/* */_via/a/*
+				}
+				key {remote_host}
+				events 40
+				window 10s
+			}
+			# Every request per IP.
 			zone ip {
 				key {remote_host}
 				events 300

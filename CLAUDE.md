@@ -23,8 +23,10 @@
   Referer path so the page re-renders with tracking on.
 - Reading metrics (reading.go), consented readers only: Datastar's bundled
   `data-on-intersect__half` (and `__half__exit`) re-dispatch DOM events that
-  `on.Event(…, on.Bind(c.Seen, id))` binds; the server times the gap. A
-  reader's last tab closing (Presence leave) closes their open paragraphs.
+  `on.Event(…, on.Bind(c.Seen, id))` binds; the server times the gap. Seen
+  waits 1 s in view and Left follows only a Seen (`watch` in pages.go), so a
+  fast scroll posts nothing. A reader's last tab closing (Presence leave)
+  closes their open paragraphs.
 - Progress bar (consented readers): a `<progress>` whose value is the furthest
   paragraph in `reads`; each Seen re-renders the page, so it moves with no
   client code. `<progress>` because a div's width would need an inline style.

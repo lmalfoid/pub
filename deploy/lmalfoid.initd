@@ -23,6 +23,9 @@ depend() {
 start_pre() {
 	# /etc/lmalfoid.env holds VIA_SESSION_KEY, AUTHOR_CODE and VAPID_KEY.
 	set -a; . /etc/lmalfoid.env; set +a
+	# The host's 456 MB is shared with Caddy and three go-via sites: past
+	# this limit the GC runs harder instead of growing the heap.
+	export GOMEMLIMIT=120MiB
 	export ADDR=127.0.0.1:8083 SITE_ORIGIN=https://lmalfoid.com DB_PATH=/var/lib/lmalfoid/pub.db
 	checkpath -f -o lmalfoid:lmalfoid -m 0600 /var/log/lmalfoid.log
 }

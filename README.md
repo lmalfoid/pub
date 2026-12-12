@@ -57,4 +57,4 @@ The host's Caddy (`/usr/local/bin/caddy`, shared with go-via.dev) is a custom bu
       --with github.com/ueffel/caddy-brotli@v1.6.0 \
       --with github.com/mholt/caddy-ratelimit@v0.1.0 --output caddy
 
-Rate limits live in `deploy/Caddyfile` (`rate_limit` zones: per IP, page loads, `/me` actions per IP, per cookie and site-wide). The app limits only note posts (`allowPost` in `notes.go`: action URLs are opaque, so Caddy can't tell them apart) and refuses sessions to bot user agents (`reader.go`).
+Rate limits live in `deploy/Caddyfile` (`rate_limit` zones: the whole site, actions per IP, requests per IP, page loads, and `/me` actions per IP, per cookie and in total). The app limits only note posts (`allowPost` in `notes.go`: action URLs are opaque, so Caddy can't tell them apart) and refuses sessions to bot user agents (`reader.go`).
