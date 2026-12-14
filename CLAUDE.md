@@ -4,7 +4,7 @@
   actions (`on.*` + `on.Bind`) change it, and live updates come from
   topic/Listen. Maximize server rendering; add a client signal only when the
   server can't know the value (e.g. a scroll position), and say why in a comment.
-- Never ship `.claude/`, `plan-sealed.md` or any `*-sealed*` file here: only
+- Never ship `.claude/`, `story-bible.md` or `plan.md` here: only
   exported chapter content goes public (`cmd/export -upto N`).
 - Deploy target and steps: README "Deploy". Host notes: `~/Personal/projects/go-via/CLAUDE.md`.
 
