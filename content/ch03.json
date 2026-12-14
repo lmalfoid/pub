@@ -1686,10 +1686,10 @@
     {
      "paras": [
       {
-       "id": "03-2380a258852535b9",
+       "id": "03-f9be3630e8f1eece",
        "runs": [
         {
-         "t": "In her fourth spring on the ward an Auror is carried in at the end of the day shift. Lucretia is at the far end, re-dressing a burn. She sees the wounds before she sees anything else about him: deep, clean cuts that open again as fast as anyone can bind them. He keeps saying that all he saw was a hood. Six feet away, on a raid."
+         "t": "In her fourth August on the ward an Auror is carried in at the end of the day shift, a girl just over a year out of training. Lucretia is at the far end, re-dressing a burn. She sees the wounds before she sees anything else about her: deep, clean cuts that open again as fast as anyone can bind them. She keeps saying that all she saw was a hood. Six feet away, on a raid."
         }
        ]
       }
@@ -1770,39 +1770,10 @@
     {
      "paras": [
       {
-       "id": "03-d55c3f25545372f3",
+       "id": "03-8a4dc630ff769913",
        "runs": [
         {
-         "t": "It takes Thistlewood an hour. When the cuts are closed she goes into her office and shuts the door, and doesn't come out until morning."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "03-2dc3ee70790e304c",
-       "runs": [
-        {
-         "t": "Lucretia doesn't knock. That night she doesn't open the notebook either."
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "title": "The second",
-   "blocks": [
-    {
-     "paras": [
-      {
-       "id": "03-1f41386493e90935",
-       "runs": [
-        {
-         "t": "In August it is a girl just over a year out of training. The wound is deeper than the first. At one Thistlewood starts the counter over from the top. Lucretia holds the charm."
+         "t": "At one Thistlewood starts it over from the top, and sends for her. Lucretia holds the blood charm."
         }
        ]
       }
@@ -1863,6 +1834,18 @@
        "runs": [
         {
          "t": "The counter holds at a quarter past seven. Thistlewood writes the night up at the end of the bed, every counter in order, and adds a copy line at the foot, for the foundation. She pins the three pages inside Desai's chart. Lucretia stays until the day shift comes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "03-56d7282daf57d476",
+       "runs": [
+        {
+         "t": "Thistlewood goes into her office and shuts the door. Lucretia doesn't knock. That night she doesn't open the notebook either."
         }
        ]
       }
@@ -1984,7 +1967,7 @@
    ]
   },
   {
-   "title": "The third",
+   "title": "The second",
    "blocks": [
     {
      "paras": [
@@ -2379,10 +2362,10 @@
     {
      "paras": [
       {
-       "id": "03-7e829dc55abfc03a",
+       "id": "03-0ffb993dcd4a4bcb",
        "runs": [
         {
-         "t": "\"Healer Thistlewood has closed two of these this year,\" she says. \"This time none of them held.\""
+         "t": "\"Healer Thistlewood closed one of these in August,\" she says. \"This time none of them held.\""
         }
        ]
       }
@@ -2451,10 +2434,10 @@
     {
      "paras": [
       {
-       "id": "03-8ff4468fca7fbae4",
+       "id": "03-06ae9f96e2bae1d4",
        "runs": [
         {
-         "t": "He looks at her. \"You've seen them yourself?\""
+         "t": "He looks at her. \"You've seen it yourself?\""
         }
        ]
       }
@@ -2463,10 +2446,10 @@
     {
      "paras": [
       {
-       "id": "03-09f5376eae3a25b8",
+       "id": "03-c52ee3677aa147c0",
        "runs": [
         {
-         "t": "\"Both. And now this one.\""
+         "t": "\"In August. And now this one.\""
         }
        ]
       }
