@@ -88,7 +88,8 @@ main{width:100%;max-width:1120px;margin:0 auto;padding:72px 24px 96px}
 .chapter .head{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:56px;text-align:center}
 .kicker{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 h1{margin:0;font-size:48px;font-weight:600;letter-spacing:.01em;line-height:normal}
-.chapter h3{text-align:center;color:var(--mute);font-size:15px;font-weight:600;font-variant:small-caps;letter-spacing:.04em;margin:2.4em 0 1em}
+.break{height:1.8em;margin:0}
+section:first-of-type>.break{display:none}
 .paras{display:flex;flex-direction:column;gap:4px}
 .para{position:relative;padding:10px 12px;border-radius:6px}
 .para>p{margin:0}

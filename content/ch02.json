@@ -20,22 +20,10 @@
     {
      "paras": [
       {
-       "id": "02-d88409b37df28089",
+       "id": "02-510c445ffee4f989",
        "runs": [
         {
-         "t": "That first spring, she takes her schoolbooks to be sold. On the way down Diagon Alley a shopkeeper sees her coming and turns the sign to Closed."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-7b50d70d7e236a69",
-       "runs": [
-        {
-         "t": "The assistant at the second-hand counter goes through the pile without a word and counts some coins onto the counter."
+         "t": "That first spring, she takes her schoolbooks to be sold. The assistant at the second-hand counter goes through the pile without a word and counts some coins onto the counter."
         }
        ]
       }
@@ -104,10 +92,22 @@
     {
      "paras": [
       {
-       "id": "02-8a9f0e110ca047ec",
+       "id": "02-74973fa3cf6131c8",
        "runs": [
         {
-         "t": "Nobody in the shop says anything. The assistant goes on stacking her books."
+         "t": "Nobody in the shop says anything. The assistant goes on stacking her books. Then he puts two more Sickles on the counter."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-cb078961db1ef189",
+       "runs": [
+        {
+         "t": "She takes them."
         }
        ]
       }
@@ -133,10 +133,10 @@
     {
      "paras": [
       {
-       "id": "02-2792fd6dee522f65",
+       "id": "02-690a2700340704d7",
        "runs": [
         {
-         "t": "The box comes up the stairs that autumn, carried by a Ministry clerk who won't meet her eyes. There's a stamp on the lid and a form to sign: "
+         "t": "The box comes up the stairs that autumn, carried by a Ministry clerk. There's a stamp on the lid and a form to sign: "
         },
         {
          "t": "Belongings of Severus Snape, deceased. Inspected. Named recipient: L. Malfoy.",
@@ -250,64 +250,6 @@
     {
      "paras": [
       {
-       "id": "02-4ca333b08fa24924",
-       "runs": [
-        {
-         "t": "The first cold night, in her winter robes at the table, she lights the candle and turns further in. The pages fill under her thumb, one curse after another, and in the margins the same five words, more often than anything else he wrote:"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-492353304796a988",
-       "runs": [
-        {
-         "t": "find where it went in.",
-         "em": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-e3ccfa52974c9085",
-       "runs": [
-        {
-         "t": "Beside the Entrail-Expelling Curse he has written more. "
-        },
-        {
-         "t": "Began at the worst of it, as the books say. It opened again. Began at the navel, where it went in, and it held.",
-         "em": true
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-cc01ae5024751699",
-       "runs": [
-        {
-         "t": "One page near the back stays blank under her hand. She tries it again in the spring. It stays blank."
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "title": "The first of the month",
-   "blocks": [
-    {
-     "paras": [
-      {
        "id": "02-7bef3eadf4681560",
        "runs": [
         {
@@ -320,10 +262,10 @@
     {
      "paras": [
       {
-       "id": "02-51e167cc88413da3",
+       "id": "02-54ce60e8c553d22d",
        "runs": [
         {
-         "t": "She hears him on the stairs. She puts the wand in his hand and goes to stand on the loose board."
+         "t": "That month it falls the week the box comes. She hears him on the stairs. She puts the wand in his hand and goes to stand on the loose board."
         }
        ]
       }
@@ -368,10 +310,46 @@
     {
      "paras": [
       {
-       "id": "02-395a3685f599a857",
+       "id": "02-b48eaf9708ea3ef0",
        "runs": [
         {
-         "t": "He looks up. \"You live very quietly, Miss Malfoy.\""
+         "t": "He turns back a page in his book. \"You had a box from us.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-fa8be48e976aef35",
+       "runs": [
+        {
+         "t": "\"His robes. A cauldron. Some books on Potions.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-269a0c1a6079e17b",
+       "runs": [
+        {
+         "t": "He looks past her at the cauldron under the bed, and the robes folded on the trunk, and the one chair."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b5e61a0106494297",
+       "runs": [
+        {
+         "t": "\"You live very quietly, Miss Malfoy.\""
         }
        ]
       }
@@ -420,6 +398,59 @@
        "runs": [
         {
          "t": "When he has gone she wipes the handle of the wand on her sleeve. She stays on the board until his feet are at the bottom of the stairs."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-518b92c05a4f8757",
+       "runs": [
+        {
+         "t": "The first cold night, in her winter robes at the table, she lights the candle and turns further in. The pages fill under her thumb, one curse after another, and in the margins the same five words:"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-492353304796a988",
+       "runs": [
+        {
+         "t": "find where it went in.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-e3ccfa52974c9085",
+       "runs": [
+        {
+         "t": "Beside the Entrail-Expelling Curse he has written more. "
+        },
+        {
+         "t": "Began at the worst of it, as the books say. It opened again. Began at the navel, where it went in, and it held.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-cc01ae5024751699",
+       "runs": [
+        {
+         "t": "One page near the back stays blank under her hand. She tries it again in the spring. It stays blank."
         }
        ]
       }
@@ -553,22 +584,10 @@
     {
      "paras": [
       {
-       "id": "02-3e103c4a28f7c669",
+       "id": "02-7b1e7d86541ecf34",
        "runs": [
         {
-         "t": "She applies everywhere else. Gringotts doesn't reply. The Ministry thanks her for her interest. The Prophet, which spent a year printing her photograph, has no openings. A pub in Hogsmeade would love to, really, but she understands how it is."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-00d9f983a53a5351",
-       "runs": [
-        {
-         "t": "An apothecary in Diagon Alley takes her on, in the back, where the customers can't see her. On the first day he stands at her elbow and weighs everything again after her."
+         "t": "She applies everywhere else. An apothecary in Diagon Alley takes her on, in the back, where the customers can't see her. On the first day he stands at her elbow and weighs everything again after her."
         }
        ]
       }
@@ -661,10 +680,17 @@
     {
      "paras": [
       {
-       "id": "02-05e7af568ca9eb09",
+       "id": "02-4e1f00bd3dd866f2",
        "runs": [
         {
-         "t": "She keeps a list of every place that has said no, under the board with Selwyn's letter. By the autumn it runs to two pages."
+         "t": "She keeps a list of every place that has said no, under the board with Selwyn's letter. "
+        },
+        {
+         "t": "Gringotts. No reply. The Ministry. The Prophet. A pub in Hogsmeade.",
+         "em": true
+        },
+        {
+         "t": " By the autumn it runs to two pages."
         }
        ]
       }
@@ -714,7 +740,7 @@
     {
      "paras": [
       {
-       "id": "02-9b33552e3e9840c6",
+       "id": "02-9ac948b297de1190",
        "runs": [
         {
          "t": "Lucretia has never seen that curse. "
@@ -724,7 +750,7 @@
          "em": true
         },
         {
-         "t": " The fingers are the darkest. It went in there. They are all looking at the wrist."
+         "t": " The fingers are the darkest. The Healers are all looking at the wrist."
         }
        ]
       }
@@ -733,10 +759,10 @@
     {
      "paras": [
       {
-       "id": "02-fb4820dfff67d889",
+       "id": "02-cd5d91af59947dde",
        "runs": [
         {
-         "t": "The witch tries again, a hand's width higher, and the bark comes on past it. A trainee brings a basin. The man has stopped watching his arm and is watching the witch's face."
+         "t": "The witch tries again, a hand's width higher, and the bark comes on past it. A trainee brings a basin."
         }
        ]
       }
@@ -826,10 +852,10 @@
     {
      "paras": [
       {
-       "id": "02-81ea0c6dd2e2198e",
+       "id": "02-524a8a986dfd535e",
        "runs": [
         {
-         "t": "St Mungo's sets its own paper in the spring, in a hall with fifty-nine others, under a number instead of a name. Her marks are good."
+         "t": "St Mungo's sets its own paper in the spring, in a hall with fifty-nine others, under the number twenty-three instead of her name. Her marks are good."
         }
        ]
       }
@@ -838,10 +864,10 @@
     {
      "paras": [
       {
-       "id": "02-ea17461a767bdfff",
+       "id": "02-1bc8005c978e82bc",
        "runs": [
         {
-         "t": "The panel comes afterwards: three Healers behind a table, with a list in front of them that has the names on it."
+         "t": "The panel comes in April. She waits for it on a bench on the ground floor with the others whose marks were good. The boy before her goes in with his hair wetted flat and comes out twenty minutes later, grinning at the floor."
         }
        ]
       }
@@ -850,10 +876,10 @@
     {
      "paras": [
       {
-       "id": "02-8f33a35de790b053",
+       "id": "02-14a76c11bb9fec97",
        "runs": [
         {
-         "t": "\"Malfoy,\" says the one in the middle. He looks up. \"Lucius Malfoy's daughter?\""
+         "t": "Inside, three Healers sit behind a table with a list in front of them that has the names on it. The one in the middle is old and broad. He runs a finger down the list."
         }
        ]
       }
@@ -862,10 +888,10 @@
     {
      "paras": [
       {
-       "id": "02-cf87b23d0f70cff8",
+       "id": "02-34d14600950fff2d",
        "runs": [
         {
-         "t": "\"Yes.\""
+         "t": "\"Malfoy,\" he says. He looks up. \"Lucius Malfoy's daughter?\""
         }
        ]
       }
@@ -874,10 +900,10 @@
     {
      "paras": [
       {
-       "id": "02-29bc4c78267ec457",
+       "id": "02-a85b51d03482a8b4",
        "runs": [
         {
-         "t": "He writes something beside her name. The witch on his left reads it, and looks at Lucretia's left sleeve."
+         "t": "He writes something in pencil beside her name. The witch on his left reads it, and looks at Lucretia's left sleeve. The young man on his right keeps his eyes on the list."
         }
        ]
       }
@@ -886,10 +912,34 @@
     {
      "paras": [
       {
-       "id": "02-f77976f33c92da75",
+       "id": "02-5b801fd53a321e76",
        "runs": [
         {
-         "t": "\"And where is your father now, Miss Malfoy?\""
+         "t": "Lucretia sits with her hands on her knees. She has had question nine ready since she walked out of the hall."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-3254c2e8f464761e",
+       "runs": [
+        {
+         "t": "\"You have my paper,\" she says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-5b1e96de229d0323",
+       "runs": [
+        {
+         "t": "\"So we do.\" He doesn't turn to it. \"And where is your father now, Miss Malfoy?\""
         }
        ]
       }
@@ -910,10 +960,10 @@
     {
      "paras": [
       {
-       "id": "02-37caa3bd029eabc0",
+       "id": "02-9ccf33bd69c6567e",
        "runs": [
         {
-         "t": "They ask her nothing about healing. The letter comes by the end of the week."
+         "t": "\"And your mother?\""
         }
        ]
       }
@@ -922,10 +972,82 @@
     {
      "paras": [
       {
-       "id": "02-d0ca96ae00acd6b1",
+       "id": "02-6b078f0c0307e9e0",
        "runs": [
         {
-         "t": "She goes before the panel again in the summer. That time it takes less than five minutes."
+         "t": "\"In France.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-627a28916b8ca1ea",
+       "runs": [
+        {
+         "t": "He writes that too. \"Thank you, Miss Malfoy.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-5ce34b535c22f393",
+       "runs": [
+        {
+         "t": "The young man gets up to hold the door for her. It has taken eight minutes. On the bench outside, the next girl looks at Lucretia's face and then down at her own hands."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-c52e8d05f7d6b458",
+       "runs": [
+        {
+         "t": "The letter comes by the end of the week."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-f6861623ab24b654",
+       "runs": [
+        {
+         "t": "She goes before the same three again in the summer. The man in the middle doesn't run his finger down the list this time."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-0d332bac6e06dcd5",
+       "runs": [
+        {
+         "t": "\"We have seen you, Miss Malfoy.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-99548faa5588fcb4",
+       "runs": [
+        {
+         "t": "That time it takes less than five minutes."
         }
        ]
       }
@@ -951,10 +1073,10 @@
     {
      "paras": [
       {
-       "id": "02-9c1d301dbfa43a7a",
+       "id": "02-022cb18ac9439c94",
        "runs": [
         {
-         "t": "In the autumn the panel isn't the usual three. There is one witch behind the table, sixty or so, in spectacles, with Lucretia's whole file in front of her: two rejections, and one paper she has plainly read more than once."
+         "t": "In the autumn the panel isn't the usual three. There is one witch behind the table, sixty or so, in spectacles, with an empty chair on either side of her. Lucretia's file is open in front of her: two refusals, and an entry paper unfolded so often the creases have gone soft."
         }
        ]
       }
@@ -963,10 +1085,10 @@
     {
      "paras": [
       {
-       "id": "02-5d846673ccc8c5c6",
+       "id": "02-96f79d2fa87023e0",
        "runs": [
         {
-         "t": "\"Margery Thistlewood. I run the Spell Damage ward. I set question nine this year. A transfiguring curse, spreading up the arm. Sixty candidates answered it. Fifty-nine told me to begin the counter at the leading edge and stop it climbing, which is what every textbook in Britain says.\""
+         "t": "\"Margery Thistlewood. I run the Spell Damage ward. I set question nine this year. A transfiguring curse, spreading up the arm. Sixty candidates answered it. Fifty-nine told me to begin the counter at the leading edge and stop it climbing, which is what every textbook in Britain says. One didn't. Number twenty-three. I marked it in March.\""
         }
        ]
       }
@@ -975,10 +1097,69 @@
     {
      "paras": [
       {
-       "id": "02-bb2c7ca6cf2a8820",
+       "id": "02-aee28a942762e2cb",
        "runs": [
         {
-         "t": "She turns the paper round."
+         "t": "She draws a sheet from under the paper and turns it to face Lucretia. It is the panel's list, the numbers down one side and the names beside them. Against "
+        },
+        {
+         "t": "23. Malfoy, L.",
+         "em": true
+        },
+        {
+         "t": " someone has written in pencil: "
+        },
+        {
+         "t": "Left arm. No.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b61c4da7b5ff3748",
+       "runs": [
+        {
+         "t": "Under the table Lucretia's right hand finds her left cuff and draws it down to the knuckles."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-c17674f8ff492f09",
+       "runs": [
+        {
+         "t": "\"In April I asked the panel for twenty-three. The man in the middle trained me. He told me twenty-three had been seen and wasn't suitable, and I didn't ask him why. In July he told me again.\" Thistlewood puts one finger on the pencil. \"You applied a third time, so I asked for the sheet. The other two won't sit with me today.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-8e43db64b25e90d8",
+       "runs": [
+        {
+         "t": "\"He'll remember that you sat alone.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-925013db684ca3ae",
+       "runs": [
+        {
+         "t": "\"He will.\" Thistlewood lays the entry paper on top of the sheet."
         }
        ]
       }
@@ -1023,10 +1204,22 @@
     {
      "paras": [
       {
-       "id": "02-abb35067719d3e95",
+       "id": "02-3d97835a5b51e57f",
        "runs": [
         {
-         "t": "\"I saw one treated. A year ago, on your ward. I was waiting to be turned down for a job scrubbing your floors. The Healer began at the wrist.\""
+         "t": "Lucretia doesn't answer. She looks at the paper, at the number in the corner in her own writing."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-6fd8b41cf96e4659",
+       "runs": [
+        {
+         "t": "\"A year ago a porter sent me up to your fourth floor,\" she says. \"I was there about the floors. I waited in the corridor. One of the doors was open. A man's hand had gone to bark, up to the wrist. That was where you were working.\""
         }
        ]
       }
@@ -1047,10 +1240,10 @@
     {
      "paras": [
       {
-       "id": "02-0e1c754ba856abf0",
+       "id": "02-a99e2fbd9827072d",
        "runs": [
         {
-         "t": "\"I did,\" she says. \"We took the hand off in the end. That is why the question is on the paper.\""
+         "t": "\"The fingers were the darkest.\" Lucretia's eyes stay on the paper. \"He had stopped watching his arm. He was watching your face.\""
         }
        ]
       }
@@ -1059,10 +1252,10 @@
     {
      "paras": [
       {
-       "id": "02-794202caedcc0230",
+       "id": "02-5d263e47a4ebab0f",
        "runs": [
         {
-         "t": "Lucretia looks down at her own hands."
+         "t": "Thistlewood holds the spectacles by one arm, a little way above the file."
         }
        ]
       }
@@ -1071,10 +1264,10 @@
     {
      "paras": [
       {
-       "id": "02-36068f1f2696f277",
+       "id": "02-46d9e1f852744918",
        "runs": [
         {
-         "t": "\"And you didn't—\" Thistlewood stops, and looks at the paper. \"Where did you learn to see that?\""
+         "t": "\"We took the hand off in the end.\""
         }
        ]
       }
@@ -1083,10 +1276,10 @@
     {
      "paras": [
       {
-       "id": "02-9b076cf803ad584b",
+       "id": "02-cd34b569133be68f",
        "runs": [
         {
-         "t": "\"I read a great deal,\" Lucretia says. \"I've had time.\""
+         "t": "Down the corridor somebody calls a name, and calls it again. A door shuts on it."
         }
        ]
       }
@@ -1095,10 +1288,118 @@
     {
      "paras": [
       {
-       "id": "02-d6c3e5d61fbf60aa",
+       "id": "02-d886f54c1450d36e",
        "runs": [
         {
-         "t": "Thistlewood puts the spectacles back on and turns the page."
+         "t": "Thistlewood folds the spectacles and sets them down on the file."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-4ff230b0f05c0b9b",
+       "runs": [
+        {
+         "t": "\"That's why the question is on the paper,\" she says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-3863e67c1a67eab8",
+       "runs": [
+        {
+         "t": "She lays her palm flat on Lucretia's answer."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-0ac7de6881b164ee",
+       "runs": [
+        {
+         "t": "\"You were in the corridor.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-e9cd22466a9c2450",
+       "runs": [
+        {
+         "t": "Lucretia's mouth has gone dry."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-35d6dddf768bc99b",
+       "runs": [
+        {
+         "t": "\"I was there about the floors.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-4d314840fd7f18ad",
+       "runs": [
+        {
+         "t": "Thistlewood's palm stays where it is. Without the spectacles her eyes are pale and very steady."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-c83b8ca51dbf6990",
+       "runs": [
+        {
+         "t": "\"Where did you learn to see that?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-dce1ead3154c279b",
+       "runs": [
+        {
+         "t": "\"Nobody's taught me anything for three years.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-cad29eb1642a1d52",
+       "runs": [
+        {
+         "t": "Thistlewood looks at her. She goes on looking. Then she puts the spectacles back on and turns the page."
         }
        ]
       }
@@ -1119,10 +1420,10 @@
     {
      "paras": [
       {
-       "id": "02-f6c4a4d7b6578397",
+       "id": "02-6b1c6c472fc2d293",
        "runs": [
         {
-         "t": "\"Because nobody else will have me,\" she says."
+         "t": "\"Because nobody else will have me,\" Lucretia says."
         }
        ]
       }
@@ -1131,10 +1432,10 @@
     {
      "paras": [
       {
-       "id": "02-eebfb29d9c0df962",
+       "id": "02-b4ca0e9edf32db53",
        "runs": [
         {
-         "t": "\"That's either the most honest answer I've had in twenty years or the most calculated.\""
+         "t": "\"Not on my ward.\""
         }
        ]
       }
@@ -1143,10 +1444,10 @@
     {
      "paras": [
       {
-       "id": "02-01978145dfedc122",
+       "id": "02-c512fb2cb50b3dc0",
        "runs": [
         {
-         "t": "\"Does it matter?\""
+         "t": "She takes up her quill and writes her name under the pencil on the panel's sheet. Then she closes the file."
         }
        ]
       }
@@ -1155,10 +1456,10 @@
     {
      "paras": [
       {
-       "id": "02-b5260f88b444bbda",
+       "id": "02-3cf940cd55e529f3",
        "runs": [
         {
-         "t": "\"Not on my ward.\" She closes the file. \"Monday. Seven sharp. Don't be late.\""
+         "t": "\"Monday. Seven sharp. Don't be late.\""
         }
        ]
       }

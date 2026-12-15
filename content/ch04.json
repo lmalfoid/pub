@@ -1,0 +1,2390 @@
+{
+ "n": 4,
+ "title": "The Copy Line",
+ "scenes": [
+  {
+   "title": "Harlow",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "04-71c9c003a43a0083",
+       "runs": [
+        {
+         "t": "Late in October, at two in the morning, two Aurors bring a stretcher up the stairs at a run. One of them still has his wand out."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-bba2a90496648071",
+       "runs": [
+        {
+         "t": "The man on it is unconscious, and his robes are soaked black from the collar to the waist. They put him on the end bed by the window. \"It's Harlow,\" the one with the wand says, as if somebody had asked. \"It hit him in the back an hour ago. He said it had missed.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-8f31cd7cfa99423c",
+       "runs": [
+        {
+         "t": "Thistlewood has the robes cut away before he is off the stretcher. One long cut runs from between his shoulder blades, round under the arm and across the chest, hooked short at its end, open its whole length. Beside it a second is opening as Lucretia watches, a little further with every breath he takes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ba25e2821eed35ba",
+       "runs": [
+        {
+         "t": "\"Blood,\" Thistlewood says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-9f6ac0127d3c7051",
+       "runs": [
+        {
+         "t": "Lucretia takes her place at the foot of the bed and raises her wand."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-9860cff61940d89f",
+       "runs": [
+        {
+         "t": "Thistlewood turns him on his side and begins between his shoulder blades, where it went in, with the counter that closed Desai in August. The night nurse is at the side of the bed with the pads. The first cut knits for an inch. Then the second runs across it, and the first opens again behind the wand."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-caafab5f0621a55d",
+       "runs": [
+        {
+         "t": "Lucretia looks at the wounds properly then. It is the same curse, but Desai's cuts came all at once, side by side. These come one at a time, and they cross. A third is showing on his ribs, a red line with the skin still whole either side. Somebody has changed it since August."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-344a76feded69660",
+       "runs": [
+        {
+         "t": "Before the second counter starts, she knows which pages of the notebook would show her how to close it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-4801783e04cf97ab",
+       "runs": [
+        {
+         "t": "She stays where she is."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-a85346d3b2347114",
+       "runs": [
+        {
+         "t": "Thistlewood stops, takes one breath, and starts a second counter. It holds for longer than the first, and then it doesn't."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-eb32856a6a90fd20",
+       "runs": [
+        {
+         "t": "A third counter. The charm drags at her arm now: the blood is going out faster than she can put it back, and she can feel the difference in the wand. Over it Thistlewood looks down the bed at her, once, as she looked down the ward in August, and Lucretia keeps the wand level. A fourth. The night nurse, Hollis, changes the pads. A fifth. Lucretia counts them. The first line of the answer is in her mouth, and she keeps it behind her teeth."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-89c324f4cb245cf3",
+       "runs": [
+        {
+         "t": "The bleeding doesn't slow."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-5c7819ce59aa9c2d",
+       "runs": [
+        {
+         "t": "Harlow stops breathing. The charm has nothing left to push against."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-7146127b7593489f",
+       "runs": [
+        {
+         "t": "Thistlewood works on for another minute anyway. Then she straightens and says, \"Time,\" and reaches for the quill, and her hand shakes too much to hold it. Lucretia signs for her."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-2719dff04fd2a1ea",
+       "runs": [
+        {
+         "t": "At seven, Lucretia finds Thistlewood in her office with the bottom drawer open and the sheaf of names on the desk. She's writing slowly."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-2d81447fc4244df3",
+       "runs": [
+        {
+         "t": "Thomas Harlow.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-c740d8e75ed91ea2",
+       "runs": [
+        {
+         "t": "She looks up and sees Lucretia in the doorway."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-241d24eac78d3d9d",
+       "runs": [
+        {
+         "t": "\"Go home,\" Thistlewood says. \"You were on all night.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-a5136a323eee03ad",
+       "runs": [
+        {
+         "t": "\"So were you.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-40c54daf4a761edd",
+       "runs": [
+        {
+         "t": "\"I'm in charge. That's what it's for.\" She puts the sheaf back and closes the drawer. \"There was nothing you could have done, Lucretia.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-1402af7a81567090",
+       "runs": [
+        {
+         "t": "Lucretia says, \"I know,\" and goes home."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The statement",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "04-56bb0d76346e7f6e",
+       "runs": [
+        {
+         "t": "Two days later the Auror Office sends someone to take statements from the ward staff. Lucretia is called into the small consulting room off the corridor and finds an Auror behind the desk with a quill and a stack of forms: tall, red-haired, the freckles faded."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f91af06b39807c8c",
+       "runs": [
+        {
+         "t": "He looks up. His hand stops on the form, then goes on."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-a58131c8338a57b7",
+       "runs": [
+        {
+         "t": "\"Healer Malfoy.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-dd7b9a8a58368709",
+       "runs": [
+        {
+         "t": "\"Weasley. Came in walking. Lucky for once.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-4146865e7ae3cceb",
+       "runs": [
+        {
+         "t": "His ears go red. He points at the chair. \"Sit down.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-94e34a2ceb8ff36b",
+       "runs": [
+        {
+         "t": "She sits."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-6e85630285869ae4",
+       "runs": [
+        {
+         "t": "\"This won't take long.\" He dips his quill. \"You were present when Auror Harlow was brought in?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-0dbf609cd617a15e",
+       "runs": [
+        {
+         "t": "\"I was on the night shift.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-b4df13f6fd5a17e0",
+       "runs": [
+        {
+         "t": "\"What was your role?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-961947ddf9808587",
+       "runs": [
+        {
+         "t": "\"I held the blood-replenishing charm. Healer Thistlewood led on the wounds.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-5be96fcc45424830",
+       "runs": [
+        {
+         "t": "\"Anything unusual about them?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-0ffb993dcd4a4bcb",
+       "runs": [
+        {
+         "t": "\"Healer Thistlewood closed one of these in August,\" she says. \"This time none of them held.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-4942f7f20d5b318a",
+       "runs": [
+        {
+         "t": "\"Did anyone try anything outside the standard counters?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-bfcf8165b8cba4d2",
+       "runs": [
+        {
+         "t": "\"Healer Thistlewood's counters aren't standard. She tried every one she has.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-76708f5e5fba9cf6",
+       "runs": [
+        {
+         "t": "She watches him. He writes it down."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-73cbc40c8a999f25",
+       "runs": [
+        {
+         "t": "\"What did you do?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f4259441e19c13c3",
+       "runs": [
+        {
+         "t": "\"I held the charm.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-06ae9f96e2bae1d4",
+       "runs": [
+        {
+         "t": "He looks at her. \"You've seen it yourself?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-c52ee3677aa147c0",
+       "runs": [
+        {
+         "t": "\"In August. And now this one.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-9bb2910b1a20c3f9",
+       "runs": [
+        {
+         "t": "He writes that down too."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-1ab28dbccb57d458",
+       "runs": [
+        {
+         "t": "He asks three more questions, about times, about who else was present."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-bafa629a1ef2f186",
+       "runs": [
+        {
+         "t": "\"Did Harlow say anything?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-a587bb2ab61f8fa2",
+       "runs": [
+        {
+         "t": "\"He was unconscious when they brought him up.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-9524393ccc741a55",
+       "runs": [
+        {
+         "t": "He blots the page and taps the forms together."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-52ee428164352718",
+       "runs": [
+        {
+         "t": "\"That'll do.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-2ebe7590cec7604f",
+       "runs": [
+        {
+         "t": "She stands. She's at the door when he speaks, without looking up."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-5de6628ec472615d",
+       "runs": [
+        {
+         "t": "\"Harlow was a good Auror. He had a little girl. She's two.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-b0069cf6e2f69a60",
+       "runs": [
+        {
+         "t": "She closes the door behind her very quietly."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-1cb1fe17e163e252",
+       "runs": [
+        {
+         "t": "She isn't on that night. She has the board up before she has her cloak off."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-74efd15cec23f0a4",
+       "runs": [
+        {
+         "t": "The notebook opens at the pages for cuts that cross. There are four, in Snape's cramped hand, each for a different curse. None of them is Harlow's. She reads them with the candle close. Then she lays her wand over the paper along each line in turn, the way she would lay it along a wound, and stops where his line stops."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-e6acf640e09f477f",
+       "runs": [
+        {
+         "t": "Each of them stops at the next cut."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-9cc6be89083331e5",
+       "runs": [
+        {
+         "t": "She goes back to the first and tries it against the cuts on Harlow's back, and then against his ribs, where the third was showing. Her wand hand has gone cold. She warms it under her arm and goes on."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-69b8ed90d04a588e",
+       "runs": [
+        {
+         "t": "The candle burns down to the saucer. She lights the next one off it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-1a7e8d2dbdfaeb7b",
+       "runs": [
+        {
+         "t": "When the window goes grey she has the line that comes after his, the one that holds at the crossing. It is the line she had in her mouth at the foot of the bed."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-13a00e7d054b39c4",
+       "runs": [
+        {
+         "t": "She wraps the book in its oilcloth, puts it under the board, and lies down in her cloak."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Harlow's pages",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "04-9c33ad31a7fde304",
+       "runs": [
+        {
+         "t": "On the Tuesday night the porters bring up a new mattress for the end bed by the window, still in its ticking, and lay it on the frame. Nobody brings sheets. At midnight a man comes up with a jinxed ankle, and Thistlewood has him put at the other end of the ward."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-2429b5683d8d9b39",
+       "runs": [
+        {
+         "t": "At two she calls Lucretia into the office. Harlow's notes are open on the desk, and the pages under them are full. The top one keeps curling off the blotter."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-e643da39394f83cb",
+       "runs": [
+        {
+         "t": "\"Hold that flat.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-0bbd7be909078c9f",
+       "runs": [
+        {
+         "t": "Lucretia puts her hand on the corner. The capitals lean, and run off the line. Five counters, in order, and the place where each one stopped. Her own name is near the top: "
+        },
+        {
+         "t": "HEALER MALFOY HELD THE CHARM.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-97a528fb1e6b4e26",
+       "runs": [
+        {
+         "t": "Thistlewood pulls a clean sheet across and draws on it with the quill: five strokes, the shape of Harlow's cuts, a ring at the head of the first where it went in, and a cross where each one ran over the next."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ee6f6d5b65273b7a",
+       "runs": [
+        {
+         "t": "\"This is where it beat me.\" She touches the first cross. \"I began where it went in, and lost each one at the next. So: where it went in, and hold every crossing shut as I come to it.\" The quill goes from the ring, cross to cross. \"Shut, and on. Shut, and on.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-57702ac63250e284",
+       "runs": [
+        {
+         "t": "Lucretia watches the quill. At the second crossing, the cut held shut is the one the next cut pulls on. She can see it open."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-47189b9cb42506ae",
+       "runs": [
+        {
+         "t": "\"Well?\" Thistlewood says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-45422fb7c67a0b43",
+       "runs": [
+        {
+         "t": "Lucretia's hand presses down on the corner until the paper creases under it. \"It's quicker.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-912bbd5b2675d15d",
+       "runs": [
+        {
+         "t": "\"It's the best I have.\" Thistlewood blots the drawing and pins it to the notes. Then she goes back to the last of Harlow's pages and writes at its foot, under the fifth counter: "
+        },
+        {
+         "t": "Copy to the foundation, care of Mr C. Selwyn.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-2377ad678e414ad2",
+       "runs": [
+        {
+         "t": "Her hand is still on the corner, over her own name. Across the desk is the chair Corvin takes once a month, with his back to the glass."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-47d92e1f912ef232",
+       "runs": [
+        {
+         "t": "Every counter that closed Desai went out under that line in August."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-c72535f7f348fde3",
+       "runs": [
+        {
+         "t": "\"You're thinking very loudly,\" Thistlewood says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-0782b83ee550811a",
+       "runs": [
+        {
+         "t": "Lucretia takes her hand off the page. Thistlewood folds the pages in three for the morning owl, and puts them in her pocket."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-873096ebe4cca808",
+       "runs": [
+        {
+         "t": "At three Pye comes into the staff room with a newsletter, so angry he has forgotten to put the kettle on."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-d461294084847460",
+       "runs": [
+        {
+         "t": "\"Have you seen this? Some outfit called the Heritage Circle.\" He slaps it on the table. \"They're using Harlow.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-2f926935afa3bece",
+       "runs": [
+        {
+         "t": "WHOSE HUSBAND NEXT?",
+         "em": true
+        },
+        {
+         "t": " Under it: an Auror dead on a raid the Ministry won't explain; reckless Aurors sending young fathers to their deaths; rein them in before more families suffer. Down the side, in smaller type: "
+        },
+        {
+         "t": "The Heritage Circle speaks for the old families. Through the Heritage Foundation it funds research at St Mungo's. It asks its friends to remember it when the Wizengamot has seats to fill.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-bcdabde40a7f9532",
+       "runs": [
+        {
+         "t": "\"Three papers have picked it up,\" Pye says. \"His wife's going to read that.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-4990296e17195d1b",
+       "runs": [
+        {
+         "t": "Lucretia looks at the masthead. Under "
+        },
+        {
+         "t": "Founding Council",
+         "em": true
+        },
+        {
+         "t": ", the first name is Aldous Selwyn."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f93653ef632c1883",
+       "runs": [
+        {
+         "t": "She looks down the ward at the office door, and the chair behind the glass, where his son sits once a month. It is one house."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-5546f95e57dd8894",
+       "runs": [
+        {
+         "t": "To warn Thistlewood, she would have to say where Aldous Selwyn spent the week the cellar was full."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-8a17db04935d08d5",
+       "runs": [
+        {
+         "t": "Thistlewood comes in for her tea, picks up the newsletter, and reads it through standing up. She folds it to go in her pocket, and her hand meets Harlow's pages there. She takes them out and looks at the foot of the last page. Then she puts them back, and the newsletter in after them, and leaves without a word to either of them."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-de6207061bc3ba92",
+       "runs": [
+        {
+         "t": "\"Well,\" says Pye, and puts the kettle on."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wednesday",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "04-afbcb0625e5bbfde",
+       "runs": [
+        {
+         "t": "A little before midnight two Aurors make for the end bed with a man between them. \"Not that one,\" Thistlewood says, and they put him down on the bed before the last, beside the bare mattress in its ticking."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-9ecc34b12cbff20f",
+       "runs": [
+        {
+         "t": "The cuts begin at his right wrist. They run up the inside of the arm, over the shoulder and down across the ribs, five of them, and they cross. Hollis is at the side of the bed with the pads. Two more Healers hold their wands flat over the cuts on his chest. Lucretia is at the foot with the blood charm."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-6e3baae001bb3c29",
+       "runs": [
+        {
+         "t": "Thistlewood closes the wrist. She closes the first crossing and goes on, the way she drew it on Tuesday. Shut, and on."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-596f6b36fa81ef2d",
+       "runs": [
+        {
+         "t": "At the second crossing the cut she holds shut is the one the next cut pulls on. It opens behind her wand, the whole length of it, at once."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-93c53bfe6cd5b477",
+       "runs": [
+        {
+         "t": "Hollis presses a fresh pad down, and it goes red through."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-e137aebb0f2a4aee",
+       "runs": [
+        {
+         "t": "He turns his head on the pillow. There is a scar on his forehead, under the wet hair."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-dd896148dda89271",
+       "runs": [
+        {
+         "t": "\"Potter.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-7ba3b1bc73aa76ba",
+       "runs": [
+        {
+         "t": "His eyes come open, and find her down the length of the bed. \"Malfoy?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-d058bb2df7f85fff",
+       "runs": [
+        {
+         "t": "Thistlewood draws a breath to start again from the wrist."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-1a250559d7c9ee30",
+       "runs": [
+        {
+         "t": "The weight runs down Lucretia's arm into the wand and pulls it towards the floor. She holds it up. At Harlow's bed she counted the counters. This time she doesn't count."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-79f3dea31c97a8ad",
+       "runs": [
+        {
+         "t": "\"Take the charm,\" she says to Hollis."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ab76ba3cdb8eb04e",
+       "runs": [
+        {
+         "t": "Hollis looks at her, then at Thistlewood, and lets the pads go. She raises her wand. Lucretia holds on until she feels the weight come off her arm, all of it, and Hollis's thread take it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-02a345e1550f7940",
+       "runs": [
+        {
+         "t": "She steps round the foot of the bed. The two Healers make room for her, and keep their wands where they are. Thistlewood's wand stops over the wrist. She doesn't take it away, and she doesn't go on."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-37585751c71781bc",
+       "runs": [
+        {
+         "t": "Lucretia takes the wrist."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-cbad7dc562bd3304",
+       "runs": [
+        {
+         "t": "\"Lie still.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-98af8989c0d7b293",
+       "runs": [
+        {
+         "t": "He looks up at her and lies still."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-dcab41f23eb42064",
+       "runs": [
+        {
+         "t": "She opens her mouth over the wrist, and nothing comes. Five beds down, the man with the jinxed ankle turns over in his sleep."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-2b2ff6362e84e32f",
+       "runs": [
+        {
+         "t": "The first word is the hard one."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-1bcc2efa5950d5e7",
+       "runs": [
+        {
+         "t": "Then it comes, and it is Snape's, lower than Thistlewood says it, the falls longer. Nobody on this ward has heard her use it. At the first word Potter's hand closes on the sheet. Her wand has been a beat slow in her hand since the day he gave it back. Over him it is quick."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-c7602a72ec5631d3",
+       "runs": [
+        {
+         "t": "The wrist closes. The first crossing closes, and she goes on."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-61ad00c822aa333e",
+       "runs": [
+        {
+         "t": "At the second crossing she holds the cut shut, and the next cut pulls on it, and under the third part she puts the fourth, which is hers."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-be53d8cf195aefeb",
+       "runs": [
+        {
+         "t": "The cut stays shut."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-c5659241e59b4fcd",
+       "runs": [
+        {
+         "t": "It is the one that opened under Thistlewood a minute ago. It lies along his arm now, closed, pink at the edges."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f7c9a4214e136fe9",
+       "runs": [
+        {
+         "t": "Thistlewood has stopped. She stands at the head of the bed with her wand still raised, and listens."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-564bb7b596911480",
+       "runs": [
+        {
+         "t": "The third crossing. The counter wants a breath at every fall, and each breath she takes is shorter than the one before. Over the shoulder. Hollis shifts her feet on the boards; the charm is getting lighter. Onto the ribs. The two Healers lift their wands off the cuts one at a time as she comes to them, and the cuts stay closed."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-0416ee72487d30df",
+       "runs": [
+        {
+         "t": "Potter's hand on the sheet has opened."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f001f8f67b82ead1",
+       "runs": [
+        {
+         "t": "The last cut runs out under the ribs on the far side. She says the last part on what breath she has left, and follows the cut to its end, and it closes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ea8059360c85343c",
+       "runs": [
+        {
+         "t": "She takes her wand off it. It stays shut."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-38504b4a6c385300",
+       "runs": [
+        {
+         "t": "Thistlewood's wand comes down to her side. She looks at the clock over the ward doors."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-80df451eb352a6e5",
+       "runs": [
+        {
+         "t": "Lucretia's legs go. She sits down on the bare mattress behind her, and the ticking is cold through her robes. Her eyes stay on Potter's chest going up and down, and she counts that, ten times, before she trusts it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-d7c1578b14c2480d",
+       "runs": [
+        {
+         "t": "Then she reaches across and finds the pulse in his left wrist. It is fast under her fingers, and it keeps on."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-9f6e734865b60bed",
+       "runs": [
+        {
+         "t": "\"How did you—\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-4350be846434a0ed",
+       "runs": [
+        {
+         "t": "\"Go to sleep, Potter.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ca257ab2a1a40043",
+       "runs": [
+        {
+         "t": "He does."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-eafccadc6a7faca2",
+       "runs": [
+        {
+         "t": "An hour later Weasley takes the stairs two at a time, in robes thrown on over pyjamas. He stops at the foot of the bed when he sees who is checking the dressings."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-6727f9b043689ad3",
+       "runs": [
+        {
+         "t": "He looks at Potter first: the colour coming back, the bandages clean. Then at the bare mattress on the next bed. Then at her."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-7c6d8bb8e501e62d",
+       "runs": [
+        {
+         "t": "\"They said Thistlewood couldn't close it.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-df073f5c3bd8f993",
+       "runs": [
+        {
+         "t": "\"She couldn't.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-1ac27e8f9337dda2",
+       "runs": [
+        {
+         "t": "\"And you could.\" He looks at the mattress again. \"That was Tom's.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-a4f0100678d42028",
+       "runs": [
+        {
+         "t": "\"The end bed.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-4b59f36fa92f9af9",
+       "runs": [
+        {
+         "t": "\"Same curse?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ed0b2fe7c4fe0903",
+       "runs": [
+        {
+         "t": "\"The same.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-9e65e4ad7e30b55c",
+       "runs": [
+        {
+         "t": "\"You held the charm.\" He says it as he wrote it. \"For Tom.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f4259441e19c13c3-2",
+       "runs": [
+        {
+         "t": "\"I held the charm.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-19279a06193e9134",
+       "runs": [
+        {
+         "t": "His jaw works. He looks at the bandages."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f7d82a04d64986fb",
+       "runs": [
+        {
+         "t": "\"He'll sleep till the morning,\" she says. \"Don't wake him.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-4e9fde90770acbd3",
+       "runs": [
+        {
+         "t": "Weasley pulls the chair up to the bed and sits. His eyes stay on her until she has left the bay."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The staff room",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "04-6dc21be01c7def2e",
+       "runs": [
+        {
+         "t": "At dawn, Thistlewood sets down two cups of tea and sits across from her."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-d8f16e6088bc7cd4",
+       "runs": [
+        {
+         "t": "\"Severus Snape sent me that counter in the war,\" she says. \"It has three parts. I used all three on Harlow.\" She looks at Lucretia. \"Yours had a fourth. I've said it over to myself since you finished, and I can't keep it past the first words.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-07a91989cb03d422",
+       "runs": [
+        {
+         "t": "Lucretia takes half a breath, no more. "
+        },
+        {
+         "t": "Snape sent me that counter.",
+         "em": true
+        },
+        {
+         "t": " The counters, and never the book."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-867149368dce72e6",
+       "runs": [
+        {
+         "t": "\"I learned the principles from watching him,\" Lucretia says. \"In sixth year. I extrapolated.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-dbaf481b84482710",
+       "runs": [
+        {
+         "t": "Thistlewood's cup stays on the table. \"In August your wand fell with my counter. On Tuesday you told me it was quicker. You must have something of his.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-06ecad174ed98936",
+       "runs": [
+        {
+         "t": "Lucretia doesn't answer."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-d8cb0171e5b20a48",
+       "runs": [
+        {
+         "t": "\"You stood at the foot of Harlow's bed holding the charm, and you knew.\" Thistlewood's voice is very quiet. \"Four years I've trained you. I put my name to you when nobody else would. And you stood there and let me lose him.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-3612ae6ed962d1d5",
+       "runs": [
+        {
+         "t": "\"I didn't know it would work.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-898d7538da59c2e2",
+       "runs": [
+        {
+         "t": "\"You knew enough to try.\" Thistlewood leans forward. \"Whatever you have, I need it. Every Healer on this ward needs it. The next Auror who comes in might not have you on the ward.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-c06d9fed1d6c25b4",
+       "runs": [
+        {
+         "t": "\"I've told you how.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-b021f2f89a10f6d4",
+       "runs": [
+        {
+         "t": "Thistlewood looks at her. Then she picks up both cups, though Lucretia hasn't touched hers, and takes them to the sink."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-a02f05262d3a5ce2",
+       "runs": [
+        {
+         "t": "She leaves the door open. Lucretia hears her go down the ward, bed by bed, in the voice she keeps for patients."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The chart",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "04-72a94c25bc3ccce9",
+       "runs": [
+        {
+         "t": "The next night Thistlewood doesn't come out of the office for the round. At three, passing the office, Lucretia sees her through the glass, writing a letter. She tears it across and starts again."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-c41009afca6ba8a3",
+       "runs": [
+        {
+         "t": "In the staff room Pye has Potter's chart open by the tin, at the Healer-in-Charge's page."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-7d3e3ae828a5d438",
+       "runs": [
+        {
+         "t": "\"Habit,\" he says, and turns it round to her."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-719cf0a951a3b5e9",
+       "runs": [
+        {
+         "t": "Thistlewood's counter, a line, and where it opened. Then, under it: "
+        },
+        {
+         "t": "HEALER MALFOY CLOSED. FOUR MINUTES.",
+         "em": true
+        },
+        {
+         "t": " At the foot: "
+        },
+        {
+         "t": "Copy to the foundation, care of Mr C. Selwyn.",
+         "em": true
+        },
+        {
+         "t": " The "
+        },
+        {
+         "t": "S",
+         "em": true
+        },
+        {
+         "t": " has been gone over twice."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-dac5f83dd631ff3b",
+       "runs": [
+        {
+         "t": "Her right hand goes to her left cuff. She closes the chart and pushes it back to him."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-502eba75fe10efd2",
+       "runs": [
+        {
+         "t": "\"Is it you she isn't speaking to, or everyone?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-65e9623ff7d92c44",
+       "runs": [
+        {
+         "t": "\"Me.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-73cbc40c8a999f25-2",
+       "runs": [
+        {
+         "t": "\"What did you do?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-e18011f2d0e5ec3c",
+       "runs": [
+        {
+         "t": "\"Closed a wound.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f68f82bde90fe8db",
+       "runs": [
+        {
+         "t": "He pushes the biscuit tin across the table. \"She'll come round. She came round to me, and I put stitches in a Weasley.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-52572519bd9402f1",
+       "runs": [
+        {
+         "t": "Lucretia looks at the tin."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-8fdc289e40da5f43",
+       "runs": [
+        {
+         "t": "She takes one."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Discharge",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "04-d3c8a12441203a92",
+       "runs": [
+        {
+         "t": "Two days later, Lucretia signs Potter's release form. He is dressed, a little stiff, standing by the window, and waits while she does it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-222a4fada88b9505",
+       "runs": [
+        {
+         "t": "\"How did you do it?\" he says. \"Three of them couldn't.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-8be4c58c886d0367",
+       "runs": [
+        {
+         "t": "\"Snape closed it on me. I watched. I learned.\" She has had that sentence ready since the box came."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-a9e219a102a5cbef",
+       "runs": [
+        {
+         "t": "\"I never said sorry. For the bathroom.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-e69a946b9b0189e7",
+       "runs": [
+        {
+         "t": "\"I was about to use the Cruciatus Curse on you.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-165278ff9e74c2c8",
+       "runs": [
+        {
+         "t": "\"I know. I'm still sorry.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-258c6d4342218755",
+       "runs": [
+        {
+         "t": "She has nothing ready for that."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-23925cce19be0f1b",
+       "runs": [
+        {
+         "t": "\"Two weeks on a desk,\" she says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ea4da1c862f2b6bb",
+       "runs": [
+        {
+         "t": "\"I've got Harlow's case.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-08f3c26856323686",
+       "runs": [
+        {
+         "t": "\"Then work it slowly. Pretend you're Weasley.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-e1a982d247a3885c",
+       "runs": [
+        {
+         "t": "He laughs, and it catches him in the ribs. \"Ron said you hadn't changed.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-d779c42de2967f5b",
+       "runs": [
+        {
+         "t": "She can't remember ever making Potter laugh."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-8962aeed04a30a2e",
+       "runs": [
+        {
+         "t": "She holds out a small vial."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-05e6e208e50dc17a",
+       "runs": [
+        {
+         "t": "\"For the scarring. Twice a day. And come back Thursday for a follow-up.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-abb1227d359da5d8",
+       "runs": [
+        {
+         "t": "\"Is that medical advice?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f2ce9d3750729e92",
+       "runs": [
+        {
+         "t": "\"It's advice.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-dd2431842280ee1e",
+       "runs": [
+        {
+         "t": "He takes the vial. At the door, he stops."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-b2563b46dcf84dbf",
+       "runs": [
+        {
+         "t": "\"Thursday, then.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-787251c569f4781e",
+       "runs": [
+        {
+         "t": "\"Thursday.\""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Thursday",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "04-e4dedb8b0675f081",
+       "runs": [
+        {
+         "t": "When she comes round the corner at twenty past nine, back from breakfast after her night, a man with a camera is reading the notices at the foot of the stairs, and Weasley is sitting outside her consulting room with his arms folded."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ea85281cac38dd69",
+       "runs": [
+        {
+         "t": "\"He's in there,\" Weasley says. \"Walked from the Ministry. On desk duty. Tell him he's an idiot.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-8cddbcfc8070bf5f",
+       "runs": [
+        {
+         "t": "\"Nobody listens to you, Weasley.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-3a858bfcc2e438c3",
+       "runs": [
+        {
+         "t": "He looks at the door. Then, as she reaches for the handle: \"Is he actually all right? Or is he just saying he is?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-c809022096f9ef16",
+       "runs": [
+        {
+         "t": "\"He's healing,\" she says. \"Properly. If he stops walking across London, he'll heal faster.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-e4b6af6dd4410366",
+       "runs": [
+        {
+         "t": "Weasley nods, once. He looks at her hands. The last thing of hers he swallowed was poisoned mead."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ff2caf9114352d03",
+       "runs": [
+        {
+         "t": "She goes in."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-69256ad5ab6d690a",
+       "runs": [
+        {
+         "t": "Potter is sitting on the edge of the bed with his shirt already off, which saves time and annoys her anyway."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-76a4a82da993cd8b",
+       "runs": [
+        {
+         "t": "\"You're early.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-7cc59008ff420912",
+       "runs": [
+        {
+         "t": "\"Ron's idea.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-1374ca03272b3764",
+       "runs": [
+        {
+         "t": "She checks the scars rib by rib. They're healing clean; he has actually used the salve. A curse closed before the skin opens leaves no mark at all. Any later, and the skin keeps a line, however good the counter. When she leans across to the far one, she is careful of her own."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-81323a772880fd2c",
+       "runs": [
+        {
+         "t": "\"That counter,\" Potter says. \"It was Snape's.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-07c6a427baab9134",
+       "runs": [
+        {
+         "t": "\"Healers share counters.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-e5810e3b2eb70439",
+       "runs": [
+        {
+         "t": "\"Snape said it. Over you. I was there.\" He says it low. The partition is thin. \"Same words. On his curse.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-b2e61a23d22a5620",
+       "runs": [
+        {
+         "t": "\"Not here, Potter.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-3cab59962b44ccfc",
+       "runs": [
+        {
+         "t": "\"Where, then?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-4459108218828b46",
+       "runs": [
+        {
+         "t": "\"Nowhere. Stay still.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-6c87b3ea4244d64b",
+       "runs": [
+        {
+         "t": "\"Then I'll come back next Thursday,\" he says. \"And the one after. I'll ask for you.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ee682476292dd1d1",
+       "runs": [
+        {
+         "t": "Lucretia finishes the last scar, turns his right wrist to the lamp, writes on his chart, and caps her quill. Potter asking for the Malfoy girl by name, every Thursday, through this partition, with Weasley outside the door."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-39795c570fb7dfb5",
+       "runs": [
+        {
+         "t": "\"Dinner,\" she mutters. \"Saturday. Seven. There's a place in Islington where nobody will know either of us.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-5ed875b4a42412b7",
+       "runs": [
+        {
+         "t": "He looks at her. \"So there is something.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-5d6ffd2ae5fbba4f",
+       "runs": [
+        {
+         "t": "\"There's dinner.\""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

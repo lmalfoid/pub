@@ -195,7 +195,7 @@ func (hm *HeatMap) View() h.H {
 		h.P(h.Class("note"), h.Str(readersNote(hm.readers))),
 		via.Each(hm.ch.Scenes, func(s book.Scene) h.H {
 			return h.Section(
-				via.When(s.Title != "", func() h.H { return h.H3(h.Str(s.Title)) }),
+				via.When(s.Title != "", func() h.H { return h.P(h.Class("break"), h.Aria("hidden", "true")) }),
 				via.Each(s.Blocks, func(b book.Block) h.H {
 					if b.Quote {
 						return h.Blockquote(via.Each(b.Paras, hm.para))

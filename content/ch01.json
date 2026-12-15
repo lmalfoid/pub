@@ -178,10 +178,10 @@
     {
      "paras": [
       {
-       "id": "01-1477366174b0b000",
+       "id": "01-ed3e7279f1c3c449",
        "runs": [
         {
-         "t": "The room comes back. The Auror on the stool turns a page. The man across the table blows his nose. Then he writes, with his eyes on his quill, and she reads it upside down: "
+         "t": "The room comes back. The Auror on the stool turns a page. The man across the table blows his nose. He holds his quill over the parchment until the Auror turns another page. Then he writes, and she reads it upside down: "
         },
         {
          "t": "The accused is trained in Occlumency. Nothing could be forced beyond her own statement.",
@@ -619,10 +619,10 @@
     {
      "paras": [
       {
-       "id": "01-3c5ce9c6eb7be3a8",
+       "id": "01-8ce269529caaec5d",
        "runs": [
         {
-         "t": "Her mother is waiting in the corridor outside. Potter is there too, briefly, stopped by a clerk with a form to sign. Her mother inclines her head to him, an inch, as she would to an equal, and he nods back. Lucretia has no idea what that is for."
+         "t": "Her mother is waiting in the corridor outside. She takes Lucretia's arm above the elbow and holds it, hard, through the sleeve. Potter is there too, briefly, stopped by a clerk with a form to sign. Her mother inclines her head to him, an inch, as she would to an equal, and he nods back."
         }
        ]
       }
@@ -720,10 +720,10 @@
     {
      "paras": [
       {
-       "id": "01-8d141c4bfbe493d4",
+       "id": "01-6da2dd07311993ef",
        "runs": [
         {
-         "t": "They come within the week. She and her mother take breakfast in the kitchen now; neither of them has sat at the dining table since the Dark Lord sat there. Two envelopes of heavy cream parchment are lying side by side next to the teapot. One is for her mother. The other is for her."
+         "t": "They come within the week. She and her mother take breakfast in the kitchen now; neither of them has sat at the dining table since the Dark Lord sat there. Two envelopes of heavy cream parchment lie by the teapot. One is for her mother. The other is for her."
         }
        ]
       }
@@ -845,6 +845,18 @@
     {
      "paras": [
       {
+       "id": "01-e0c72542a5d6d831",
+       "runs": [
+        {
+         "t": "Lucretia's cup is halfway to its saucer. It knocks the rim going down."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
        "id": "01-52be4fe8a89a293d",
        "runs": [
         {
@@ -913,79 +925,14 @@
        ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "title": "The terrace",
-   "blocks": [
-    {
-     "paras": [
-      {
-       "id": "01-6a3f6f4642b0c59a",
-       "runs": [
-        {
-         "t": "Her mother packs for herself, which Lucretia has never seen her do. Lucretia sits on the end of the bed and hands her the tissue, a sheet at a time. Her mother folds each dress the way she was taught as a girl, sleeves in, the skirt over in thirds, and smooths the tissue on top with the flat of her hand."
-        }
-       ]
-      }
-     ]
     },
     {
      "paras": [
       {
-       "id": "01-2e95f6e8334d8288",
+       "id": "01-ed8e20490cd7b883",
        "runs": [
         {
-         "t": "\"Watch, Lucie,\" she says, and does the next one more slowly."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "01-8b77ce0f879ae11e",
-       "runs": [
-        {
-         "t": "Lucretia watches. Then her mother takes most of them out again and hangs them back up."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "01-3484b1d9a9e9aa5e",
-       "runs": [
-        {
-         "t": "\"I shall need very little in France,\" she says."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "01-37c9f0ecd1402e34",
-       "runs": [
-        {
-         "t": "Two trunks. A Portkey for the Thursday morning, arranged by someone who still owes the Blacks a favour."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "01-984d66d2a4941c13",
-       "runs": [
-        {
-         "t": "On the Wednesday evening her mother goes through the house with a lamp, and Lucretia goes with her. At the dining room door she stops. The long table is under a dust sheet. She looks at it and doesn't go in."
+         "t": "Her mother lifts the lid of the teapot, looks in, and puts it back."
         }
        ]
       }
@@ -1042,10 +989,82 @@
     {
      "paras": [
       {
-       "id": "01-878cedb774b3aaa0",
+       "id": "01-9b3249c54bc1f782",
        "runs": [
         {
-         "t": "\"Only that.\" Her mother turns down the lamp."
+         "t": "\"Only that.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a21c3ac6df04f7da",
+       "runs": [
+        {
+         "t": "That evening her mother packs for herself, which Lucretia has never seen her do. Lucretia sits on the end of the bed and hands her the tissue, a sheet at a time. Her mother folds each dress the way she was taught as a girl, sleeves in, the skirt over in thirds, and smooths the tissue on top with the flat of her hand."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-2e95f6e8334d8288",
+       "runs": [
+        {
+         "t": "\"Watch, Lucie,\" she says, and does the next one more slowly."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-8b77ce0f879ae11e",
+       "runs": [
+        {
+         "t": "Lucretia watches. Then her mother takes most of them out again and hangs them back up."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-3484b1d9a9e9aa5e",
+       "runs": [
+        {
+         "t": "\"I shall need very little in France,\" she says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-37c9f0ecd1402e34",
+       "runs": [
+        {
+         "t": "Two trunks. A Portkey for the Thursday morning, arranged by someone who still owes the Blacks a favour."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-76577f29407a3f05",
+       "runs": [
+        {
+         "t": "On the Wednesday evening her mother goes through the house with a lamp, and Lucretia goes with her. At the dining room door her mother stops. The long table is under a dust sheet. Her mother turns down the lamp."
         }
        ]
       }
@@ -1131,10 +1150,10 @@
     {
      "paras": [
       {
-       "id": "01-e680fb99fea127a1",
+       "id": "01-86e3bf1b74d9ca90",
        "runs": [
         {
-         "t": "The last time she came down these steps, Luna Lovegood and Mr Ollivander were sitting on this floor. Mr Ollivander made her wand."
+         "t": "The last time she came down these steps, Luna Lovegood and Mr Ollivander were sitting on this floor."
         }
        ]
       }
@@ -1155,10 +1174,10 @@
     {
      "paras": [
       {
-       "id": "01-684a1054c4d99385",
+       "id": "01-ff444df0cfae9504",
        "runs": [
         {
-         "t": "One man draws a bottle out by the neck and reads the label by wandlight, and the other writes. The dust comes off on the first man's thumb in a grey roll. He wipes it on his robes and runs one finger down the rack."
+         "t": "One man draws a bottle out by the neck and reads the label by wandlight, and the other writes. The dust comes off on the first man's thumb in a grey roll. He runs one finger down the rack."
         }
        ]
       }
@@ -1245,18 +1264,6 @@
         },
         {
          "t": "."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "01-5969743bcf3ee068",
-       "runs": [
-        {
-         "t": "It is in ink now."
         }
        ]
       }
@@ -1354,10 +1361,10 @@
     {
      "paras": [
       {
-       "id": "01-5a4dc4e5e880355a",
+       "id": "01-c0197ec51bfa9b3e",
        "runs": [
         {
-         "t": "She knows some of them by face. A witch who used to come to her mother's Christmas dinners turns over the silver salvers one by one and reads the hallmarks. Two men who used to bring their sons to shoot stand by the guns and talk about the weather. A woman she has never seen buys her great-grandmother's portrait for nine Galleons, two less than it was put down at."
+         "t": "She knows some of them by face. A witch who used to come to her mother's Christmas dinners turns over the silver salvers one by one and reads the hallmarks. Two men who used to bring their sons to shoot stand by the guns and talk about the weather."
         }
        ]
       }
@@ -1438,10 +1445,62 @@
     {
      "paras": [
       {
-       "id": "01-3d8d890d1b80f21d",
+       "id": "01-f308f098fdb9ee39",
        "runs": [
         {
-         "t": "In the afternoon the crates come up the cellar steps, a dozen bottles to a crate, and go down the drive in a line on a levitation charm, an arm's length above the gravel, behind a cart she doesn't know."
+         "t": "She goes down the steps. The auctioneer turns his book round for her without being asked. "
+        },
+        {
+         "t": "Lot 112. Bought for a client. Gringotts draft.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-f59b06cad0905c3e",
+       "runs": [
+        {
+         "t": "\"Whose client?\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-a5885b9dab7e3e5a",
+       "runs": [
+        {
+         "t": "\"He didn't say, miss. The draft is good.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-43214012a2327602",
+       "runs": [
+        {
+         "t": "She goes back up to the window."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "01-34f4c88ecb1e2476",
+       "runs": [
+        {
+         "t": "In the afternoon the crates come up the cellar steps, a dozen bottles to a crate, and go down the drive in a line on a levitation charm, an arm's length above the gravel, behind a cart."
         }
        ]
       }

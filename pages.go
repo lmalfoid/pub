@@ -509,7 +509,8 @@ func (c *ChapterPage) progress() h.H {
 
 func (c *ChapterPage) scene(s book.Scene) h.H {
 	return h.Section(
-		via.When(s.Title != "", func() h.H { return h.H3(h.Str(s.Title)) }),
+		// The ## title is a working label; readers see only blank space (hidden on a chapter's first scene in CSS).
+		via.When(s.Title != "", func() h.H { return h.P(h.Class("break"), h.Aria("hidden", "true")) }),
 		h.Div(h.Class("paras"), via.Each(s.Blocks, c.block)),
 	)
 }
