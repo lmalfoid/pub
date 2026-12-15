@@ -131,8 +131,13 @@ blockquote.letter em{font-style:italic}
 .library{max-width:1120px;display:flex;flex-direction:column;gap:40px}
 .library h1{font-size:40px;letter-spacing:normal}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:32px}
-.book:only-child{grid-column:1/-1;max-width:760px} /* one book: as wide as the chapter list, so the blurb isn't a column of 3-word lines */
+.book:only-child{grid-column:1/-1;max-width:1040px} /* one book: as wide as the chapter list, so the blurb isn't a column of 3-word lines */
 .book{display:flex;flex-wrap:wrap;gap:28px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.book{position:relative;overflow:hidden}
+/* the portrait bleeds to the card's right edge and fades into the card on its other three sides */
+.portrait{flex:0 0 280px;align-self:stretch;width:280px;height:auto;min-height:420px;margin:-24px -24px -24px 0;object-fit:cover;object-position:50% 15%;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 .cover{flex:none;width:200px;height:300px;padding:14px;background:#1B2B25;border-radius:4px 8px 8px 4px;box-shadow:inset 6px 0 0 #142019,0 12px 28px rgba(0,0,0,.45);text-decoration:none}
 .cover>span{height:100%;border:1px solid #5F8A78;padding:28px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
 .cover .vol{font:10px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--live)}
@@ -279,6 +284,13 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 .dock .look-panel{top:auto;bottom:calc(100% + 8px)}
 .page:has(.dock){padding-bottom:64px}
 .page:has(.dock) .consent{bottom:76px}
+/* Below 1000px cover, text and portrait no longer fit one row: the portrait sits beside the cover, the text below both */
+@media (max-width:1000px){
+  .portrait{flex:0 1 260px;min-width:0;width:auto;min-height:0;height:324px;margin:-24px -24px 0 auto;object-position:50% 10%;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,#000 70%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,#000 70%,transparent);mask-composite:intersect} 
+  .book .about{order:1;flex-basis:100%}
+}
 /* Between phone and wide desktop the rail can't hang outside: back inside the column */
 @media (min-width:761px) and (max-width:1100px){
   .chapter{max-width:860px}
@@ -330,6 +342,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .rail .heart.on{background:var(--heart);color:var(--on-live)}
   .rail .heart.on svg{fill:currentColor}
   .consent{z-index:2}
+  .portrait{flex:1 1 0;height:240px;margin:0 -24px 0 -28px} /* phone: the cover's height and top; basis 0 so it shrinks beside it instead of wrapping */
   .cover{width:160px;height:240px;padding:11px} /* 0.8 of the desktop cover, insides too */
   .cover>span{padding:22px 10px}
   .cover .t1{font-size:19px}

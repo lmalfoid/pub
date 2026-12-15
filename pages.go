@@ -298,6 +298,8 @@ func (l *Library) View() h.H {
 					),
 					l.pushBox(),
 				),
+				// portrait: Lucretia on the ward, feathered into the card (site.css .portrait)
+				h.Img(h.Class("portrait"), h.Src("/static/lucretia.jpg"), h.Alt("Lucretia Malfoy in lime-green Healer's robes"), h.Width(560), h.Height(840), h.RawAttr("loading", "lazy")),
 			)...)...)),
 			h.Ol(h.Class("toc"), via.Each(chapters, func(c book.Chapter) h.H {
 				return h.Li(h.A(h.Href(chapterHref(c.N)),
