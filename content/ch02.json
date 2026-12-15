@@ -156,10 +156,10 @@
     {
      "paras": [
       {
-       "id": "02-90250703c0395827",
+       "id": "02-3dc8e2837c5f37fd",
        "runs": [
         {
-         "t": "Someone knocks. A Ministry clerk is on the landing, out of breath from the four flights, with a box in his arms. There's a stamp on the lid and a form to sign: "
+         "t": "Someone comes up the four flights, slowly, and knocks. A Ministry clerk is on the landing with a box in his arms. There's a stamp on the lid and a form to sign: "
         },
         {
          "t": "Belongings of Severus Snape, deceased. Inspected. Named recipient: L. Malfoy.",
@@ -217,174 +217,6 @@
        "runs": [
         {
          "t": "She unties the string. The pages are blank. She puts her thumb on the first one, and writing rises through the paper like ink through water. When she takes her thumb away, the page empties."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-51652c5692d889f8",
-       "runs": [
-        {
-         "t": "Tomorrow is the first of the month."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-3e74953f8ea28070",
-       "runs": [
-        {
-         "t": "She wraps the oilcloth round it again, lifts the loose board and puts it underneath."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-440f180e99f99a4a",
-       "runs": [
-        {
-         "t": "The Ministry man comes in the morning. She hears him on the stairs, and has the wand in her hand when he knocks. She puts it in his hand and goes to stand on the loose board."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-6f4667cf56800fdf",
-       "runs": [
-        {
-         "t": "He stands by the door, breathing hard from the climb. He takes out his book and his quill, lays the tip of his own wand against hers, and waits."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-127b237a15c72ab9",
-       "runs": [
-        {
-         "t": "His breathing settles. He reads them off as he writes."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-deacde80cb767858",
-       "runs": [
-        {
-         "t": "\"Scouring charm. Scouring charm. A light. Another scouring charm.\""
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-b48eaf9708ea3ef0",
-       "runs": [
-        {
-         "t": "He turns back a page in his book. \"You had a box from us.\""
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-fa8be48e976aef35",
-       "runs": [
-        {
-         "t": "\"His robes. A cauldron. Some books on Potions.\""
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-269a0c1a6079e17b",
-       "runs": [
-        {
-         "t": "He looks past her at the cauldron under the bed, and the robes folded on the trunk, and the one chair."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-b5e61a0106494297",
-       "runs": [
-        {
-         "t": "\"You live very quietly, Miss Malfoy.\""
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-a9ccfcf4b609231a",
-       "runs": [
-        {
-         "t": "\"It seemed sensible.\""
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-61ea0d80efa9e72a",
-       "runs": [
-        {
-         "t": "He writes that down."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-117a661e701cfab6",
-       "runs": [
-        {
-         "t": "He crosses to give the wand back, and his boots stop a pace short of hers. She takes it without moving her feet."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-d05126d94b511b43",
-       "runs": [
-        {
-         "t": "When he has gone she wipes the handle of the wand on her sleeve. She stays on the board until his feet are at the bottom of the stairs."
         }
        ]
       }
@@ -664,6 +496,155 @@
        "runs": [
         {
          "t": "She sits down again at the table. The candle goes out. When the wall across the way turns grey she is still sitting there in her winter robes, and she hasn't been to bed."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The wand check",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "02-e0bdd6d926014ce5",
+       "runs": [
+        {
+         "t": "She is at the table with the notebook open, a month of nights into it, when she hears the Ministry man on the stairs. The book is under the board before he knocks, and the wand is in her hand. She puts it in his hand and goes to stand on the loose board."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-6f4667cf56800fdf",
+       "runs": [
+        {
+         "t": "He stands by the door, breathing hard from the climb. He takes out his book and his quill, lays the tip of his own wand against hers, and waits."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-127b237a15c72ab9",
+       "runs": [
+        {
+         "t": "His breathing settles. He reads them off as he writes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-deacde80cb767858",
+       "runs": [
+        {
+         "t": "\"Scouring charm. Scouring charm. A light. Another scouring charm.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b48eaf9708ea3ef0",
+       "runs": [
+        {
+         "t": "He turns back a page in his book. \"You had a box from us.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-fa8be48e976aef35",
+       "runs": [
+        {
+         "t": "\"His robes. A cauldron. Some books on Potions.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-269a0c1a6079e17b",
+       "runs": [
+        {
+         "t": "He looks past her at the cauldron under the bed, and the robes folded on the trunk, and the one chair."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b5e61a0106494297",
+       "runs": [
+        {
+         "t": "\"You live very quietly, Miss Malfoy.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-a9ccfcf4b609231a",
+       "runs": [
+        {
+         "t": "\"It seemed sensible.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-61ea0d80efa9e72a",
+       "runs": [
+        {
+         "t": "He writes that down."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-117a661e701cfab6",
+       "runs": [
+        {
+         "t": "He crosses to give the wand back, and his boots stop a pace short of hers. She takes it without moving her feet."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-d05126d94b511b43",
+       "runs": [
+        {
+         "t": "When he has gone she wipes the handle of the wand on her sleeve. She stays on the board until his feet are at the bottom of the stairs."
         }
        ]
       }
