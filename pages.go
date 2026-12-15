@@ -266,7 +266,6 @@ func (l *Library) View() h.H {
 				}
 				return h.P(h.Class("replies-alert"), h.A(h.Href("/me#replies"), h.Str(fmt.Sprintf("%d new %s to your notes →", l.replies, s))))
 			}),
-			h.H1(h.Str("Library")),
 			h.Div(h.Class("books"), h.Article(append([]h.H{h.Class("book"), itemscope, itemtype("Book")}, append(bookFacts(),
 				h.A(h.Class("cover"), h.Href(chapterHref(1)), h.Aria("label", bookTitle),
 					h.Span(
@@ -279,7 +278,7 @@ func (l *Library) View() h.H {
 					),
 				),
 				h.Div(h.Class("about"),
-					h.H2(h.Span(h.Class("a"), h.Str(series+" · Book "+volume)), h.Span(h.Class("b"), h.Str(bookTitle))),
+					h.H1(h.Span(h.Class("a"), h.Str(series+" · Book "+volume)), h.Span(h.Class("b"), h.Str(bookTitle))),
 					h.Ul(h.Class("tags"), h.Aria("label", "Tags"), via.Each(tags, func(t string) h.H {
 						return h.Li(prop("keywords"), h.Str(t))
 					})),
@@ -298,9 +297,10 @@ func (l *Library) View() h.H {
 					),
 					l.pushBox(),
 				),
-				// portrait: Lucretia on the ward, feathered into the card (site.css .portrait)
-				h.Img(h.Class("portrait"), h.Src("/static/lucretia.jpg"), h.Alt("Lucretia Malfoy in lime-green Healer's robes"), h.Width(560), h.Height(840), h.RawAttr("loading", "lazy")),
+				// portrait: Lucretia on the ward; fixed in the right third on wide screens, beside the cover below 1000px (site.css .portrait)
+				h.Img(h.Class("portrait"), h.Src("/static/lucretia.jpg"), h.Alt("Lucretia Malfoy in lime-green Healer's robes"), h.Width(560), h.Height(840)),
 			)...)...)),
+			h.H2(h.Class("toc-h"), h.Str("Chapters")),
 			h.Ol(h.Class("toc"), via.Each(chapters, func(c book.Chapter) h.H {
 				return h.Li(h.A(h.Href(chapterHref(c.N)),
 					h.Span(h.Class("n"), h.Str(c.N)),

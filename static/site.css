@@ -131,13 +131,16 @@ blockquote.letter em{font-style:italic}
 .library{max-width:1120px;display:flex;flex-direction:column;gap:40px}
 .library h1{font-size:40px;letter-spacing:normal}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:32px}
-.book:only-child{grid-column:1/-1;max-width:1040px} /* one book: as wide as the chapter list, so the blurb isn't a column of 3-word lines */
-.book{display:flex;flex-wrap:wrap;gap:28px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.book{position:relative;overflow:hidden}
-/* the portrait bleeds to the card's right edge and fades into the card on its other three sides */
-.portrait{flex:0 0 280px;align-self:stretch;width:280px;height:auto;min-height:420px;margin:-24px -24px -24px 0;object-fit:cover;object-position:50% 15%;
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.book:only-child{grid-column:1/-1;max-width:760px} /* one book: as wide as the chapter list, so the blurb isn't a column of 3-word lines */
+.book{display:flex;flex-wrap:wrap;gap:28px}
+/* Wide screens: the portrait holds the right third of the window while the page scrolls, fading into the page on its left; the library and its footer keep to the left two thirds */
+.portrait{position:fixed;top:0;right:0;bottom:0;z-index:0;width:33.34vw;height:100vh;object-fit:cover;object-position:50% 15%;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%)}
+html.theme-light .portrait,html.theme-sepia .portrait{-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%)} /* the ward is dark: a longer fade on a pale page */
+@media (min-width:1001px){
+  main.library{margin:0;max-width:66.66vw;padding-left:max(24px,calc((100vw - 1072px)/2))}
+  .page:has(.library) footer{margin-right:33.34vw}
+}
 .cover{flex:none;width:200px;height:300px;padding:14px;background:#1B2B25;border-radius:4px 8px 8px 4px;box-shadow:inset 6px 0 0 #142019,0 12px 28px rgba(0,0,0,.45);text-decoration:none}
 .cover>span{height:100%;border:1px solid #5F8A78;padding:28px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
 .cover .vol{font:10px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--live)}
@@ -147,9 +150,9 @@ blockquote.letter em{font-style:italic}
 .cover .and::before,.cover .and::after{content:"";width:28px;height:1px;background:#5F8A78}
 .cover .seal{width:68px;height:68px}
 .about{flex:1 1 220px;display:flex;flex-direction:column;gap:14px}
-.about h2{margin:0;display:flex;flex-direction:column;gap:2px;font-weight:600}
-.about h2 .a{line-height:normal;font-size:15px;font-weight:400;letter-spacing:.04em;color:var(--mute-2)}
-.about h2 .b{font-size:28px;line-height:1.2}
+.about h1{font-size:inherit;letter-spacing:normal;margin:0;display:flex;flex-direction:column;gap:2px;font-weight:600}
+.about h1 .a{line-height:normal;font-size:15px;font-weight:400;letter-spacing:.04em;color:var(--mute-2)}
+.about h1 .b{font-size:28px;line-height:1.2}
 .about .meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;margin:0;line-height:normal}
 .about .tags{list-style:none;margin:-6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font:12px/1.5 var(--mono);color:var(--mute-2)}
 .about .tags li:not(:last-child)::after{content:"·";padding:0 8px;color:var(--faint)} /* after, not before: a wrapped line never opens on a dot */
@@ -160,6 +163,7 @@ blockquote.letter em{font-style:italic}
 .about .btn{font-size:15px}
 .about .btn.ghost{padding:0 18px}
 .about .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.toc-h{margin:0 0 -28px;font-size:22px;font-weight:600}
 .toc{list-style:none;padding:0;margin:0;font-size:16px;max-width:760px}
 .toc a{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .toc a:hover{color:var(--live-hi)}
@@ -286,7 +290,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 .page:has(.dock) .consent{bottom:76px}
 /* Below 1000px cover, text and portrait no longer fit one row: the portrait sits beside the cover, the text below both */
 @media (max-width:1000px){
-  .portrait{flex:0 1 260px;min-width:0;width:auto;min-height:0;height:324px;margin:-24px -24px 0 auto;object-position:50% 10%;
+  .portrait{position:static;z-index:auto;flex:0 1 260px;min-width:0;width:auto;min-height:0;height:300px;margin:0 0 0 auto;object-position:50% 10%;
     -webkit-mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,#000 70%,transparent);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,#000 70%,transparent);mask-composite:intersect} 
   .book .about{order:1;flex-basis:100%}
@@ -342,7 +346,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .rail .heart.on{background:var(--heart);color:var(--on-live)}
   .rail .heart.on svg{fill:currentColor}
   .consent{z-index:2}
-  .portrait{flex:1 1 0;height:240px;margin:0 -24px 0 -28px;object-position:50% 0;
+  .portrait{flex:1 1 0;height:240px;margin:0;object-position:50% 0;
     -webkit-mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,transparent,#000 15%,#000 70%,transparent)} /* phone: the cover's height and top; basis 0 so it shrinks beside it instead of wrapping */
   .cover{width:160px;height:240px;padding:11px} /* 0.8 of the desktop cover, insides too */
   .cover>span{padding:22px 10px}
