@@ -156,10 +156,10 @@
     {
      "paras": [
       {
-       "id": "02-33615ed4623168b2",
+       "id": "02-90250703c0395827",
        "runs": [
         {
-         "t": "The box comes up the stairs on the last afternoon of October, in the arms of a Ministry clerk. There's a stamp on the lid and a form to sign: "
+         "t": "Someone knocks. A Ministry clerk is on the landing, out of breath from the four flights, with a box in his arms. There's a stamp on the lid and a form to sign: "
         },
         {
          "t": "Belongings of Severus Snape, deceased. Inspected. Named recipient: L. Malfoy.",
@@ -225,6 +225,18 @@
     {
      "paras": [
       {
+       "id": "02-51652c5692d889f8",
+       "runs": [
+        {
+         "t": "Tomorrow is the first of the month."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
        "id": "02-3e74953f8ea28070",
        "runs": [
         {
@@ -237,10 +249,10 @@
     {
      "paras": [
       {
-       "id": "02-b18212ffabb47f2c",
+       "id": "02-440f180e99f99a4a",
        "runs": [
         {
-         "t": "The Ministry man comes in the morning. It is the first of the month. She hears him on the stairs, and has the wand in her hand when he knocks. She puts it in his hand and goes to stand on the loose board."
+         "t": "The Ministry man comes in the morning. She hears him on the stairs, and has the wand in her hand when he knocks. She puts it in his hand and goes to stand on the loose board."
         }
        ]
       }
