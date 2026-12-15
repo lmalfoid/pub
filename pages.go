@@ -297,7 +297,7 @@ func (l *Library) View() h.H {
 					),
 					l.pushBox(),
 				),
-				// portrait: Lucretia on the ward; fixed in the right third on wide screens, beside the cover below 1000px (site.css .portrait)
+				// portrait: Lucretia on the ward, beside the cover below 1000px; wide screens show .rail-portrait instead (site.css)
 				h.Img(h.Class("portrait"), h.Src("/static/lucretia.jpg"), h.Alt("Lucretia Malfoy in lime-green Healer's robes"), h.Width(560), h.Height(840)),
 			)...)...)),
 			h.H2(h.Class("toc-h"), h.Str("Chapters")),
@@ -307,6 +307,8 @@ func (l *Library) View() h.H {
 					h.Span(h.Str(c.Title)),
 				))
 			})),
+			// rail-portrait: the wide-screen copy of the portrait, in the right third beside main (site.css)
+			h.Div(h.Class("rail-portrait"), h.Aria("hidden", "true"), h.Img(h.Src("/static/lucretia.jpg"), h.Alt(""))),
 		),
 		footer(),
 		via.Child(l.Consent),

@@ -133,13 +133,16 @@ blockquote.letter em{font-style:italic}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:32px}
 .book:only-child{grid-column:1/-1;max-width:760px} /* one book: as wide as the chapter list, so the blurb isn't a column of 3-word lines */
 .book{display:flex;flex-wrap:wrap;gap:28px}
-/* Wide screens: the portrait holds the right third of the window while the page scrolls, fading into the page on its left; the library and its footer keep to the left two thirds */
-.portrait{position:fixed;top:81px;right:0;bottom:0;z-index:0;width:33.34vw;height:calc(100vh - 81px);object-fit:cover;object-position:50% 0; /* top: below the sticky header, which would cover her head */
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%)}
-html.theme-light .portrait,html.theme-sepia .portrait{-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%)} /* the ward is dark: a longer fade on a pale page */
+/* Wide screens: .rail-portrait fills the right third beside the library, from under the header to the end of main (so it stops before the footer); its image sticks below the header while the page scrolls and fades into the page on its left. The .portrait inside the book card is the narrow-screen copy. */
+.portrait{display:none}
+.rail-portrait{display:none}
+.rail-portrait img{position:sticky;top:81px;display:block;width:100%;height:calc(100vh - 81px);object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,#000 80%,transparent);mask-composite:intersect} /* top: below the sticky header, which would cover her head */
+html.theme-light .rail-portrait img,html.theme-sepia .rail-portrait img{-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%),linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%),linear-gradient(to bottom,#000 80%,transparent)} /* the ward is dark: a longer fade on a pale page */
 @media (min-width:1001px){
   main.library{margin:0;max-width:66.66vw;padding-left:max(24px,calc((100vw - 1072px)/2))}
-  .page:has(.library) footer{margin-right:33.34vw}
+  main.library{position:relative}
+  .page:has(.library){overflow-x:clip} /* 33.34vw counts a classic scrollbar: clip the few px it overhangs (clip, not hidden, keeps sticky working) */
+  .rail-portrait{display:block;position:absolute;top:0;bottom:0;left:100%;width:33.34vw}
 }
 .cover{flex:none;width:200px;height:300px;padding:14px;background:#1B2B25;border-radius:4px 8px 8px 4px;box-shadow:inset 6px 0 0 #142019,0 12px 28px rgba(0,0,0,.45);text-decoration:none}
 .cover>span{height:100%;border:1px solid #5F8A78;padding:28px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
@@ -290,7 +293,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 .page:has(.dock) .consent{bottom:76px}
 /* Below 1000px cover, text and portrait no longer fit one row: the portrait sits beside the cover, the text below both */
 @media (max-width:1000px){
-  .portrait{position:static;z-index:auto;flex:0 1 260px;min-width:0;width:auto;min-height:0;height:300px;margin:0 0 0 auto;object-position:50% 10%;
+  .portrait{display:block;flex:0 1 260px;min-width:0;width:auto;min-height:0;height:300px;margin:0 0 0 auto;object-position:50% 10%;
     -webkit-mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,#000 70%,transparent);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,#000 70%,transparent);mask-composite:intersect} 
   .book .about{order:1;flex-basis:100%}
