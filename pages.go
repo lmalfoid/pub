@@ -23,7 +23,7 @@ const (
 	tagline   = "A Harry Potter fan fiction series"
 	author    = "lmalfoid"
 	// blurb is the library card's two or three lines; empty hides the paragraph.
-	blurb = "Eight years after Sectumsempra cut her open on a bathroom floor, an even deadlier version of the curse is killing the Aurors closing in on the Heritage Circle. Lucretia Malfoy must choose: stay silent and watch them die in her hands, or tell Harry Potter what she knows and lose everything she has left. The closer Potter comes, the harder the silence."
+	blurb = "Eight years after Sectumsempra cut her open on a bathroom floor, an even deadlier version of the curse is killing the Aurors closing in on the Heritage Circle. Lucretia Malfoy must choose. She can stay silent and watch them die in her hands, or tell Harry Potter what she knows and lose everything she has left. The closer Potter comes, the harder the silence."
 )
 
 // tags are the fandom terms readers search for (AO3's tag names), shown under
@@ -220,7 +220,7 @@ func intro() h.H {
 	return h.Section(h.Class("intro"), h.Aria("label", "About these books"),
 		h.P(h.Class("lead"), h.El("strong", h.Str("The "+series+" books.")),
 			h.Str(" A series of Harry Potter novels, posted as they’re written. Book "+volume+", "),
-			h.Em(h.Str(bookTitle)), h.Str(", is going up now, chapter by chapter. There is no fixed release schedule: visit regularly to check for a new chapter.")),
+			h.Em(h.Str(bookTitle)), h.Str(", is going up now, chapter by chapter. There is no fixed release schedule. Visit regularly to check for a new chapter.")),
 		h.Ul(
 			h.Li(h.El("strong", h.Str("Your reading shapes them.")),
 				h.Str("Tap ♥ on a paragraph that lands and “lost me” where you drift. Revisions follow what readers mark; "),
@@ -638,7 +638,7 @@ func (p *Privacy) View() h.H {
 			h.P(h.Str("This site sets one cookie, a random session ID. It counts each reader once and gives you an anonymous name. Against it the site keeps your answer below, your text size and theme, and which chapters you opened. It expires within 180 days of your last visit.")),
 			h.P(h.Str("Reactions (♥ and \"lost me\") are stored against the paragraph and a one-way hash of the session ID.")),
 			h.P(h.Str("If you say yes to reading metrics, the site also records which paragraphs you reached and how long each was on screen, against the same hash. It is used only to revise the book. Say no and nothing of the kind is recorded.")),
-			h.P(h.Str("Notes you leave on highlighted words are public: they show under your reader name with the words they quote, the date and the furthest chapter you had opened (so they stay hidden from readers behind you). Replies are notes too, shown in a thread under the note they answer. They are stored against the same hash. Delete one and nobody sees it again; three reports from other readers hide it.")),
+			h.P(h.Str("Notes you leave on highlighted words are public. They show under your reader name with the words they quote, the date and the furthest chapter you had opened (so they stay hidden from readers behind you). Replies are notes too, shown in a thread under the note they answer. They are stored against the same hash. Delete one and nobody sees it again; three reports from other readers hide it.")),
 			h.P(h.Str("If you make a reader code, the site stores only a one-way hash of it, next to the hash above. Requests are rate-limited by IP address; addresses are not stored.")),
 			h.P(h.Str("No analytics services, no third-party scripts, no fonts or files from other servers.")),
 		),

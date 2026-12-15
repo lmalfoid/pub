@@ -116,7 +116,7 @@ func (m *MePage) View() h.H {
 			}),
 			via.When(m.author, func() h.H {
 				return h.Div(h.Class("author-box"),
-					h.P(h.Str("This browser is signed in as the author: your notes show as "), h.Strong(h.Str(author)), h.Str(", and you can hide any note. "),
+					h.P(h.Str("This browser is signed in as the author. Your notes show as "), h.Strong(h.Str(author)), h.Str(", and you can hide any note. "),
 						h.A(h.Href("/notes"), h.Str("All notes →"))),
 					h.Button(h.Type("button"), h.Class("btn ghost"), on.Click(m.SignOut), h.Str("Sign out as author")),
 					via.When(vapid != nil, func() h.H {
@@ -130,7 +130,7 @@ func (m *MePage) View() h.H {
 			via.When(m.code != "", func() h.H {
 				return h.Div(h.Class("code-shown"),
 					h.El("output", h.Class("code"), h.Str(m.code)),
-					h.P(h.Class("hint"), h.Str("Copy it now: it is shown only once.")),
+					h.P(h.Class("hint"), h.Str("Copy it now. It is shown only once.")),
 				)
 			}),
 			h.Button(h.Type("button"), h.Class("btn"), on.Click(m.MakeCode), h.Str("Make a code")),

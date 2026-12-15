@@ -176,7 +176,7 @@ func (m *MePage) TestPush(ctx *via.Ctx) {
 			case sent == 1:
 				m.note = "Test alert sent."
 			case gone == 1:
-				m.note = "The browser’s push service says this subscription is gone: turn alerts on again."
+				m.note = "The browser’s push service says this subscription is gone. Turn alerts on again."
 			default:
 				m.note = "The push service refused the alert; the server log has why."
 			}
