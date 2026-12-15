@@ -134,7 +134,7 @@ blockquote.letter em{font-style:italic}
 .book:only-child{grid-column:1/-1;max-width:760px} /* one book: as wide as the chapter list, so the blurb isn't a column of 3-word lines */
 .book{display:flex;flex-wrap:wrap;gap:28px}
 /* Wide screens: the portrait holds the right third of the window while the page scrolls, fading into the page on its left; the library and its footer keep to the left two thirds */
-.portrait{position:fixed;top:0;right:0;bottom:0;z-index:0;width:33.34vw;height:100vh;object-fit:cover;object-position:50% 15%;
+.portrait{position:fixed;top:81px;right:0;bottom:0;z-index:0;width:33.34vw;height:calc(100vh - 81px);object-fit:cover;object-position:50% 0; /* top: below the sticky header, which would cover her head */
   -webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%)}
 html.theme-light .portrait,html.theme-sepia .portrait{-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%)} /* the ward is dark: a longer fade on a pale page */
 @media (min-width:1001px){
