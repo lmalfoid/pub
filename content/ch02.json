@@ -665,10 +665,22 @@
     {
      "paras": [
       {
-       "id": "02-e88167f51ebfac8d",
+       "id": "02-83b0efa3f40d31ad",
        "runs": [
         {
-         "t": "The letter is on thick cream paper, with a crest she has eaten under every Christmas she can remember."
+         "t": "The Friday her restrictions lift, the man on the landing counts the notes twice and writes what she owes on his card."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-f18490c122f5439d",
+       "runs": [
+        {
+         "t": "When she goes up there is an envelope on the mat, with a crest she has eaten under every Christmas she can remember."
         }
        ]
       }
@@ -786,10 +798,10 @@
     {
      "paras": [
       {
-       "id": "02-00d9f983a53a5351",
+       "id": "02-0c1834e48f349a3d",
        "runs": [
         {
-         "t": "An apothecary in Diagon Alley takes her on, in the back, where the customers can't see her. On the first day he stands at her elbow and weighs everything again after her."
+         "t": "On Monday she asks at every shop in Diagon Alley. An apothecary takes her on, in the back, where the customers can't see her. On the first day he stands at her elbow and weighs everything again after her."
         }
        ]
       }
@@ -882,10 +894,10 @@
     {
      "paras": [
       {
-       "id": "02-4930c58a561bdad7",
+       "id": "02-efa89fbc62600cc7",
        "runs": [
         {
-         "t": "That night she sits at the table and writes down every place that has said no to her, from the top. "
+         "t": "When she gets home she sits at the table and writes down every place that has said no to her, from the top. "
         },
         {
          "t": "Gringotts. No reply. The Ministry. The Prophet. A pub in Hogsmeade.",
@@ -944,10 +956,10 @@
     {
      "paras": [
       {
-       "id": "02-29b544b454551131",
+       "id": "02-38ec96c26010ce9d",
        "runs": [
         {
-         "t": "In the autumn she goes to St Mungo's to ask for work scrubbing floors. A porter tells her the fourth floor is short of cleaners and she can go up and wait."
+         "t": "Between the dozens she reads the notebook, and every page is a wound she has only read. She goes to St Mungo's to ask for work scrubbing floors. A porter tells her the fourth floor is short of cleaners and she can go up and wait."
         }
        ]
       }
@@ -1075,7 +1087,7 @@
     {
      "paras": [
       {
-       "id": "02-6e2dc52ffb4f9cce",
+       "id": "02-77ccfcde0626f60b",
        "runs": [
         {
          "t": "That night she adds a line to the list. "
@@ -1083,6 +1095,9 @@
         {
          "t": "St Mungo's. Floors.",
          "em": true
+        },
+        {
+         "t": " Then she turns to a clean page and writes out the notice from memory."
         }
        ]
       }
@@ -1449,10 +1464,10 @@
     {
      "paras": [
       {
-       "id": "02-ba7f351260393569",
+       "id": "02-bbc694adf23bea44",
        "runs": [
         {
-         "t": "That night she lifts the board and takes out the list. Under "
+         "t": "At home she lifts the board and takes out the list. Under "
         },
         {
          "t": "St Mungo's. Floors.",
@@ -1484,10 +1499,10 @@
     {
      "paras": [
       {
-       "id": "02-d455bf4ec68c6590",
+       "id": "02-59500161f9df0559",
        "runs": [
         {
-         "t": "In the autumn the panel isn't the usual three. There is one witch behind the table, sixty or so, in spectacles, with an empty chair on either side of her. Lucretia's file is open in front of her. It holds two refusals, and an entry paper unfolded so often the creases have gone soft."
+         "t": "In October the panel isn't the usual three. There is one witch behind the table, sixty or so, in spectacles, with an empty chair on either side of her. Lucretia's file is open in front of her. It holds two refusals, and an entry paper unfolded so often the creases have gone soft."
         }
        ]
       }
