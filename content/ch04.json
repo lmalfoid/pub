@@ -104,10 +104,10 @@
     {
      "paras": [
       {
-       "id": "04-344a76feded69660",
+       "id": "04-fdd1b01ee0dfc815",
        "runs": [
         {
-         "t": "Before the second counter starts, she knows which pages of the notebook would show her how to close it."
+         "t": "Before the second counter starts, she knows where in the notebook she would begin."
         }
        ]
       }
@@ -678,18 +678,6 @@
     {
      "paras": [
       {
-       "id": "04-69b8ed90d04a588e",
-       "runs": [
-        {
-         "t": "The candle burns down to the saucer. She lights the next one off it."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
        "id": "04-1a7e8d2dbdfaeb7b",
        "runs": [
         {
@@ -1083,10 +1071,10 @@
     {
      "paras": [
       {
-       "id": "04-dd896148dda89271",
+       "id": "04-f35971d35995e5ba",
        "runs": [
         {
-         "t": "\"Potter.\""
+         "t": "\"Potter,\" she says."
         }
        ]
       }
@@ -2018,18 +2006,6 @@
        "runs": [
         {
          "t": "He laughs, and it catches him in the ribs. \"Ron said you hadn't changed.\""
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "04-d779c42de2967f5b",
-       "runs": [
-        {
-         "t": "She can't remember ever making Potter laugh."
         }
        ]
       }
