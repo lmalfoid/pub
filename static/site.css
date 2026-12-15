@@ -142,6 +142,16 @@ html.theme-light .rail-portrait img,html.theme-sepia .rail-portrait img{-webkit-
   main.library{margin:0;max-width:66.66vw;padding-left:max(24px,calc((100vw - 1072px)/2))}
   main.library{position:relative}
   .page:has(.library){overflow-x:clip} /* 33.34vw counts a classic scrollbar: clip the few px it overhangs (clip, not hidden, keeps sticky working) */
+  /* a larger cover, level with the details beside it; its insides scale with its width (cqw; 1cqw = 2px at the 200px base size) */
+  .book{flex-wrap:nowrap}
+  .book .cover{width:252px;height:378px;container-type:inline-size;padding:0} /* 252×378: the height of the details beside it once the book is at its 760px cap (≥1400px); container-type: a container can't size its own padding in cqw, so the inset moves to the span */
+  .book .cover>span{margin:7cqw;height:calc(100% - 14cqw);padding:14cqw 7cqw}
+  .book .cover .vol{font-size:5cqw}
+  .book .cover .t{gap:5cqw}
+  .book .cover .t1{font-size:12cqw}
+  .book .cover .and{gap:4cqw;font-size:5cqw}
+  .book .cover .and::before,.cover .and::after{width:14cqw}
+  .book .cover .seal{width:34cqw;height:34cqw}
   .rail-portrait{display:block;position:absolute;top:0;bottom:0;left:100%;width:33.34vw}
 }
 .cover{flex:none;width:200px;height:300px;padding:14px;background:#1B2B25;border-radius:4px 8px 8px 4px;box-shadow:inset 6px 0 0 #142019,0 12px 28px rgba(0,0,0,.45);text-decoration:none}
