@@ -58,7 +58,7 @@ html{-webkit-tap-highlight-color:transparent}
 .progress::-moz-progress-bar{background:var(--live)}
 
 /* Header */
-.top{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px max(24px,calc((100% - 1072px)/2));border-bottom:1px solid var(--line)} /* edges line up with main's 1120px box and its 24px padding */
+.top{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line)} /* edges line up with main's 1120px box and its 24px padding */
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand img{width:40px;height:40px;flex:none}
 .brand .words{display:flex;flex-direction:column;gap:4px;line-height:normal}
@@ -133,15 +133,17 @@ blockquote.letter em{font-style:italic}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:32px}
 .book:only-child{grid-column:1/-1;max-width:760px} /* one book: as wide as the chapter list, so the blurb isn't a column of 3-word lines */
 .book{display:flex;flex-wrap:wrap;gap:28px}
-/* Wide screens: .rail-portrait fills the right third beside the library, from under the header to the end of main (so it stops before the footer); its image sticks below the header while the page scrolls and fades into the page on its left. The .portrait inside the book card is the narrow-screen copy. */
+/* Wide screens: two .rail-portrait columns, a fifth of the width each, flank the library: Harry (.left) and Lucretia, from under the header to the end of main (so they stop before the footer). Each image sticks below the header while the page scrolls and fades into the page on its inner side. The .portrait inside the book card is the narrow-screen copy. */
 .portrait{display:none}
 .rail-portrait{display:none}
-.rail-portrait img{position:sticky;top:81px;display:block;width:100%;height:calc(100vh - 81px);object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,#000 80%,transparent);mask-composite:intersect} /* top: below the sticky header, which would cover her head */
-html.theme-light .rail-portrait img,html.theme-sepia .rail-portrait img{-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%),linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%),linear-gradient(to bottom,#000 80%,transparent)} /* the ward is dark: a longer fade on a pale page */
+.rail-portrait img{position:sticky;top:81px;display:block;width:100%;height:calc(100vh - 81px);object-fit:cover;object-position:35% 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 45%),linear-gradient(to bottom,#000 80%,transparent);mask-composite:intersect} /* top: below the sticky header, which would cover the heads; 35%: Lucretia cropped from the right */
+html.theme-light .rail-portrait img,html.theme-sepia .rail-portrait img{-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%),linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.5) 55%,#000 85%),linear-gradient(to bottom,#000 80%,transparent)} /* both photos are dark: a longer fade on a pale page */
+.rail-portrait.left img{object-position:55% 0;-webkit-mask-image:linear-gradient(to left,transparent,#000 45%),linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to left,transparent,#000 45%),linear-gradient(to bottom,#000 80%,transparent)} /* 55%: Harry cropped from the left */
+html.theme-light .rail-portrait.left img,html.theme-sepia .rail-portrait.left img{-webkit-mask-image:linear-gradient(to left,transparent,rgba(0,0,0,.5) 55%,#000 85%),linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to left,transparent,rgba(0,0,0,.5) 55%,#000 85%),linear-gradient(to bottom,#000 80%,transparent)}
 @media (min-width:1001px){
-  main.library{margin:0;max-width:66.66vw;padding-left:max(24px,calc((100vw - 1072px)/2))}
+  main.library{margin:0 0 0 20vw;max-width:60vw;padding-left:40px;padding-right:40px}
   main.library{position:relative}
-  .page:has(.library){overflow-x:clip} /* 33.34vw counts a classic scrollbar: clip the few px it overhangs (clip, not hidden, keeps sticky working) */
+  .page:has(.library){overflow-x:clip} /* 20vw counts a classic scrollbar: clip the few px it overhangs (clip, not hidden, keeps sticky working) */
   /* a larger cover, level with the details beside it; its insides scale with its width (cqw; 1cqw = 2px at the 200px base size) */
   .book{flex-wrap:nowrap}
   .book .cover{width:252px;height:378px;container-type:inline-size;padding:0} /* 252×378: the height of the details beside it once the book is at its 760px cap (≥1400px); container-type: a container can't size its own padding in cqw, so the inset moves to the span */
@@ -152,7 +154,8 @@ html.theme-light .rail-portrait img,html.theme-sepia .rail-portrait img{-webkit-
   .book .cover .and{gap:4cqw;font-size:5cqw}
   .book .cover .and::before,.cover .and::after{width:14cqw}
   .book .cover .seal{width:34cqw;height:34cqw}
-  .rail-portrait{display:block;position:absolute;top:0;bottom:0;left:100%;width:33.34vw}
+  .rail-portrait{display:block;position:absolute;top:0;bottom:0;left:100%;width:20vw}
+  .rail-portrait.left{left:auto;right:100%}
 }
 .cover{flex:none;width:200px;height:300px;padding:14px;background:#1B2B25;border-radius:4px 8px 8px 4px;box-shadow:inset 6px 0 0 #142019,0 12px 28px rgba(0,0,0,.45);text-decoration:none}
 .cover>span{height:100%;border:1px solid #5F8A78;padding:28px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
@@ -290,7 +293,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 
 /* Dock: reading controls fixed to the bottom of chapter and heatmap pages */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.dock .bar{display:flex;align-items:center;gap:16px;padding:6px max(24px,calc((100% - 1072px)/2));font:13px var(--mono);color:var(--mute)}
+.dock .bar{display:flex;align-items:center;gap:16px;padding:6px 24px;font:13px var(--mono);color:var(--mute)}
 .dock .where{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .where em{color:var(--ink)}
 .dock .where img{width:20px;height:20px;vertical-align:-5px;margin-right:8px}

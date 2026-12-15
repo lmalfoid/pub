@@ -307,7 +307,8 @@ func (l *Library) View() h.H {
 					h.Span(h.Str(c.Title)),
 				))
 			})),
-			// rail-portrait: the wide-screen copy of the portrait, in the right third beside main (site.css)
+			// rail-portraits: wide screens only, Harry left of main and Lucretia right (site.css)
+			h.Div(h.Class("rail-portrait left"), h.Aria("hidden", "true"), h.Img(h.Src("/static/potter.jpg"), h.Alt(""))),
 			h.Div(h.Class("rail-portrait"), h.Aria("hidden", "true"), h.Img(h.Src("/static/lucretia.jpg"), h.Alt(""))),
 		),
 		footer(),
