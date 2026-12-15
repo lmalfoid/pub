@@ -80,6 +80,18 @@
     {
      "paras": [
       {
+       "id": "04-ce81253072732242",
+       "runs": [
+        {
+         "t": "\"Desai's chart,\" Thistlewood says. The night nurse leaves the pads to the Auror with the wand and runs to the office for it. She props it open on the rail at the foot of the bed, by Lucretia's hand."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
        "id": "04-caafab5f0621a55d",
        "runs": [
         {
@@ -96,6 +108,22 @@
        "runs": [
         {
          "t": "Before the second counter starts, she knows which pages of the notebook would show her how to close it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-ed672870d319c133",
+       "runs": [
+        {
+         "t": "Her eyes go to the chart on the rail. Thistlewood's capitals, every counter in order, a name against each. At the foot, the same line: "
+        },
+        {
+         "t": "Copy to the foundation, care of Mr C. Selwyn.",
+         "em": true
         }
        ]
       }
@@ -128,10 +156,10 @@
     {
      "paras": [
       {
-       "id": "04-eb32856a6a90fd20",
+       "id": "04-4b045c0598c0f937",
        "runs": [
         {
-         "t": "A third counter. The charm drags at her arm now: the blood is going out faster than she can put it back, and she can feel the difference in the wand. Over it Thistlewood looks down the bed at her, once, as she looked down the ward in August, and Lucretia keeps the wand level. A fourth. The night nurse, Hollis, changes the pads. A fifth. Lucretia counts them. The first line of the answer is in her mouth, and she keeps it behind her teeth."
+         "t": "A third counter. The charm drags at her arm now: the blood is going out faster than she can put it back, and she can feel the difference in the wand. Over it Thistlewood looks down the bed at her, once, as she looked down the ward in August, and Lucretia keeps the wand level. A fourth. The night nurse, Hollis, back at the pads, changes them. A fifth. Lucretia counts them. The first line of the answer is in her mouth, and she keeps it behind her teeth."
         }
        ]
       }
@@ -823,18 +851,6 @@
        "runs": [
         {
          "t": "Her hand is still on the corner, over her own name. Across the desk is the chair Corvin takes once a month, with his back to the glass."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "04-47d92e1f912ef232",
-       "runs": [
-        {
-         "t": "Every counter that closed Desai went out under that line in August."
         }
        ]
       }
@@ -1711,31 +1727,14 @@
        ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "title": "The chart",
-   "blocks": [
-    {
-     "paras": [
-      {
-       "id": "04-72a94c25bc3ccce9",
-       "runs": [
-        {
-         "t": "The next night Thistlewood doesn't come out of the office for the round. At three, passing the office, Lucretia sees her through the glass, writing a letter. She tears it across and starts again."
-        }
-       ]
-      }
-     ]
     },
     {
      "paras": [
       {
-       "id": "04-c41009afca6ba8a3",
+       "id": "04-d7bd99cb87cb33db",
        "runs": [
         {
-         "t": "In the staff room Pye has Potter's chart open by the tin, at the Healer-in-Charge's page."
+         "t": "Pye comes in off the round with Potter's chart, sits down by the tin, and opens it at the Healer-in-Charge's page."
         }
        ]
       }
@@ -1756,7 +1755,7 @@
     {
      "paras": [
       {
-       "id": "04-719cf0a951a3b5e9",
+       "id": "04-2a1b3297e90e51de",
        "runs": [
         {
          "t": "Thistlewood's counter, a line, and where it opened. Then, under it: "
@@ -1766,14 +1765,7 @@
          "em": true
         },
         {
-         "t": " At the foot: "
-        },
-        {
-         "t": "Copy to the foundation, care of Mr C. Selwyn.",
-         "em": true
-        },
-        {
-         "t": " The "
+         "t": " The same copy line at the foot. The "
         },
         {
          "t": "S",
@@ -1793,6 +1785,18 @@
        "runs": [
         {
          "t": "Her right hand goes to her left cuff. She closes the chart and pushes it back to him."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "04-f39e4d059cb9e568",
+       "runs": [
+        {
+         "t": "Through the open door, down the ward, the office lamp is lit. Thistlewood is at her desk, writing a letter. She tears it across and starts again."
         }
        ]
       }

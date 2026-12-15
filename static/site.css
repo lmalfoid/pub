@@ -287,8 +287,8 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
 }
 /* Phone (board: Phone.dc.html): the logo alone in the header, the count alone in
    the pill, chapter menu and prev/next in the dock, a paragraph's buttons only
-   once it is tapped (tabindex=-1 makes a tap focus it: no script), "you are"
-   in a bar above the dock. */
+   once it is tapped (tabindex=-1 makes a tap focus it: no script), the
+   wordmark without the tagline, no "you are" (it lives on /me). */
 @media (max-width:760px){
   .chapter .para p{hyphens:auto;hyphenate-limit-chars:7 3 3} /* narrow columns: even the ragged edge; long words only */
   .letter .para+.para{margin-top:.6em}
@@ -300,7 +300,8 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   body{font-size:17px;line-height:1.65}
   .top{gap:8px;padding:8px 16px;flex-wrap:nowrap}
   .herenow{right:16px}
-  .brand .words{display:none}
+  .brand .series{display:none}
+  .brand .name{font-size:17px}
   .brand img{width:22px;height:22px}
   .contents{display:block}
   .dock .bar{gap:4px;padding:4px 8px}
@@ -309,7 +310,6 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .dock .contents{order:-1}
   .dock .contents .menu{top:auto;bottom:100%;margin:0 0 8px;max-height:70vh;overflow:auto}
   .dock .tail{flex:none}
-  .page:has(.dock) .me{bottom:calc(56px + env(safe-area-inset-bottom,0px))}
   .pill{gap:6px;padding:0 12px}
   .pill .lbl{display:none}
   .dot{box-shadow:none}
@@ -329,9 +329,7 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .rail .heart svg{width:16px;height:16px;fill:currentColor;stroke:currentColor}
   .rail .heart.on{background:var(--heart);color:var(--on-live)}
   .rail .heart.on svg{fill:currentColor}
-  .me{display:flex;justify-content:flex-end;gap:.5ch;position:fixed;left:0;right:0;bottom:0;z-index:1;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg);font-size:12px}
-  footer{padding-bottom:72px}
-  .consent{bottom:56px;z-index:2}
+  .consent{z-index:2}
   .cover{width:160px;height:240px;padding:11px} /* 0.8 of the desktop cover, insides too */
   .cover>span{padding:22px 10px}
   .cover .t1{font-size:19px}

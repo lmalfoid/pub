@@ -2208,10 +2208,38 @@
     {
      "paras": [
       {
-       "id": "03-a319f70af78032bb",
+       "id": "03-c647cfd71ee49951",
        "runs": [
         {
-         "t": "She writes the night up at the end of the bed, every counter in order, and adds a copy line at the foot, for the foundation. She pins the three pages inside Desai's chart. Lucretia stays until the day shift comes."
+         "t": "She writes the night up at the end of the bed, every counter in order, and adds a copy line under it: "
+        },
+        {
+         "t": "Copy to the foundation, care of Mr C. Selwyn.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "03-1363de9f3d165dbc",
+       "runs": [
+        {
+         "t": "Lucretia's hand is tight on the bed rail. She lets go of it before Thistlewood looks up."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "03-0d600e1f9139f2d7",
+       "runs": [
+        {
+         "t": "Thistlewood pins the three pages inside Desai's chart. Lucretia stays until the day shift comes."
         }
        ]
       }

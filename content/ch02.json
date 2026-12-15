@@ -8,10 +8,14 @@
     {
      "paras": [
       {
-       "id": "02-8ea2a5f585004f09",
+       "id": "02-deaf8ab2a4c154f4",
        "runs": [
         {
-         "t": "The room is at the top of four flights of stairs, over a shop where Muggles bring their washing, with a bed, a kitchen table, one chair, a loose floorboard and a window that looks at a wall. The man who lets it has never heard her name. He wants his rent on Fridays, in his own money, which the goblins change for her without looking up. She pays it out of what she can sell."
+         "t": "The assistant at the second-hand counter opens each book at the front before he looks at the spine. Her name is inside every one, in her own hand at eleven: "
+        },
+        {
+         "t": "L. Malfoy, Slytherin.",
+         "em": true
         }
        ]
       }
@@ -20,10 +24,53 @@
     {
      "paras": [
       {
-       "id": "02-510c445ffee4f989",
+       "id": "02-462144fdbcbedd75",
        "runs": [
         {
-         "t": "That first spring, she takes her schoolbooks to be sold. The assistant at the second-hand counter goes through the pile without a word and counts some coins onto the counter."
+         "t": "He takes hold of the first page of "
+        },
+        {
+         "t": "A Beginner's Guide to Transfiguration",
+         "em": true
+        },
+        {
+         "t": " and tears it out along the stitching. Then the next book. He has done six before she speaks."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-bce7b13ddc424066",
+       "runs": [
+        {
+         "t": "\"Those are clean copies.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-aa6d7cb97159a9a6",
+       "runs": [
+        {
+         "t": "\"They are now.\" He tears out the seventh. \"Nobody buys a book with that name in it, miss. I'd have them on the shelf till Christmas.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-a73046368c9a408d",
+       "runs": [
+        {
+         "t": "He drops the pages into a bin under the counter and counts some coins out beside the pile."
         }
        ]
       }
@@ -44,10 +91,22 @@
     {
      "paras": [
       {
-       "id": "02-4c6369662b8ecaf1",
+       "id": "02-0db5c63a2416a153",
        "runs": [
         {
-         "t": "\"Then take them somewhere else.\""
+         "t": "\"Take them somewhere else, then.\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-f3b0bcbcef491dd3",
+       "runs": [
+        {
+         "t": "The pile sits between them with its front pages gone."
         }
        ]
       }
@@ -68,10 +127,10 @@
     {
      "paras": [
       {
-       "id": "02-931c5eda0b5b878f",
+       "id": "02-01d4f30a10b9f467",
        "runs": [
         {
-         "t": "She is counting them when a woman she doesn't know walks up, looks her in the face, and spits on her robes."
+         "t": "At Gringotts a goblin changes them into Muggle money. It is Friday. The man who lets her the room is waiting on the first landing, over the shop where Muggles bring their washing. He has never heard her name. He counts the notes twice and goes down."
         }
        ]
       }
@@ -80,46 +139,10 @@
     {
      "paras": [
       {
-       "id": "02-8f25a7cb546eec33",
+       "id": "02-f08f8829ca6432a1",
        "runs": [
         {
-         "t": "\"My brother was at Hogwarts that night,\" the woman says."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-74973fa3cf6131c8",
-       "runs": [
-        {
-         "t": "Nobody in the shop says anything. The assistant goes on stacking her books. Then he puts two more Sickles on the counter."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-cb078961db1ef189",
-       "runs": [
-        {
-         "t": "She takes them."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-e74f39cd640372a0",
-       "runs": [
-        {
-         "t": "Lucretia doesn't wipe it off until she's outside. She has no idea whose brother, or whether he lived. She has never once asked."
+         "t": "The room is at the top of four flights: a bed, a kitchen table, one chair, a loose floorboard and a window that looks at a wall. She puts what is left on the table. It will not cover next Friday."
         }
        ]
       }
@@ -133,10 +156,10 @@
     {
      "paras": [
       {
-       "id": "02-690a2700340704d7",
+       "id": "02-33615ed4623168b2",
        "runs": [
         {
-         "t": "The box comes up the stairs that autumn, carried by a Ministry clerk. There's a stamp on the lid and a form to sign: "
+         "t": "The box comes up the stairs on the last afternoon of October, in the arms of a Ministry clerk. There's a stamp on the lid and a form to sign: "
         },
         {
          "t": "Belongings of Severus Snape, deceased. Inspected. Named recipient: L. Malfoy.",
@@ -164,10 +187,10 @@
     {
      "paras": [
       {
-       "id": "02-653f412cae58dbf8",
+       "id": "02-2d0934b25ce2fb27",
        "runs": [
         {
-         "t": "She sits on the floor of her bedsit and opens it. Robes, folded small. A pewter cauldron. A few books on Potions, annotated in a cramped, spiky hand. And at the bottom, wrapped in oilcloth, something the size of a notebook, with a blank slip of parchment tucked under the string. When she draws the slip out, a line comes up on it in the same hand."
+         "t": "She signs, and the clerk goes down. She sits on the floor and opens the box. Robes, folded small. A pewter cauldron. A few books on Potions, annotated in a cramped, spiky hand. At the bottom, wrapped in oilcloth, something the size of a notebook, with a blank slip of parchment tucked under the string. When she draws the slip out, a line comes up on it in the same hand."
         }
        ]
       }
@@ -190,10 +213,10 @@
     {
      "paras": [
       {
-       "id": "02-bbb433cbe147828a",
+       "id": "02-aef6b1ff685a4ad4",
        "runs": [
         {
-         "t": "She reads it again. Then she unties the string."
+         "t": "She unties the string. The pages are blank. She puts her thumb on the first one, and writing rises through the paper like ink through water. When she takes her thumb away, the page empties."
         }
        ]
       }
@@ -202,10 +225,10 @@
     {
      "paras": [
       {
-       "id": "02-0fe3196db7ac1d5b",
+       "id": "02-3e74953f8ea28070",
        "runs": [
         {
-         "t": "The notebook's pages are blank. They stay blank until she touches them. Then the handwriting rises through the paper like ink through water: curses, dozens of them, each one taken apart line by line, and beside each one the way to undo it. On the first page is the counter-curse he said over her on a bathroom floor in sixth year."
+         "t": "She wraps the oilcloth round it again, lifts the loose board and puts it underneath."
         }
        ]
       }
@@ -214,58 +237,10 @@
     {
      "paras": [
       {
-       "id": "02-7d0ca8d1b5df77d2",
+       "id": "02-b18212ffabb47f2c",
        "runs": [
         {
-         "t": "The curse is on the facing page, and under it he has listed the cuts it makes, in the order it makes them."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-22daafaf93894432",
-       "runs": [
-        {
-         "t": "That night she undoes her blouse at the mirror and follows the silver lines across her ribs with one finger, the way he said it, three times through. Each part of the counter stops where a line stops."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-be87eb1d3088bfd2",
-       "runs": [
-        {
-         "t": "Then she goes back to the page. Before she sleeps she takes Selwyn's letter out of the trunk lining and puts it under the loose floorboard, with the notebook in its oilcloth on top."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-7bef3eadf4681560",
-       "runs": [
-        {
-         "t": "On the first of every month a Ministry man climbs the four flights, holds out his hand for her wand, and makes it give up everything it has done since he was last there."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-54ce60e8c553d22d",
-       "runs": [
-        {
-         "t": "That month it falls the week the box comes. She hears him on the stairs. She puts the wand in his hand and goes to stand on the loose board."
+         "t": "The Ministry man comes in the morning. It is the first of the month. She hears him on the stairs, and has the wand in her hand when he knocks. She puts it in his hand and goes to stand on the loose board."
         }
        ]
       }
@@ -402,14 +377,92 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "title": "The first page",
+   "blocks": [
+    {
+     "paras": [
+      {
+       "id": "02-1332a97b98ca4ff4",
+       "runs": [
+        {
+         "t": "That night it is cold enough to see her breath. She sits at the table in her winter robes with the candle lit and the notebook open in front of her."
+        }
+       ]
+      }
+     ]
     },
     {
      "paras": [
       {
-       "id": "02-518b92c05a4f8757",
+       "id": "02-e307b5d1f6039968",
        "runs": [
         {
-         "t": "The first cold night, in her winter robes at the table, she lights the candle and turns further in. The pages fill under her thumb, one curse after another, and in the margins the same five words:"
+         "t": "The first page fills under her hand. It is the counter he said over her on a bathroom floor in sixth year. On the facing page is the curse, and at the head of it he has written its name."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-612bbac52cdbdb73",
+       "runs": [
+        {
+         "t": "Sectumsempra.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-0950d0997905ae12",
+       "runs": [
+        {
+         "t": "She has heard it said aloud once, by Potter, across the wet tiles. Under the name Snape has listed the cuts it makes, in the order it makes them."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-38295b7dfbbf244b",
+       "runs": [
+        {
+         "t": "She undoes her blouse to the waist. The first silver line starts under her collarbone. She reads the counter aloud, low, as he said it, three times through, and follows the lines across her ribs with one finger as she goes. Each part of the counter stops where a line stops."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-e6db892c02b978fc",
+       "runs": [
+        {
+         "t": "She does the blouse up again and turns the page."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-e9eebae2537c1588",
+       "runs": [
+        {
+         "t": "They fill under her thumb and empty behind it. Curses, dozens of them, each one taken apart line by line, and beside each one the way to undo it. In the margins, again and again, the same five words:"
         }
        ]
       }
@@ -431,13 +484,20 @@
     {
      "paras": [
       {
-       "id": "02-e3ccfa52974c9085",
+       "id": "02-a80c9ba0e634f303",
        "runs": [
         {
          "t": "Beside the Entrail-Expelling Curse he has written more. "
         },
         {
-         "t": "Began at the worst of it, as the books say. It opened again. Began at the navel, where it went in, and it held.",
+         "t": "Began at the worst of it, as the books say.",
+         "em": true
+        },
+        {
+         "t": " That line is struck through. Under it: "
+        },
+        {
+         "t": "Opened again in the night. Began at the navel, where it went in. It held.",
          "em": true
         }
        ]
@@ -447,10 +507,151 @@
     {
      "paras": [
       {
-       "id": "02-cc01ae5024751699",
+       "id": "02-06759621ab1afec6",
        "runs": [
         {
-         "t": "One page near the back stays blank under her hand. She tries it again in the spring. It stays blank."
+         "t": "The candle burns down to the saucer. She lights another from it, and goes on."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-b377442c21727903",
+       "runs": [
+        {
+         "t": "Near the back the hand changes. It is smaller, as if he had written with the book held close. There are no curses on this page. There are lines of letters, and after each a word, and after the word a year."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-8cb88a29693df5b7",
+       "runs": [
+        {
+         "t": "Three of the lines end in years of the war. Two sets of letters she knows from her father's table. Both men are in Azkaban, where he is."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-ea83312c9d6e7466",
+       "runs": [
+        {
+         "t": "One line is scored through, again and again, until the nib has gone through the paper."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-05e79832a6e408fe",
+       "runs": [
+        {
+         "t": "E. R.-G.",
+         "em": true
+        },
+        {
+         "t": " A word she doesn't know, and a year."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-8c1f0dcc1acd7c23",
+       "runs": [
+        {
+         "t": "At the foot of the page, the last line."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-8649ccc0c6f6cd66",
+       "runs": [
+        {
+         "t": "A. S. Sectumsempra.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-03fa5a059263c0fa",
+       "runs": [
+        {
+         "t": "There is no year after it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-76bf512641eae4c7",
+       "runs": [
+        {
+         "t": "Selwyn's letter, in the lining of her trunk, is signed "
+        },
+        {
+         "t": "A.S.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-0eca9eb8ea9c088c",
+       "runs": [
+        {
+         "t": "Her free hand has gone to her collar, to the top of the first line."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-c2d833497cdf4b88",
+       "runs": [
+        {
+         "t": "She gets up and opens the trunk and takes the letter out of the lining. She lifts the board and lays the letter underneath, and the notebook in its oilcloth on top, and puts the board back."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-713358c8ee6c761e",
+       "runs": [
+        {
+         "t": "She sits down again at the table. The candle goes out. When the wall across the way turns grey she is still sitting there in her winter robes, and she hasn't been to bed."
         }
        ]
       }
@@ -464,10 +665,10 @@
     {
      "paras": [
       {
-       "id": "02-24f8c84871f422ee",
+       "id": "02-e88167f51ebfac8d",
        "runs": [
         {
-         "t": "When the restrictions lift, she needs money. Nothing left in the trunk is worth selling. Her father's old friends write. Several offer her a position in their households."
+         "t": "The letter is on thick cream paper, with a crest she has eaten under every Christmas she can remember."
         }
        ]
       }
@@ -476,10 +677,23 @@
     {
      "paras": [
       {
-       "id": "02-36080d16ee891606",
+       "id": "02-5c94e87caaf2e26f",
        "runs": [
         {
-         "t": "She goes to one of them, because the letter is from a woman who sat at her mother's table every Christmas she can remember. An elf takes her cloak at the door. The drawing room has a fire lit in summer, and a tea service she knows, because her mother had the same one."
+         "t": "Lucretia, dear, now that your restrictions are lifted, do come to tea on Thursday. I may have something for you.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-11da64ebfc0e6398",
+       "runs": [
+        {
+         "t": "She goes, because the letter is from a woman who sat at her mother's table every one of those Christmases. An elf takes her cloak at the door. The drawing room has a fire lit in summer, and a tea service she knows, because her mother had the same one."
         }
        ]
       }
@@ -500,10 +714,10 @@
     {
      "paras": [
       {
-       "id": "02-f17ab7a9e68942cd",
+       "id": "02-bfb0590dbb84f060",
        "runs": [
         {
-         "t": "\"Pansy's in Rome,\" she says. \"I'd want someone with me. Letters, the household books. You'd live in, of course.\" She names a month's wage. It is more than her room costs in a year. \"You'd hardly need to go out at all.\""
+         "t": "\"Pansy's in Rome,\" she says. \"I'd want someone with me. Letters, the household books. You'd live in, of course.\" She names a month's wage. It is more than the room costs in a year. \"You'd hardly need to go out at all.\""
         }
        ]
       }
@@ -572,22 +786,10 @@
     {
      "paras": [
       {
-       "id": "02-d3877642762283a6",
+       "id": "02-00d9f983a53a5351",
        "runs": [
         {
-         "t": "She says no to the others by owl."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "paras": [
-      {
-       "id": "02-7b1e7d86541ecf34",
-       "runs": [
-        {
-         "t": "She applies everywhere else. An apothecary in Diagon Alley takes her on, in the back, where the customers can't see her. On the first day he stands at her elbow and weighs everything again after her."
+         "t": "An apothecary in Diagon Alley takes her on, in the back, where the customers can't see her. On the first day he stands at her elbow and weighs everything again after her."
         }
        ]
       }
@@ -680,17 +882,55 @@
     {
      "paras": [
       {
-       "id": "02-4e1f00bd3dd866f2",
+       "id": "02-4930c58a561bdad7",
        "runs": [
         {
-         "t": "She keeps a list of every place that has said no, under the board with Selwyn's letter. "
+         "t": "That night she sits at the table and writes down every place that has said no to her, from the top. "
         },
         {
          "t": "Gringotts. No reply. The Ministry. The Prophet. A pub in Hogsmeade.",
          "em": true
         },
         {
-         "t": " By the autumn it runs to two pages."
+         "t": " Her quill goes on down the page and over onto the next. At the bottom she writes "
+        },
+        {
+         "t": "An apothecary in Diagon Alley",
+         "em": true
+        },
+        {
+         "t": ", and after it, "
+        },
+        {
+         "t": "It isn't me, it's the customers.",
+         "em": true
+        },
+        {
+         "t": " Then she lifts the board and puts the list under Selwyn's letter."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-1e4cecc78d4a33f0",
+       "runs": [
+        {
+         "t": "Under her feet the machines in the laundry are still going. In the morning she goes down and asks the woman who runs it for work. The woman looks at her hands."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-9247508e12d94532",
+       "runs": [
+        {
+         "t": "\"Sheets,\" she says. \"Nights. I pay by the dozen.\""
         }
        ]
       }
@@ -704,10 +944,10 @@
     {
      "paras": [
       {
-       "id": "02-fd401cee8ea0cb40",
+       "id": "02-29b544b454551131",
        "runs": [
         {
-         "t": "St Mungo's is one of the last places she tries. She goes there to ask for work scrubbing floors, and a porter tells her the fourth floor is short of cleaners and she can go up and wait."
+         "t": "In the autumn she goes to St Mungo's to ask for work scrubbing floors. A porter tells her the fourth floor is short of cleaners and she can go up and wait."
         }
        ]
       }
@@ -811,10 +1051,10 @@
     {
      "paras": [
       {
-       "id": "02-31fb4ed2da30c785",
+       "id": "02-988a25e1b94fbe97",
        "runs": [
         {
-         "t": "She reads it several times. She has no N.E.W.T.s. There was a battle instead. Some of her year went back that autumn to sit them. Her probation didn't allow it."
+         "t": "She has no N.E.W.T.s. There was a battle instead."
         }
        ]
       }
@@ -831,6 +1071,22 @@
        ]
       }
      ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-6e2dc52ffb4f9cce",
+       "runs": [
+        {
+         "t": "That night she adds a line to the list. "
+        },
+        {
+         "t": "St Mungo's. Floors.",
+         "em": true
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -840,10 +1096,10 @@
     {
      "paras": [
       {
-       "id": "02-26b6192c38adaada",
+       "id": "02-d6bdb71bc9cf1ec7",
        "runs": [
         {
-         "t": "The Wizarding Examinations Authority lets outside candidates sit their N.E.W.T.s one at a time, in a room with no windows and a Ministry man who never takes his eyes off her. She sits five of them that winter. She takes the wand out of the trunk for the practicals, and puts it back after. Since the apothecary she has folded sheets at night in the laundry downstairs, for the rent, and read whatever the lending library will give her. She gets what she needs in four subjects and better than that in Potions."
+         "t": "The Wizarding Examinations Authority puts outside candidates in a room with no windows, one at a time, with a Ministry man in the corner who never takes his eyes off them. In February it is her Potions practical, the last of her five."
         }
        ]
       }
@@ -852,10 +1108,111 @@
     {
      "paras": [
       {
-       "id": "02-524a8a986dfd535e",
+       "id": "02-956540e46d492c4e",
        "runs": [
         {
-         "t": "St Mungo's sets its own paper in the spring, in a hall with fifty-nine others, under the number twenty-three instead of her name. Her marks are good."
+         "t": "The examiner sets a cauldron on the bench and a card beside it. "
+        },
+        {
+         "t": "The Draught of Living Death. Ninety minutes.",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-0271a4e9a10fb51a",
+       "runs": [
+        {
+         "t": "She has brought the wand from the trunk."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-814d33cfadf2b122",
+       "runs": [
+        {
+         "t": "The sopophorous bean is hard and shiny and won't cut clean; the juice stays in it. In the margin of one of the Potions books in the box, in the cramped hand, is a line about that. She turns the knife over and presses the bean under the flat of the blade. It splits, and the juice runs out across the board."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-db69bae319b31b4e",
+       "runs": [
+        {
+         "t": "The examiner looks up from his parchment. The man in the corner watches her wand hand."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-ee118ade205acd10",
+       "runs": [
+        {
+         "t": "She stirs seven times anticlockwise, and once the other way. At the end of the ninety minutes the draught in the cauldron is as clear as water."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-4b09df9d91cf1b69",
+       "runs": [
+        {
+         "t": "The examiner writes for some time. That night the wand goes back in the trunk, under the robes."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-bd359dec6504ab9b",
+       "runs": [
+        {
+         "t": "St Mungo's sets its own paper in March, in a hall with fifty-nine others, under the number twenty-three instead of her name. She turns the page to question nine."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-dc804b0e8a2f5e6e",
+       "runs": [
+        {
+         "t": "A curse has turned a man's hand to a substance like wet bark. It is spreading up the arm. Where should the counter begin, and why?",
+         "em": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-972c4da1e91197b1",
+       "runs": [
+        {
+         "t": "The fingers were the darkest. She dips her quill."
         }
        ]
       }
@@ -1020,10 +1377,10 @@
     {
      "paras": [
       {
-       "id": "02-f6861623ab24b654",
+       "id": "02-a08f89ba3fafe67a",
        "runs": [
         {
-         "t": "She goes before the same three again in the summer. The man in the middle doesn't run his finger down the list this time."
+         "t": "In July she sits on the same bench. Inside, the same three. The man in the middle doesn't run his finger down the list this time."
         }
        ]
       }
@@ -1044,10 +1401,10 @@
     {
      "paras": [
       {
-       "id": "02-99548faa5588fcb4",
+       "id": "02-a390819a16dd2f7e",
        "runs": [
         {
-         "t": "That time it takes less than five minutes."
+         "t": "\"You haven't read question nine.\""
         }
        ]
       }
@@ -1056,10 +1413,64 @@
     {
      "paras": [
       {
-       "id": "02-cf138af4f12e242c",
+       "id": "02-48237c210876fc92",
        "runs": [
         {
-         "t": "By the end of the summer St Mungo's is on her list three times, once for the floors."
+         "t": "The witch on his left looks at the young man. The young man looks at the list."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-c340b9234496d113",
+       "runs": [
+        {
+         "t": "\"Thank you, Miss Malfoy,\" the man in the middle says."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-41c9e768b51b778f",
+       "runs": [
+        {
+         "t": "The young man doesn't get up for the door. She opens it herself."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "paras": [
+      {
+       "id": "02-ba7f351260393569",
+       "runs": [
+        {
+         "t": "That night she lifts the board and takes out the list. Under "
+        },
+        {
+         "t": "St Mungo's. Floors.",
+         "em": true
+        },
+        {
+         "t": " she writes "
+        },
+        {
+         "t": "St Mungo's. April.",
+         "em": true
+        },
+        {
+         "t": ", and under that, "
+        },
+        {
+         "t": "St Mungo's. July.",
+         "em": true
         }
        ]
       }
@@ -1085,10 +1496,10 @@
     {
      "paras": [
       {
-       "id": "02-96f79d2fa87023e0",
+       "id": "02-b9d210ee447ab48d",
        "runs": [
         {
-         "t": "\"Margery Thistlewood. I run the Spell Damage ward. I set question nine this year. A transfiguring curse, spreading up the arm. Sixty candidates answered it. Fifty-nine told me to begin the counter at the leading edge and stop it climbing, which is what every textbook in Britain says. One didn't. Number twenty-three. I marked it in March.\""
+         "t": "\"Margery Thistlewood. I run the Spell Damage ward. I set question nine this year. Sixty candidates answered it. Fifty-nine told me to begin the counter at the leading edge and stop it climbing, which is what every textbook in Britain says. One didn't. Number twenty-three. I marked it in March.\""
         }
        ]
       }

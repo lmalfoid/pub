@@ -23,7 +23,7 @@ const (
 	tagline   = "A Harry Potter fan fiction series"
 	author    = "lmalfoid"
 	// blurb is the library card's two or three lines; empty hides the paragraph.
-	blurb = "Seven years after the war, the Malfoy name opens no doors. Someone is cutting down Aurors with a curse nobody can close. Lucretia keeps a dead man’s notebook and has shown it to no one. Then the Heritage Circle, old families with friends at the Ministry, takes an interest in her father’s parole from Azkaban. They would be glad of a conversation."
+	blurb = "Eight years after Sectumsempra cut her open on a bathroom floor, an even deadlier version of the curse is killing the Aurors closing in on the Heritage Circle. Lucretia Malfoy must choose: stay silent and watch them die in her hands, or tell Harry Potter what she knows and lose everything she has left. The closer Potter comes, the harder the silence."
 )
 
 // tags are the fandom terms readers search for (AO3's tag names), shown under
