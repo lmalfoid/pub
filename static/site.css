@@ -342,7 +342,8 @@ mark.hl.many{border-bottom:2px solid var(--live);background:var(--live-bg)}
   .rail .heart.on{background:var(--heart);color:var(--on-live)}
   .rail .heart.on svg{fill:currentColor}
   .consent{z-index:2}
-  .portrait{flex:1 1 0;height:240px;margin:0 -24px 0 -28px} /* phone: the cover's height and top; basis 0 so it shrinks beside it instead of wrapping */
+  .portrait{flex:1 1 0;height:240px;margin:24px -24px 0 -28px;object-position:50% 0;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(to bottom,transparent,#000 15%,#000 70%,transparent)} /* phone: the cover's height and top; basis 0 so it shrinks beside it instead of wrapping */
   .cover{width:160px;height:240px;padding:11px} /* 0.8 of the desktop cover, insides too */
   .cover>span{padding:22px 10px}
   .cover .t1{font-size:19px}
